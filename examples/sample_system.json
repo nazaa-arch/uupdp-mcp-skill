@@ -1,0 +1,10 @@
+{
+  "system_name": "portal-layanan-warga",
+  "explicit_consent": true,
+  "purpose_limitation": true,
+  "retention_policy": true,
+  "encryption_at_rest": true,
+  "breach_notification_72h": false,
+  "dpo_assigned": false,
+  "data_subject_rights": true
+}

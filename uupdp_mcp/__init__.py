@@ -1,0 +1,1 @@
+"""uupdp-mcp-skill package."""
