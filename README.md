@@ -1,5 +1,7 @@
 # uupdp-mcp-skill
 
+[![CI](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml) ![Update](https://img.shields.io/badge/label-update%20%7C%202026--12--19-2ea44f) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 Agent Skill & Model Context Protocol (MCP) server ringan untuk validasi kepatuhan **UU PDP (UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi)** di Indonesia — mencakup deteksi PII lokal (NIK, NPWP, nomor HP Indonesia, rekening, email), audit checklist kepatuhan, dan antarmuka CLI/MCP *agent-native* tanpa dependensi eksternal.
 
 ## Fitur Utama
