@@ -36,7 +36,7 @@ jobs:
       - name: Generate CycloneDX SBOM
         run: |
           mkdir -p sbom
-          uvx cyclonedx-bom environment .venv --of JSON -o sbom/sbom.cdx.json
+          uvx --from "cyclonedx-bom==9.0.2" cyclonedx-py environment .venv --of JSON -o sbom/sbom.cdx.json
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
