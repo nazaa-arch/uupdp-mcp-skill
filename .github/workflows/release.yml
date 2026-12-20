@@ -34,18 +34,28 @@ jobs:
           uv build
 
       - name: Generate CycloneDX SBOM
-        run: uvx cyclonedx-bom environment .venv --of JSON -o dist/sbom.cdx.json
+        run: |
+          mkdir -p sbom
+          uvx cyclonedx-bom environment .venv --of JSON -o sbom/sbom.cdx.json
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
-          subject-path: "dist/*"
+          subject-path: |
+            dist/*
+            sbom/sbom.cdx.json
 
-      - name: Upload dist and SBOM artifacts
+      - name: Upload dist artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: dist
           path: dist/
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sbom
+          path: sbom/sbom.cdx.json
 
   publish-pypi:
     name: Publish to PyPI via Trusted Publishing (OIDC)
