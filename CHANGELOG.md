@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-20
+
 ### Added
 - Audit baseline file-per-file pada `docs/audit-v0.1.0.md`.
 - Konfigurasi paket `pyproject.toml`, `uv.lock`, dan marker tipe `uupdp_mcp/py.typed`.
@@ -28,5 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/releases/tag/v0.1.0
