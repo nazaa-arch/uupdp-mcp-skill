@@ -1,0 +1,73 @@
+{
+  "evaluated_at": "2026-12-20T05:34:03Z",
+  "package_version": "0.4.0",
+  "catalog_version": "1.0.0",
+  "legal_review_status": "pending_external_legal_review",
+  "dataset": {
+    "path": "eval/dataset.json",
+    "synthetic": true,
+    "pii_cases_count": 14,
+    "catalog_mapping_cases_count": 4
+  },
+  "pii_detection": {
+    "true_positives": 11,
+    "false_positives": 1,
+    "false_negatives": 1,
+    "precision": 0.9167,
+    "precision_ci95": [
+      0.6461,
+      0.9851
+    ],
+    "recall": 0.9167,
+    "recall_ci95": [
+      0.6461,
+      0.9851
+    ],
+    "f1": 0.9167,
+    "exact_case_accuracy": 0.8571,
+    "exact_case_ci95": [
+      0.6006,
+      0.9599
+    ],
+    "failures": [
+      {
+        "id": "pii-10",
+        "description": "Nomor HP Indonesia dengan tanda hubung (kasus sulit/keterbatasan regex)",
+        "false_positives": [],
+        "false_negatives": [
+          [
+            "PHONE_ID",
+            "0812-3456-7890"
+          ]
+        ]
+      },
+      {
+        "id": "pii-14",
+        "description": "Negatif: nomor 16 digit menyerupai struktur NIK (false positive bawaan tanpa konteks semantik)",
+        "false_positives": [
+          [
+            "NIK",
+            "3171011205900001"
+          ]
+        ],
+        "false_negatives": []
+      }
+    ]
+  },
+  "catalog_mapping": {
+    "passed": 4,
+    "total": 4,
+    "accuracy": 1.0,
+    "accuracy_ci95": [
+      0.5101,
+      1.0
+    ],
+    "failures": []
+  },
+  "limitations": [
+    "Dataset evaluasi berisi 14 kasus PII sintetis dan 4 skenario pemetaan kontrol; ukuran sampel kecil sehingga interval kepercayaan 95% lebar.",
+    "Scanner PII berbasis pola regex + validasi struktur NIK belum menggunakan pemahaman konteks semantik, sehingga angka 16 digit non-NIK yang kebetulan memenuhi struktur kode provinsi + tanggal lahir tetap terdeteksi sebagai false positive (lihat kasus pii-14).",
+    "Nomor HP Indonesia yang ditulis dengan pemisah tanda hubung/spasi di tengah teks bebas (misalnya 0812-3456-7890, kasus pii-10) belum tertangkap oleh scan_pii meskipun validate_phone_id menerimanya.",
+    "Katalog kontrol belum ditinjau oleh praktisi hukum independen (status: pending_external_legal_review, dilacak pada milestone v1.1.0 / issue #28) dan nomor pasal pelaksana spesifik PP 33/2026 menunggu verifikasi salinan resmi."
+  ]
+}
