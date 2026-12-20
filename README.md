@@ -8,6 +8,12 @@
 
 Katalog kontrol UU PDP (UU No. 27 Tahun 2022) dan lapisan PP No. 33 Tahun 2026 yang terversi dan bersitasi pasal, dilengkapi validator PII Indonesia (`NIK`, `NPWP`, `PHONE_ID`, `EMAIL`), diekspos sebagai paket Python, CLI (`uupdp-mcp`), MCP server (`uupdp-mcp-server`), dan Agent Skill (`SKILL.md`).
 
+## Demo (`v1.0.0`)
+
+![uupdp-mcp-skill v1.0.0 CLI Demo](docs/demo-v1.0.0.svg)
+
+Dokumentasi teknis: [Arsitektur](docs/architecture.md) · [ADR 0001](docs/adr/0001-yaml-catalog-separate-semver.md) · [ADR 0002](docs/adr/0002-reusable-pii-module-and-mk-151.md) · [Konsumsi Repo Hilir](docs/downstream-usage.md) · [Mutation Testing](docs/mutation-testing-v1.0.0.md)
+
 ## Quickstart (Teruji)
 
 Prasyarat: Python 3.11–3.13 dan [`uv`](https://docs.astral.sh/uv/).

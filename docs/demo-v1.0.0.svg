@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="598" viewBox="0 0 820 598">
+  <rect width="820" height="598" rx="10" fill="#0f172a"/>
+  <circle cx="22" cy="22" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="22" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="22" r="6" fill="#22c55e"/>
+  <text x="410" y="26" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">uupdp-mcp-skill v1.0.0 — Live CLI Demo (Synthetic Data)</text>
+  <text x="20" y="54" fill="#38bdf8" font-family="Consolas, Menlo, monospace" font-size="12.5">$ uupdp-mcp catalog get uupdp-053-dpo</text>
+  <text x="20" y="72" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">{</text>
+  <text x="20" y="90" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;id&quot;: &quot;uupdp-053-dpo&quot;,</text>
+  <text x="20" y="108" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;title&quot;: &quot;Penunjukan Pejabat atau Petugas Pelindungan Data Pribadi (DPO)&quot;,</text>
+  <text x="20" y="126" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;citation&quot;: {</text>
+  <text x="20" y="144" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    &quot;law&quot;: &quot;UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi&quot;,</text>
+  <text x="20" y="162" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    &quot;article&quot;: &quot;Pasal 53 ayat (1) dan ayat (2)&quot;,</text>
+  <text x="20" y="180" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    &quot;excerpt&quot;: &quot;Pengendali Data Pribadi dan Prosesor Data Pribadi wajib menunjuk pejabat ata</text>
+  <text x="20" y="198" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    &quot;source_url&quot;: &quot;https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomo</text>
+  <text x="20" y="216" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    &quot;verified_at&quot;: &quot;2026-12-20&quot;,</text>
+  <text x="20" y="234" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    &quot;court_decision&quot;: &quot;Putusan MK No. 151/PUU-XXII/2024 (30 Juli 2025): kata \&quot;dan\&quot; pada Pa</text>
+  <text x="20" y="252" fill="#64748b" font-family="Consolas, Menlo, monospace" font-size="12.5">  ... (29 more lines)</text>
+  <text x="20" y="270" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5"></text>
+  <text x="20" y="288" fill="#38bdf8" font-family="Consolas, Menlo, monospace" font-size="12.5">$ uupdp-mcp redact --text &quot;NIK 3578011508950001, HP 081234567890, email budi@example.id&quot;</text>
+  <text x="20" y="306" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">NIK [REDACTED_NIK], HP [REDACTED_PHONE_ID], email [REDACTED_EMAIL]</text>
+  <text x="20" y="324" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5"></text>
+  <text x="20" y="342" fill="#38bdf8" font-family="Consolas, Menlo, monospace" font-size="12.5">$ uupdp-mcp audit --config examples/sample_system.json</text>
+  <text x="20" y="360" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">{</text>
+  <text x="20" y="378" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;system_name&quot;: &quot;portal-layanan-warga&quot;,</text>
+  <text x="20" y="396" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;score&quot;: 71.4,</text>
+  <text x="20" y="414" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;status&quot;: &quot;PARTIAL&quot;,</text>
+  <text x="20" y="432" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;passed_count&quot;: 5,</text>
+  <text x="20" y="450" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;failed_count&quot;: 2,</text>
+  <text x="20" y="468" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">  &quot;failed_controls&quot;: [</text>
+  <text x="20" y="486" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">    {</text>
+  <text x="20" y="504" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">      &quot;control&quot;: &quot;breach_notification_72h&quot;,</text>
+  <text x="20" y="522" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5">      &quot;description&quot;: &quot;Prosedur notifikasi kegagalan pelindungan data maksimal 3x24 jam&quot;,</text>
+  <text x="20" y="540" fill="#64748b" font-family="Consolas, Menlo, monospace" font-size="12.5">  ... (9 more lines)</text>
+  <text x="20" y="558" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="12.5"></text>
+</svg>
