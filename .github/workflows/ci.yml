@@ -41,5 +41,5 @@ jobs:
       - name: Type check (mypy strict)
         run: uv run mypy uupdp_mcp
 
-      - name: Run tests with coverage gate (>= 70%)
-        run: uv run pytest --cov=uupdp_mcp --cov-report=term-missing --cov-fail-under=70
+      - name: Run tests with coverage gate (>= 85%)
+        run: uv run pytest --cov=uupdp_mcp --cov-report=term-missing --cov-fail-under=85
