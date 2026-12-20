@@ -21,7 +21,7 @@ from uupdp_mcp.pii import (
     validate_phone_id,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "PII_PATTERNS",
