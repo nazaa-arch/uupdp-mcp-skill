@@ -73,3 +73,18 @@ def test_map_system_to_controls_respects_profile() -> None:
     assert "uupdp-010-automated-decision-optout" in high_risk_ids
     assert "uupdp-034-dpia" in high_risk_ids
     assert "uupdp-053-dpo" in high_risk_ids
+
+
+def test_mk_decision_recorded_on_pasal_53_dpo() -> None:
+    load_catalog.cache_clear()
+    catalog = load_catalog()
+    dpo = catalog.get_control("uupdp-053-dpo")
+    assert dpo is not None
+    assert dpo.citation.court_decision is not None
+    assert "151/PUU-XXII/2024" in dpo.citation.court_decision
+    assert "30 Juli 2025" in dpo.citation.court_decision
+
+    # Post-MK decision: each criterion triggers DPO independently (alternative / OR)
+    for flag in ("public_service", "large_scale_monitoring", "processes_specific_data"):
+        mapped_ids = {c.id for c in catalog.map_system_to_controls({flag: True})}
+        assert "uupdp-053-dpo" in mapped_ids
