@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml)
 
-> **Status: dalam pengembangan (`v0.2.0` Fondasi).** API publik belum dibekukan sebelum `v1.0.0`.
+> **Status: dalam pengembangan (`v0.5.0` Review dan konsumsi).** API publik belum dibekukan sebelum `v1.0.0`.
 >
 > **Disclaimer bukan nasihat hukum:** Perangkat lunak dan katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, **bukan nasihat hukum**. Rujukan pasal mengacu pada teks resmi [UU No. 27 Tahun 2022 (JDIH Komdigi)](https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022). Konsultasikan dengan praktisi hukum untuk penetapan kepatuhan resmi.
 
