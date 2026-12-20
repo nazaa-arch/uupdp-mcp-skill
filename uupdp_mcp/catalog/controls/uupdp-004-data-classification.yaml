@@ -1,0 +1,31 @@
+id: uupdp-004-data-classification
+title: Klasifikasi Data Pribadi Spesifik dan Umum
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 4 ayat (1), ayat (2), dan ayat (3)
+  excerpt: Data Pribadi terdiri atas Data Pribadi yang bersifat spesifik (kesehatan, biometrik, genetika, catatan kejahatan, data anak, keuangan pribadi, dll.) dan Data Pribadi yang bersifat umum (nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan, dan data yang dikombinasikan untuk mengidentifikasi seseorang).
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Mengidentifikasi dan mengklasifikasikan setiap elemen data yang diproses ke dalam kategori Data Pribadi Spesifik atau Data Pribadi Umum untuk menentukan tingkat pengamanan dan kewajiban penilaian dampak.
+accepted_evidence:
+  - Inventaris data (data inventory / Record of Processing Activities) yang menandai kolom Data Pribadi Spesifik vs Umum.
+  - Skema basis data atau katalog data yang memberi tag klasifikasi privasi per atribut.
+assessment_questions:
+  - Apakah sistem memiliki daftar seluruh atribut data pribadi yang dikumpulkan dan disimpan?
+  - Apakah Data Pribadi Spesifik (kesehatan, biometrik, keuangan, anak) ditandai dan dipisahkan perlakuannya dari Data Pribadi Umum?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - klasifikasi
+  - data-spesifik
+  - data-umum
+  - inventaris
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "PP 33/2026 merinci ketentuan data pribadi spesifik termasuk data anak; berlaku efektif 16 Januari 2027 (Pasal 225)."

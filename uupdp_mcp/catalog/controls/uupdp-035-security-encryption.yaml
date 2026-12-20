@@ -1,0 +1,31 @@
+id: uupdp-035-security-encryption
+legacy_key: encryption_at_rest
+title: Keamanan Pemrosesan, Enkripsi, dan Pencegahan Akses Tidak Sah
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 35 dan Pasal 39
+  excerpt: Pengendali Data Pribadi wajib melindungi dan memastikan keamanan Data Pribadi yang diprosesnya dengan langkah teknis operasional untuk melindungi Data Pribadi dari gangguan pemrosesan yang bertentangan dengan ketentuan peraturan perundang-undangan serta mencegah diaksesnya Data Pribadi secara tidak sah.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Menerapkan langkah pengamanan teknis dan operasional yang sepadan dengan risiko, termasuk enkripsi saat disimpan (at rest) dan saat ditransmisikan (in transit), kendali akses berbasis prinsip hak istimewa minimum, dan pencatatan audit.
+accepted_evidence:
+  - Konfigurasi TLS/HTTPS untuk transmisi data dan enkripsi disk/kolom (KMS) untuk penyimpanan data pribadi.
+  - Kebijakan kontrol akses (RBAC/MFA) dan laporan uji penetrasi atau audit keamanan berkala.
+assessment_questions:
+  - Apakah seluruh data pribadi dienkripsi saat transit (TLS) dan saat disimpan (encryption at rest)?
+  - Apakah akses ke basis data dan log yang berisi data pribadi dibatasi dan diaudit?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - keamanan
+  - enkripsi
+  - akses-tidak-sah
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "PP 33/2026 mewajibkan langkah teknis operasional pengamanan data pribadi; berlaku efektif 16 Januari 2027 (Pasal 225)."

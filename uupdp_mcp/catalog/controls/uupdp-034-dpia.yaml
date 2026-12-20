@@ -1,0 +1,29 @@
+id: uupdp-034-dpia
+title: Penilaian Dampak Pelindungan Data Pribadi (DPIA)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 34 ayat (1) dan ayat (2)
+  excerpt: Pengendali Data Pribadi wajib melakukan penilaian dampak pelindungan Data Pribadi dalam hal pemrosesan Data Pribadi memiliki potensi risiko tinggi terhadap Subjek Data Pribadi, termasuk pengambilan keputusan otomatis, pemrosesan Data Pribadi Spesifik, skala besar, dan penerapan teknologi baru.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Melaksanakan dan mendokumentasikan Penilaian Dampak Pelindungan Data Pribadi (DPIA) sebelum menjalankan pemrosesan berisiko tinggi serta memitigasi risiko yang teridentifikasi.
+accepted_evidence:
+  - Dokumen DPIA yang disetujui sebelum peluncuran fitur atau model AI berisiko tinggi.
+  - Daftar risiko privasi beserta rencana mitigasi dan tanggal tinjauan ulang.
+assessment_questions:
+  - Apakah sistem melibatkan pemrosesan berisiko tinggi (data spesifik, pemantauan sistematis, teknologi baru/AI, atau keputusan otomatis)?
+  - Apakah dokumen DPIA telah disusun dan langkah mitigasinya diimplementasikan sebelum produksi?
+roles:
+  - pengendali
+tags:
+  - dpia
+  - risiko-tinggi
+  - penilaian-dampak
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: true
+  article_verification: "pending_official_copy"
+  notes: "Ketentuan teknis DPIA mengikuti PP 33/2026 (berlaku 16 Januari 2027, Pasal 225); nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi dan petunjuk Lembaga PDP."

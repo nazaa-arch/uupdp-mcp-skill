@@ -1,0 +1,11 @@
+catalog_version: "1.0.0"
+schema_version: "1.0.0"
+law_reference: "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi & PP No. 33 Tahun 2026"
+disclaimer: "Katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, bukan nasihat hukum."
+review_status: "pending_external_legal_review"
+effective_dates:
+  uu_27_2022_enacted: "2022-10-17"
+  uu_27_2022_transition_end: "2024-10-17"
+  mk_151_puu_xxii_2024: "2025-07-30"
+  pp_33_2026_enacted: "2026-07-16"
+  pp_33_2026_effective: "2027-01-16"

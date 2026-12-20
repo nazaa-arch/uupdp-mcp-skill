@@ -1,0 +1,29 @@
+id: uupdp-056-crossborder-transfer
+title: Transfer Data Pribadi ke Luar Wilayah Hukum Indonesia
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 56 ayat (1) s.d. ayat (4)
+  excerpt: Pengendali Data Pribadi dapat melakukan transfer Data Pribadi kepada Pengendali dan/atau Prosesor di luar wilayah hukum RI dengan memastikan negara tujuan memiliki tingkat pelindungan setara atau lebih tinggi, atau memastikan terdapat pelindungan yang memadai dan bersifat mengikat, atau memperoleh persetujuan Subjek Data Pribadi.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Memetakan seluruh aliran transfer Data Pribadi lintas negara (termasuk region cloud dan API LLM luar negeri) dan mendokumentasikan dasar hukum transfer berjenjang sesuai Pasal 56 ayat (2)–(4).
+accepted_evidence:
+  - Peta aliran data lintas negara (cross-border data flow map) yang mencatat negara tujuan dan penerima data.
+  - Dokumen penilaian kesetaraan pelindungan, klausul kontrak baku/mengikat, atau catatan persetujuan eksplisit untuk transfer.
+assessment_questions:
+  - Apakah sistem mengirim atau menyimpan data pribadi ke server atau penyedia API di luar wilayah hukum Indonesia?
+  - Apakah mekanisme pengamanan transfer sesuai urutan Pasal 56 (kesetaraan, pelindungan mengikat, atau persetujuan subjek data) telah terdokumentasi?
+roles:
+  - pengendali
+tags:
+  - transfer-lintas-negara
+  - cross-border
+  - cloud
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: true
+  article_verification: "pending_official_copy"
+  notes: "Penilaian kesetaraan dan aturan teknis transfer lintas negara menunggu peraturan Lembaga PDP; nomor pasal pelaksana spesifik PP 33/2026 menunggu verifikasi salinan resmi."

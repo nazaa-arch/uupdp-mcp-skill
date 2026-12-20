@@ -1,0 +1,36 @@
+id: uupdp-053-dpo
+legacy_key: dpo_assigned
+title: Penunjukan Pejabat atau Petugas Pelindungan Data Pribadi (DPO)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 53 ayat (1) dan ayat (2)
+  excerpt: Pengendali Data Pribadi dan Prosesor Data Pribadi wajib menunjuk pejabat atau petugas yang melaksanakan fungsi pelindungan Data Pribadi dalam hal pemrosesan untuk kepentingan pelayanan publik, kegiatan inti memerlukan pemantauan teratur dan sistematis dalam skala besar, atau pemrosesan skala besar atas Data Pribadi spesifik dan/atau data tindak pidana.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+  court_decision: >-
+    Putusan MK No. 151/PUU-XXII/2024 (30 Juli 2025): kata "dan" pada Pasal 53 ayat (1) huruf b
+    dinyatakan bertentangan dengan UUD NRI 1945 dan tidak mempunyai kekuatan hukum mengikat sepanjang
+    tidak dimaknai "dan/atau". Kewajiban penunjukan DPO berlaku secara alternatif apabila salah satu
+    kriteria huruf a, b, atau c terpenuhi. Sumber: https://s.mkri.id/public/content/infoumum/undang/pdf/Anotasi_151_UU%20No.%2027%20thn%202022%20PDP%20-hype.pdf
+obligation: Menunjuk Pejabat/Petugas Pelindungan Data Pribadi (DPO) apabila memenuhi salah satu atau lebih kriteria Pasal 53 ayat (1) huruf a, b, atau c (bersifat alternatif pasca Putusan MK No. 151/PUU-XXII/2024), dengan kompetensi hukum, pelindungan data, dan praktik bisnis.
+accepted_evidence:
+  - Surat penunjukan resmi Pejabat/Petugas Pelindungan Data Pribadi (DPO) internal atau eksternal.
+  - Uraian tugas, kontak publik DPO, dan bukti independensi/kompetensi pelaksanaan fungsi DPO.
+assessment_questions:
+  - Apakah organisasi memenuhi salah satu kriteria Pasal 53 ayat (1) (pelayanan publik, pemantauan sistematis skala besar, atau pemrosesan skala besar data spesifik/tindak pidana)?
+  - Jika ya, apakah DPO telah ditunjuk secara resmi dan kontak resminya tersedia bagi subjek data?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - dpo
+  - pejabat-pdp
+  - tata-kelola
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: true
+  article_verification: "pending_official_copy"
+  notes: "Ketentuan kompetensi dan pendaftaran DPO mengikuti PP 33/2026 (efektif 16 Januari 2027) serta peraturan teknis Lembaga PDP setelah terbentuk."

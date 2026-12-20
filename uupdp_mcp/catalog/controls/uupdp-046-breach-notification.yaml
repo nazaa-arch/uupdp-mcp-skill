@@ -1,0 +1,31 @@
+id: uupdp-046-breach-notification
+legacy_key: breach_notification_72h
+title: Pemberitahuan Kegagalan Pelindungan Data Pribadi (3x24 Jam)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 46 ayat (1) dan ayat (2)
+  excerpt: Dalam hal terjadi kegagalan pelindungan Data Pribadi, Pengendali Data Pribadi wajib menyampaikan pemberitahuan secara tertulis paling lambat 3 x 24 (tiga kali dua puluh empat) jam kepada Subjek Data Pribadi dan lembaga, memuat Data Pribadi yang terungkap, kapan dan bagaimana terungkap, serta upaya penanganan dan pemulihan.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Memiliki prosedur respons insiden dan templat pemberitahuan tertulis untuk melaporkan kegagalan pelindungan Data Pribadi maksimal 3x24 jam kepada Subjek Data Pribadi dan kanal lembaga pelindungan data yang dapat dikonfigurasi.
+accepted_evidence:
+  - Playbook respons insiden kebocoran data dengan SLA notifikasi 3x24 jam.
+  - Templat pemberitahuan tertulis yang memuat tiga unsur wajib Pasal 46 ayat (2) serta bukti latihan (tabletop exercise).
+assessment_questions:
+  - Apakah tim memiliki prosedur eskalasi insiden yang mampu mendeteksi dan menilai kebocoran data di bawah 72 jam?
+  - Apakah templat pemberitahuan mencakup jenis data terungkap, waktu/kronologi, dan upaya penanganan serta pemulihan?
+roles:
+  - pengendali
+tags:
+  - insiden
+  - kebocoran-data
+  - notifikasi-72-jam
+  - breach
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: true
+  article_verification: "pending_official_copy"
+  notes: "Kanal pelaporan ke Lembaga PDP dibuat dapat dikonfigurasi karena Lembaga PDP belum terbentuk; tenggat 3x24 jam berlaku bersama PP 33/2026 (efektif 16 Januari 2027, Pasal 225)."

@@ -1,0 +1,31 @@
+id: uupdp-006-data-subject-rights
+legacy_key: data_subject_rights
+title: Pemenuhan Hak Subjek Data Pribadi (DSR)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 6 s.d. Pasal 13
+  excerpt: Subjek Data Pribadi berhak mendapatkan informasi kejelasan identitas, dasar kepentingan hukum, tujuan pemrosesan, serta berhak melengkapi, memperbarui, memperbaiki, mendapatkan akses/salinan, mengakhiri pemrosesan, menghapus, memusnahkan, dan menarik kembali persetujuan.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Menyediakan mekanisme operasional dan teknis bagi Subjek Data Pribadi untuk mengajukan permintaan akses, perbaikan, penghapusan, pembatasan, portabilitas, dan penarikan persetujuan dalam batas waktu yang ditetapkan UU PDP.
+accepted_evidence:
+  - SOP dan SLA penanganan permintaan hak Subjek Data Pribadi (DSR).
+  - Portal atau kanal tiket permintaan akses, koreksi, dan penghapusan data beserta log pemenuhannya.
+assessment_questions:
+  - Apakah pengguna memiliki kanal jelas untuk meminta salinan, perbaikan, atau penghapusan data pribadinya?
+  - Apakah permintaan perbaikan dan penghapusan tercatat dengan waktu tanggap yang terukur?
+roles:
+  - pengendali
+tags:
+  - hak-subjek-data
+  - dsr
+  - akses
+  - penghapusan
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "PP 33/2026 mengatur tata cara pemenuhan permintaan hak subjek data; berlaku efektif 16 Januari 2027 (Pasal 225)."

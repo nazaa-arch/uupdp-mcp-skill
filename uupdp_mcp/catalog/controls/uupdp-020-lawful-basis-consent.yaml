@@ -1,0 +1,30 @@
+id: uupdp-020-lawful-basis-consent
+legacy_key: explicit_consent
+title: Dasar Pemrosesan Sah dan Persetujuan Eksplisit
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 20 ayat (1) dan ayat (2) huruf a
+  excerpt: Pengendali Data Pribadi wajib memiliki dasar pemrosesan Data Pribadi, antara lain persetujuan yang sah secara eksplisit dari Subjek Data Pribadi untuk 1 (satu) atau beberapa tujuan tertentu yang telah disampaikan oleh Pengendali Data Pribadi.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Memastikan setiap aktivitas pemrosesan Data Pribadi memiliki dasar hukum yang sah dan terdokumentasi; apabila menggunakan persetujuan, persetujuan harus eksplisit, terpisah per tujuan, mudah dibuktikan, dan dapat ditarik kembali.
+accepted_evidence:
+  - Catatan persetujuan (consent log) memuat identitas subjek data, waktu, versi pemberitahuan privasi, dan tujuan spesifik.
+  - Dokumen pemetaan dasar pemrosesan per fitur/layanan.
+assessment_questions:
+  - Apakah setiap pemrosesan data pribadi memiliki dasar hukum yang terdokumentasi sesuai Pasal 20 ayat (2)?
+  - Jika menggunakan persetujuan, apakah persetujuan dikumpulkan secara eksplisit (opt-in) dan tersimpan buktinya?
+roles:
+  - pengendali
+tags:
+  - dasar-pemrosesan
+  - persetujuan
+  - consent
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "PP 33/2026 merinci mekanisme bukti persetujuan dan dasar pemrosesan sah; berlaku efektif 16 Januari 2027 (Pasal 225)."

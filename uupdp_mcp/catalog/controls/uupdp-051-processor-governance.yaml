@@ -1,0 +1,31 @@
+id: uupdp-051-processor-governance
+title: Tata Kelola dan Kewajiban Prosesor Data Pribadi
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 51 dan Pasal 52
+  excerpt: Dalam hal Pengendali Data Pribadi menunjuk Prosesor Data Pribadi, Prosesor Data Pribadi wajib melakukan pemrosesan Data Pribadi berdasarkan perintah Pengendali Data Pribadi dan wajib memperoleh persetujuan tertulis dari Pengendali sebelum melibatkan prosesor lain.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
+obligation: Memastikan setiap hubungan dengan vendor/prosesor (termasuk penyedia LLM atau cloud) diatur dalam perjanjian pemrosesan data (DPA), hanya memproses sesuai instruksi Pengendali, dan melarang sub-prosesor tanpa persetujuan tertulis.
+accepted_evidence:
+  - Perjanjian Pemrosesan Data (Data Processing Agreement / DPA) dengan seluruh vendor/prosesor.
+  - Daftar sub-prosesor yang disetujui secara tertulis beserta bukti pemeriksaan keamanan vendor.
+assessment_questions:
+  - Apakah seluruh vendor pihak ketiga yang memproses data pribadi telah menandatangani DPA?
+  - Apakah terdapat mekanisme persetujuan tertulis sebelum vendor meneruskan data ke sub-prosesor lain?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - prosesor
+  - dpa
+  - vendor
+  - sub-prosesor
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "PP 33/2026 merinci kewajiban kontraktual dan teknis Prosesor Data Pribadi; berlaku efektif 16 Januari 2027 (Pasal 225)."

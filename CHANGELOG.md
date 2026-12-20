@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
+### Added
+- Katalog kontrol UU PDP berbasis YAML (`uupdp_mcp/catalog/controls/*.yaml`) untuk 12 kontrol inti dengan id, rujukan pasal & kutipan singkat, sumber JDIH Komdigi, kewajiban, bukti yang diterima, pertanyaan asesmen, dan peran (`pengendali`/`prosesor`).
+- Versi SemVer katalog terpisah di `uupdp_mcp/catalog/manifest.yaml` (`1.0.0`) dan `uupdp_mcp/catalog/CHANGELOG.md`.
+- Loader katalog bertipe di `uupdp_mcp/catalog.py` (`load_catalog`, `get_catalog_version`, `ControlCatalog`, `Control`).
+- Dokumentasi dan implementasi alternatif (OR) atas Putusan MK No. 151/PUU-XXII/2024 (30 Juli 2025) pada Pasal 53 ayat (1) huruf b (`docs/mk-151-puu-xxii-2024.md`).
+- Lapisan PP No. 33 Tahun 2026 (berlaku 16 Januari 2027 sesuai Pasal 225, denda administratif Pasal 185, serta penandaan ketergantungan Lembaga PDP) pada seluruh 12 kontrol.
+
 ## [0.2.0] - 2026-12-20
 
 ### Added
@@ -30,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/releases/tag/v0.1.0
