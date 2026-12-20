@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uupdp-mcp-skill"
+version = "0.2.0"
+description = "Versioned, article-cited control catalog for Indonesia's Personal Data Protection Law (UU 27/2022), exposed as an MCP server and Agent Skill."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Muhammad Naza Firmansyah" },
+]
+keywords = ["uu-pdp", "indonesia", "privacy", "compliance", "mcp", "agent-skills", "pii"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = [
+  "PyYAML>=6.0.2,<7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nazaa-arch/uupdp-mcp-skill"
+Repository = "https://github.com/nazaa-arch/uupdp-mcp-skill"
+Issues = "https://github.com/nazaa-arch/uupdp-mcp-skill/issues"
+
+[project.scripts]
+uupdp-mcp = "uupdp_mcp.cli:main"
+uupdp-mcp-server = "uupdp_mcp.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["uupdp_mcp"]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.14.0",
+  "pytest>=8.3.0",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.9.0",
+  "types-PyYAML>=6.0.12.20241230",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["uupdp_mcp"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+

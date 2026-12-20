@@ -1,18 +1,35 @@
 # Changelog
 
-All notable changes to **uupdp-mcp-skill** are documented in this file.
+All notable changes to this project will be documented in this file.
 
-## [0.1.1] - 2026-12-19 (`update`)
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-### Added
-- GitHub Actions CI workflow (`.github/workflows/ci.yml`) running `unittest` on Python 3.11 and 3.13.
-- CI status, update (`2026-12-19`), and MIT license badges in `README.md`.
-- Repository `update` label and topic metadata for automated maintenance tracking.
+## [Unreleased]
 
-### Verified
-- All unit tests pass cleanly with `python -m unittest discover -s tests -v`.
-
-## [0.1.0] - Senin, 30 November 2026
+## [0.2.0] - 2026-12-20
 
 ### Added
-- Initial MVP implementation for **Agent Skill / MCP Kepatuhan UU PDP & API Lokal**.
+- Audit baseline file-per-file pada `docs/audit-v0.1.0.md`.
+- Konfigurasi paket `pyproject.toml`, `uv.lock`, dan marker tipe `uupdp_mcp/py.typed`.
+- Tooling pengembangan: `ruff`, `mypy --strict`, `pytest`, dan `pytest-cov`.
+- Characterization test menyeluruh di `tests/test_uupdp.py` (cakupan > 95%).
+- CI matriks Python 3.11–3.13 dengan gerbang cakupan ≥ 70% dan GitHub Actions yang di-pin ke commit SHA.
+- Dokumen tata kelola: `SECURITY.md`, `CONTRIBUTING.md`, `CODEOWNERS`, serta template issue dan PR.
+
+### Changed
+- Rapikan gaya kode dan anotasi tipe pada `uupdp_mcp/` tanpa mengubah perilaku v0.1.0; ekspor `__version__` dan `__all__` di `uupdp_mcp/__init__.py`.
+- Beri penandaan sintetis eksplisit pada `examples/sample_system.json`.
+- Tulis ulang `README.md` dengan status pengembangan, quickstart teruji, keterbatasan, disclaimer bukan nasihat hukum, dan pengungkapan bantuan AI.
+
+### Removed
+- Klaim tanpa sumber di README lama (deteksi rekening, nomor kartu, validasi kalender NIK) serta badge `update` buatan.
+
+## [0.1.0] - 2026-11-30
+
+### Added
+- Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
+
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/releases/tag/v0.1.0
