@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
+### Added
+- Pembekuan API publik (Python, CLI, MCP) dan kebijakan Semantic Versioning terpisah untuk paket (`1.0.0`) dan katalog (`1.0.0`) di `README.md`.
+- Dokumentasi arsitektur (`docs/architecture.md`), dua ADR (`docs/adr/0001-*`, `docs/adr/0002-*`), contoh runnable yang diuji di CI (`examples/run_audit_example.py`), dan demo CLI versi rilis (`docs/demo-v1.0.0.svg`).
+- Catatan *mutation testing* sampel pada `uupdp_mcp/pii.py` (`docs/mutation-testing-v1.0.0.md`: 8/10 → 10/10 mutan terbunuh setelah penguatan test).
+- Rantai pasok dan rilis: workflow PyPI Trusted Publishing OIDC (`.github/workflows/release.yml`), pembuatan SBOM CycloneDX, `actions/attest-build-provenance`, `.github/dependabot.yml`, dan `.github/workflows/scorecard.yml`.
+
+### Changed
+- Gerbang cakupan test CI dinaikkan dari 70% menjadi ≥ 85% (cakupan aktual ~97%).
+
 ## [0.5.0] - 2026-12-20
 
 ### Added
@@ -57,7 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...v0.3.0

@@ -15,6 +15,10 @@ class TestNikValidation:
         assert validate_nik("3578011508950001") is True
         # Female: day 15 + 40 = 55, 55-08-1995, DKI Jakarta (31)
         assert validate_nik("3171025508950002") is True
+        # Female boundary: day 31 + 40 = 71, 71-08-1995 (catches offset != 40)
+        assert validate_nik("3171027108950003") is True
+        # Female invalid: day 32 + 40 = 72
+        assert validate_nik("3171027208950003") is False
         # Leap day Feb 29, 2000 (00 % 4 == 0)
         assert validate_nik("3273012902000001") is True
 
@@ -54,3 +58,7 @@ def test_scan_and_redact_skip_invalid_nik_in_strict_mode() -> None:
     assert "[REDACTED_NIK]" in redacted
     assert "3578011508950001" not in redacted
     assert redact_pii("teks bersih tanpa pii") == "teks bersih tanpa pii"
+    assert (
+        redact_pii("NIK 3578011508950001 dan HP 081234567890")
+        == "NIK [REDACTED_NIK] dan HP [REDACTED_PHONE_ID]"
+    )

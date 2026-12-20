@@ -4,7 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 0.2.x (in development) | Yes |
+| 1.x | Yes |
+| 0.2.x – 0.5.x | No (superseded by 1.0.0) |
 | 0.1.0 (baseline) | No (unreviewed prototype) |
 
 ## Reporting a Vulnerability
