@@ -2,13 +2,14 @@
 
 import argparse
 import json
-from pathlib import Path
 import sys
+from collections.abc import Sequence
+from pathlib import Path
 
 from uupdp_mcp.checker import audit_uupdp, redact_pii, scan_pii
 
 
-def main(argv=None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="uupdp-mcp", description="UU PDP & Indonesian PII CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -26,7 +27,13 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     if args.command in ("scan", "redact"):
-        content = args.text if args.text is not None else (args.file.read_text(encoding="utf-8") if args.file else "")
+        if args.text is not None:
+            content: str = args.text
+        elif args.file is not None:
+            content = args.file.read_text(encoding="utf-8")
+        else:
+            content = ""
+
         if args.command == "scan":
             print(json.dumps(scan_pii(content), indent=2, ensure_ascii=False))
         else:

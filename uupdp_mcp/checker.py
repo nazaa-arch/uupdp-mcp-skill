@@ -1,8 +1,8 @@
 """Core Indonesian PII detection, redaction, and UU PDP (UU No. 27/2022) compliance checker."""
 
-from dataclasses import dataclass, asdict
 import re
-from typing import Any, Dict, List
+from dataclasses import asdict, dataclass
+from typing import Any
 
 
 @dataclass
@@ -15,10 +15,13 @@ class PiiFinding:
     reference: str
 
 
-PII_PATTERNS = [
+PII_PATTERNS: list[tuple[str, re.Pattern[str], str, str]] = [
     (
         "NIK",
-        re.compile(r"\b(?:1[1-9]|21|[37][1-6]|5[1-3]|6[1-5]|[89][12])\d{4}(?:[0-6]\d|7[01])(?:0[1-9]|1[0-2])\d{2}\d{4}\b"),
+        re.compile(
+            r"\b(?:1[1-9]|21|[37][1-6]|5[1-3]|6[1-5]|[89][12])\d{4}"
+            r"(?:[0-6]\d|7[01])(?:0[1-9]|1[0-2])\d{2}\d{4}\b"
+        ),
         "high",
         "UU PDP Pasal 4 ayat (3) - Data Pribadi Umum / Identitas Kependudukan",
     ),
@@ -43,9 +46,9 @@ PII_PATTERNS = [
 ]
 
 
-def scan_pii(text: str) -> List[Dict[str, Any]]:
+def scan_pii(text: str) -> list[dict[str, Any]]:
     """Scan text for Indonesian PII patterns."""
-    findings: List[PiiFinding] = []
+    findings: list[PiiFinding] = []
     for category, pattern, severity, reference in PII_PATTERNS:
         for match in pattern.finditer(text):
             findings.append(
@@ -70,21 +73,49 @@ def redact_pii(text: str) -> str:
     return redacted
 
 
-UUPDP_CONTROLS = [
-    ("explicit_consent", "Persetujuan eksplisit subjek data sebelum pemrosesan", "Pasal 20 ayat (2) huruf a"),
-    ("purpose_limitation", "Tujuan pemrosesan spesifik, sah, dan transparan", "Pasal 27 & Pasal 28"),
-    ("retention_policy", "Kebijakan masa retensi & penghapusan otomatis", "Pasal 43 & Pasal 44"),
-    ("encryption_at_rest", "Enkripsi data pribadi saat disimpan dan ditransmisikan", "Pasal 35"),
-    ("breach_notification_72h", "Prosedur notifikasi kegagalan pelindungan data maksimal 3x24 jam", "Pasal 46"),
-    ("dpo_assigned", "Penunjukan Pejabat Pelindungan Data Pribadi (DPO) bila wajib", "Pasal 53"),
-    ("data_subject_rights", "Mekanisme akses, koreksi, dan penghapusan data oleh pengguna", "Pasal 6 - Pasal 13"),
+UUPDP_CONTROLS: list[tuple[str, str, str]] = [
+    (
+        "explicit_consent",
+        "Persetujuan eksplisit subjek data sebelum pemrosesan",
+        "Pasal 20 ayat (2) huruf a",
+    ),
+    (
+        "purpose_limitation",
+        "Tujuan pemrosesan spesifik, sah, dan transparan",
+        "Pasal 27 & Pasal 28",
+    ),
+    (
+        "retention_policy",
+        "Kebijakan masa retensi & penghapusan otomatis",
+        "Pasal 43 & Pasal 44",
+    ),
+    (
+        "encryption_at_rest",
+        "Enkripsi data pribadi saat disimpan dan ditransmisikan",
+        "Pasal 35",
+    ),
+    (
+        "breach_notification_72h",
+        "Prosedur notifikasi kegagalan pelindungan data maksimal 3x24 jam",
+        "Pasal 46",
+    ),
+    (
+        "dpo_assigned",
+        "Penunjukan Pejabat Pelindungan Data Pribadi (DPO) bila wajib",
+        "Pasal 53",
+    ),
+    (
+        "data_subject_rights",
+        "Mekanisme akses, koreksi, dan penghapusan data oleh pengguna",
+        "Pasal 6 - Pasal 13",
+    ),
 ]
 
 
-def audit_uupdp(metadata: Dict[str, Any]) -> Dict[str, Any]:
+def audit_uupdp(metadata: dict[str, Any]) -> dict[str, Any]:
     """Audit system metadata against key UU PDP No. 27/2022 controls."""
-    passed: List[Dict[str, str]] = []
-    failed: List[Dict[str, str]] = []
+    passed: list[dict[str, str]] = []
+    failed: list[dict[str, str]] = []
 
     for key, desc, article in UUPDP_CONTROLS:
         if bool(metadata.get(key, False)):

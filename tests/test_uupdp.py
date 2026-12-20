@@ -1,4 +1,5 @@
 import unittest
+
 from uupdp_mcp.checker import audit_uupdp, redact_pii, scan_pii
 from uupdp_mcp.mcp_server import handle_request
 
@@ -18,7 +19,9 @@ class TestUupdpMcp(unittest.TestCase):
         self.assertNotIn("3578011508950001", redacted)
 
     def test_audit_uupdp(self):
-        result = audit_uupdp({"system_name": "app", "explicit_consent": True, "encryption_at_rest": True})
+        result = audit_uupdp(
+            {"system_name": "app", "explicit_consent": True, "encryption_at_rest": True}
+        )
         self.assertEqual(result["status"], "NON_COMPLIANT")
         self.assertEqual(result["passed_count"], 2)
 
