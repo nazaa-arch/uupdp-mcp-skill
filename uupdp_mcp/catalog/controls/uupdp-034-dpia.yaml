@@ -4,6 +4,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 34 ayat (1) dan ayat (2)
   excerpt: Pengendali Data Pribadi wajib melakukan penilaian dampak pelindungan Data Pribadi dalam hal pemrosesan Data Pribadi memiliki potensi risiko tinggi terhadap Subjek Data Pribadi, termasuk pengambilan keputusan otomatis, pemrosesan Data Pribadi Spesifik, skala besar, dan penerapan teknologi baru.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Melaksanakan dan mendokumentasikan Penilaian Dampak Pelindungan Data Pribadi (DPIA) sebelum menjalankan pemrosesan berisiko tinggi serta memitigasi risiko yang teridentifikasi.
 accepted_evidence:
   - Dokumen DPIA yang disetujui sebelum peluncuran fitur atau model AI berisiko tinggi.

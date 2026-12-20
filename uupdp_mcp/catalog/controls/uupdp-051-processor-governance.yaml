@@ -4,6 +4,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 51 dan Pasal 52
   excerpt: Dalam hal Pengendali Data Pribadi menunjuk Prosesor Data Pribadi, Prosesor Data Pribadi wajib melakukan pemrosesan Data Pribadi berdasarkan perintah Pengendali Data Pribadi dan wajib memperoleh persetujuan tertulis dari Pengendali sebelum melibatkan prosesor lain.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Memastikan setiap hubungan dengan vendor/prosesor (termasuk penyedia LLM atau cloud) diatur dalam perjanjian pemrosesan data (DPA), hanya memproses sesuai instruksi Pengendali, dan melarang sub-prosesor tanpa persetujuan tertulis.
 accepted_evidence:
   - Perjanjian Pemrosesan Data (Data Processing Agreement / DPA) dengan seluruh vendor/prosesor.

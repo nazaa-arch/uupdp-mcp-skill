@@ -5,6 +5,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 46 ayat (1) dan ayat (2)
   excerpt: Dalam hal terjadi kegagalan pelindungan Data Pribadi, Pengendali Data Pribadi wajib menyampaikan pemberitahuan secara tertulis paling lambat 3 x 24 (tiga kali dua puluh empat) jam kepada Subjek Data Pribadi dan lembaga, memuat Data Pribadi yang terungkap, kapan dan bagaimana terungkap, serta upaya penanganan dan pemulihan.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Memiliki prosedur respons insiden dan templat pemberitahuan tertulis untuk melaporkan kegagalan pelindungan Data Pribadi maksimal 3x24 jam kepada Subjek Data Pribadi dan kanal lembaga pelindungan data yang dapat dikonfigurasi.
 accepted_evidence:
   - Playbook respons insiden kebocoran data dengan SLA notifikasi 3x24 jam.

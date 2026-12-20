@@ -4,6 +4,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 4 ayat (1), ayat (2), dan ayat (3)
   excerpt: Data Pribadi terdiri atas Data Pribadi yang bersifat spesifik (kesehatan, biometrik, genetika, catatan kejahatan, data anak, keuangan pribadi, dll.) dan Data Pribadi yang bersifat umum (nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan, dan data yang dikombinasikan untuk mengidentifikasi seseorang).
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Mengidentifikasi dan mengklasifikasikan setiap elemen data yang diproses ke dalam kategori Data Pribadi Spesifik atau Data Pribadi Umum untuk menentukan tingkat pengamanan dan kewajiban penilaian dampak.
 accepted_evidence:
   - Inventaris data (data inventory / Record of Processing Activities) yang menandai kolom Data Pribadi Spesifik vs Umum.

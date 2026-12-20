@@ -5,6 +5,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 43 dan Pasal 44
   excerpt: Pengendali Data Pribadi wajib mengakhiri pemrosesan Data Pribadi apabila telah mencapai masa retensi, tujuan pemrosesan telah tercapai, atau terdapat permintaan Subjek Data Pribadi, serta wajib menghapus atau memusnahkan Data Pribadi sesuai ketentuan.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Menetapkan jadwal retensi eksplisit untuk setiap kategori data pribadi serta menerapkan mekanisme penghapusan atau pemusnahan otomatis setelah masa retensi berakhir atau tujuan tercapai.
 accepted_evidence:
   - Dokumen jadwal retensi data per kategori data dan dasar hukum penyimpanannya.

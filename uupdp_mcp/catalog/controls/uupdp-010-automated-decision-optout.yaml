@@ -4,6 +4,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 10 ayat (1) dan ayat (2)
   excerpt: Subjek Data Pribadi berhak mengajukan keberatan atas tindakan pengambilan keputusan yang hanya didasarkan pada pemrosesan secara otomatis, termasuk pemrofilan, yang menimbulkan akibat hukum atau berdampak signifikan pada Subjek Data Pribadi.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Menyediakan mekanisme keberatan (opt-out) dan peninjauan oleh manusia (human-in-the-loop) untuk setiap sistem AI atau pemrofilan otomatis yang menghasilkan keputusan berdampak hukum atau signifikan bagi individu.
 accepted_evidence:
   - Alur eskalasi peninjauan manusia (human review) untuk keputusan otomatis/AI.

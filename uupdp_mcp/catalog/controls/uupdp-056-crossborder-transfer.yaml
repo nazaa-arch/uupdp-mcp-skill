@@ -4,6 +4,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 56 ayat (1) s.d. ayat (4)
   excerpt: Pengendali Data Pribadi dapat melakukan transfer Data Pribadi kepada Pengendali dan/atau Prosesor di luar wilayah hukum RI dengan memastikan negara tujuan memiliki tingkat pelindungan setara atau lebih tinggi, atau memastikan terdapat pelindungan yang memadai dan bersifat mengikat, atau memperoleh persetujuan Subjek Data Pribadi.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Memetakan seluruh aliran transfer Data Pribadi lintas negara (termasuk region cloud dan API LLM luar negeri) dan mendokumentasikan dasar hukum transfer berjenjang sesuai Pasal 56 ayat (2)–(4).
 accepted_evidence:
   - Peta aliran data lintas negara (cross-border data flow map) yang mencatat negara tujuan dan penerima data.

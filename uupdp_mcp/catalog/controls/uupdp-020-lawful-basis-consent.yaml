@@ -5,6 +5,8 @@ citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 20 ayat (1) dan ayat (2) huruf a
   excerpt: Pengendali Data Pribadi wajib memiliki dasar pemrosesan Data Pribadi, antara lain persetujuan yang sah secara eksplisit dari Subjek Data Pribadi untuk 1 (satu) atau beberapa tujuan tertentu yang telah disampaikan oleh Pengendali Data Pribadi.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-20"
 obligation: Memastikan setiap aktivitas pemrosesan Data Pribadi memiliki dasar hukum yang sah dan terdokumentasi; apabila menggunakan persetujuan, persetujuan harus eksplisit, terpisah per tujuan, mudah dibuktikan, dan dapat ditarik kembali.
 accepted_evidence:
   - Catatan persetujuan (consent log) memuat identitas subjek data, waktu, versi pemberitahuan privasi, dan tujuan spesifik.

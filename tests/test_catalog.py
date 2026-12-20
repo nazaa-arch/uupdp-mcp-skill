@@ -13,8 +13,10 @@ def test_catalog_loads_all_yaml_controls() -> None:
         assert control.id.startswith("uupdp-")
         assert control.title
         assert control.citation.law
-        assert control.citation.article
+        assert "Pasal" in control.citation.article
         assert control.citation.excerpt
+        assert control.citation.source_url.startswith("https://")
+        assert control.citation.verified_at
         assert control.obligation
         assert len(control.accepted_evidence) >= 2
         assert len(control.assessment_questions) >= 2
