@@ -21,3 +21,11 @@ tags:
   - kebocoran-data
   - notifikasi-72-jam
   - breach
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  lembaga_pdp_dependency: true
+  article_verification: "pending_official_copy"
+  notes: "Kanal pelaporan ke Lembaga PDP dibuat dapat dikonfigurasi karena Lembaga PDP belum terbentuk; tenggat 3x24 jam berlaku bersama PP 33/2026 (efektif 16 Januari 2027, Pasal 225)."

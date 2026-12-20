@@ -88,3 +88,18 @@ def test_mk_decision_recorded_on_pasal_53_dpo() -> None:
     for flag in ("public_service", "large_scale_monitoring", "processes_specific_data"):
         mapped_ids = {c.id for c in catalog.map_system_to_controls({flag: True})}
         assert "uupdp-053-dpo" in mapped_ids
+
+
+def test_every_control_has_pp33_2026_layer() -> None:
+    load_catalog.cache_clear()
+    catalog = load_catalog()
+    for control in catalog.controls:
+        assert control.pp33_2026 is not None
+        assert control.pp33_2026.effective_date == "2027-01-16"
+        assert "Pasal 185" in control.pp33_2026.administrative_fine_ref
+        serialized = control.to_dict()
+        assert serialized["pp33_2026"]["effective_date"] == "2027-01-16"
+
+    breach = catalog.get_control("uupdp-046-breach-notification")
+    assert breach is not None and breach.pp33_2026 is not None
+    assert breach.pp33_2026.lembaga_pdp_dependency is True
