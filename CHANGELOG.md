@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-20
+
+### Fixed
+- Perbaiki langkah `Generate CycloneDX SBOM` di `.github/workflows/release.yml` agar memanggil `cyclonedx-py` lewat `uvx --from "cyclonedx-bom==9.0.2"` sehingga artefak wheel, sdist, SBOM CycloneDX, dan build provenance attestation terbangun dengan benar.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
@@ -68,7 +73,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.3.0...v0.4.0

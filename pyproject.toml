@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "uupdp-mcp-skill"
-version = "1.0.0"
+version = "1.0.1"
 description = "Versioned, article-cited control catalog for Indonesia's Personal Data Protection Law (UU 27/2022), exposed as an MCP server and Agent Skill."
 readme = "README.md"
 license = { file = "LICENSE" }
