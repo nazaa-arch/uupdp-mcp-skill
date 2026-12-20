@@ -1,6 +1,16 @@
 """Tests for the versioned UU PDP control catalog."""
 
-from uupdp_mcp.catalog import VALID_ROLES, load_catalog
+import re
+
+from uupdp_mcp.catalog import VALID_ROLES, get_catalog_version, load_catalog
+
+
+def test_catalog_has_semver_manifest() -> None:
+    load_catalog.cache_clear()
+    catalog = load_catalog()
+    assert re.match(r"^\d+\.\d+\.\d+$", get_catalog_version())
+    assert catalog.manifest.catalog_version == get_catalog_version()
+    assert "bukan nasihat hukum" in catalog.manifest.disclaimer.lower()
 
 
 def test_catalog_loads_all_yaml_controls() -> None:
