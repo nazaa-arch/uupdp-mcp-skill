@@ -1,0 +1,20 @@
+id: uupdp-027-purpose-limitation
+legacy_key: purpose_limitation
+title: Pembatasan Tujuan dan Transparansi Pemrosesan
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 27 dan Pasal 28
+  excerpt: Pengendali Data Pribadi wajib melakukan pemrosesan Data Pribadi secara terbatas dan spesifik, sah secara hukum, dan transparan, serta sesuai dengan tujuan pemrosesan Data Pribadi.
+obligation: Membatasi pengumpulan dan pemrosesan Data Pribadi hanya pada tujuan yang spesifik, sah, dan telah diberitahukan sebelumnya secara transparan kepada Subjek Data Pribadi.
+accepted_evidence:
+  - Pemberitahuan privasi (privacy notice) yang menjelaskan tujuan pemrosesan secara jelas sebelum data dikumpulkan.
+  - Kebijakan minimisasi data dan tinjauan berkala agar data tidak dipakai di luar tujuan awal tanpa dasar hukum baru.
+assessment_questions:
+  - Apakah tujuan pemrosesan setiap kolom data pribadi didokumentasikan dan disampaikan kepada pengguna?
+  - Apakah ada kontrol teknis atau prosedural untuk mencegah penggunaan ulang data (misalnya untuk pelatihan AI) di luar tujuan awal?
+roles:
+  - pengendali
+tags:
+  - tujuan-pemrosesan
+  - transparansi
+  - minimisasi

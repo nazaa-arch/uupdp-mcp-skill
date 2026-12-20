@@ -1,0 +1,21 @@
+id: uupdp-053-dpo
+legacy_key: dpo_assigned
+title: Penunjukan Pejabat atau Petugas Pelindungan Data Pribadi (DPO)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 53 ayat (1) dan ayat (2)
+  excerpt: Pengendali Data Pribadi dan Prosesor Data Pribadi wajib menunjuk pejabat atau petugas yang melaksanakan fungsi pelindungan Data Pribadi dalam hal pemrosesan untuk kepentingan pelayanan publik, kegiatan inti memerlukan pemantauan teratur dan sistematis dalam skala besar, atau pemrosesan skala besar atas Data Pribadi spesifik dan/atau data tindak pidana.
+obligation: Menunjuk Pejabat/Petugas Pelindungan Data Pribadi (DPO) apabila memenuhi salah satu atau lebih kriteria Pasal 53 ayat (1) huruf a, b, atau c, dengan kompetensi hukum, pelindungan data, dan praktik bisnis.
+accepted_evidence:
+  - Surat penunjukan resmi Pejabat/Petugas Pelindungan Data Pribadi (DPO) internal atau eksternal.
+  - Uraian tugas, kontak publik DPO, dan bukti independensi/kompetensi pelaksanaan fungsi DPO.
+assessment_questions:
+  - Apakah organisasi memenuhi salah satu kriteria Pasal 53 ayat (1) (pelayanan publik, pemantauan sistematis skala besar, atau pemrosesan skala besar data spesifik/tindak pidana)?
+  - Jika ya, apakah DPO telah ditunjuk secara resmi dan kontak resminya tersedia bagi subjek data?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - dpo
+  - pejabat-pdp
+  - tata-kelola

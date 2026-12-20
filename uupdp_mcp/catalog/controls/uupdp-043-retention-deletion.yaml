@@ -1,0 +1,21 @@
+id: uupdp-043-retention-deletion
+legacy_key: retention_policy
+title: Masa Retensi, Pengakhiran Pemrosesan, dan Penghapusan Data
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 43 dan Pasal 44
+  excerpt: Pengendali Data Pribadi wajib mengakhiri pemrosesan Data Pribadi apabila telah mencapai masa retensi, tujuan pemrosesan telah tercapai, atau terdapat permintaan Subjek Data Pribadi, serta wajib menghapus atau memusnahkan Data Pribadi sesuai ketentuan.
+obligation: Menetapkan jadwal retensi eksplisit untuk setiap kategori data pribadi serta menerapkan mekanisme penghapusan atau pemusnahan otomatis setelah masa retensi berakhir atau tujuan tercapai.
+accepted_evidence:
+  - Dokumen jadwal retensi data per kategori data dan dasar hukum penyimpanannya.
+  - Mekanisme/job penghapusan otomatis (TTL/purge job) beserta log eksekusi penghapusan.
+assessment_questions:
+  - Apakah setiap kategori data pribadi memiliki batas waktu retensi yang terdokumentasi?
+  - Apakah terdapat mekanisme otomatis atau terjadwal untuk menghapus/memusnahkan data setelah melewati masa retensi?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - retensi
+  - penghapusan
+  - pemusnahan

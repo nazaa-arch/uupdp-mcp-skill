@@ -1,0 +1,20 @@
+id: uupdp-010-automated-decision-optout
+title: Hak Keberatan atas Keputusan Berbasis Pemrosesan Otomatis
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 10 ayat (1) dan ayat (2)
+  excerpt: Subjek Data Pribadi berhak mengajukan keberatan atas tindakan pengambilan keputusan yang hanya didasarkan pada pemrosesan secara otomatis, termasuk pemrofilan, yang menimbulkan akibat hukum atau berdampak signifikan pada Subjek Data Pribadi.
+obligation: Menyediakan mekanisme keberatan (opt-out) dan peninjauan oleh manusia (human-in-the-loop) untuk setiap sistem AI atau pemrofilan otomatis yang menghasilkan keputusan berdampak hukum atau signifikan bagi individu.
+accepted_evidence:
+  - Alur eskalasi peninjauan manusia (human review) untuk keputusan otomatis/AI.
+  - Pemberitahuan transparan kepada pengguna bahwa keputusan dibuat secara otomatis beserta cara mengajukan keberatan.
+assessment_questions:
+  - Apakah sistem membuat keputusan otomatis (seperti skor kredit, seleksi, moderasi akun) yang berdampak signifikan pada pengguna?
+  - Apakah pengguna dapat mengajukan keberatan dan meminta peninjauan oleh manusia atas keputusan tersebut?
+roles:
+  - pengendali
+tags:
+  - keputusan-otomatis
+  - ai
+  - pemrofilan
+  - opt-out

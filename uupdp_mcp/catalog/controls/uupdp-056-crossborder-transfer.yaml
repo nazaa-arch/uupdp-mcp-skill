@@ -1,0 +1,19 @@
+id: uupdp-056-crossborder-transfer
+title: Transfer Data Pribadi ke Luar Wilayah Hukum Indonesia
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 56 ayat (1) s.d. ayat (4)
+  excerpt: Pengendali Data Pribadi dapat melakukan transfer Data Pribadi kepada Pengendali dan/atau Prosesor di luar wilayah hukum RI dengan memastikan negara tujuan memiliki tingkat pelindungan setara atau lebih tinggi, atau memastikan terdapat pelindungan yang memadai dan bersifat mengikat, atau memperoleh persetujuan Subjek Data Pribadi.
+obligation: Memetakan seluruh aliran transfer Data Pribadi lintas negara (termasuk region cloud dan API LLM luar negeri) dan mendokumentasikan dasar hukum transfer berjenjang sesuai Pasal 56 ayat (2)–(4).
+accepted_evidence:
+  - Peta aliran data lintas negara (cross-border data flow map) yang mencatat negara tujuan dan penerima data.
+  - Dokumen penilaian kesetaraan pelindungan, klausul kontrak baku/mengikat, atau catatan persetujuan eksplisit untuk transfer.
+assessment_questions:
+  - Apakah sistem mengirim atau menyimpan data pribadi ke server atau penyedia API di luar wilayah hukum Indonesia?
+  - Apakah mekanisme pengamanan transfer sesuai urutan Pasal 56 (kesetaraan, pelindungan mengikat, atau persetujuan subjek data) telah terdokumentasi?
+roles:
+  - pengendali
+tags:
+  - transfer-lintas-negara
+  - cross-border
+  - cloud

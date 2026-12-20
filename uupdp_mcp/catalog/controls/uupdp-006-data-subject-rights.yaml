@@ -1,0 +1,21 @@
+id: uupdp-006-data-subject-rights
+legacy_key: data_subject_rights
+title: Pemenuhan Hak Subjek Data Pribadi (DSR)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 6 s.d. Pasal 13
+  excerpt: Subjek Data Pribadi berhak mendapatkan informasi kejelasan identitas, dasar kepentingan hukum, tujuan pemrosesan, serta berhak melengkapi, memperbarui, memperbaiki, mendapatkan akses/salinan, mengakhiri pemrosesan, menghapus, memusnahkan, dan menarik kembali persetujuan.
+obligation: Menyediakan mekanisme operasional dan teknis bagi Subjek Data Pribadi untuk mengajukan permintaan akses, perbaikan, penghapusan, pembatasan, portabilitas, dan penarikan persetujuan dalam batas waktu yang ditetapkan UU PDP.
+accepted_evidence:
+  - SOP dan SLA penanganan permintaan hak Subjek Data Pribadi (DSR).
+  - Portal atau kanal tiket permintaan akses, koreksi, dan penghapusan data beserta log pemenuhannya.
+assessment_questions:
+  - Apakah pengguna memiliki kanal jelas untuk meminta salinan, perbaikan, atau penghapusan data pribadinya?
+  - Apakah permintaan perbaikan dan penghapusan tercatat dengan waktu tanggap yang terukur?
+roles:
+  - pengendali
+tags:
+  - hak-subjek-data
+  - dsr
+  - akses
+  - penghapusan

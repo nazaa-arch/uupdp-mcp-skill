@@ -1,0 +1,63 @@
+"""Tests for the versioned UU PDP control catalog."""
+
+from uupdp_mcp.catalog import VALID_ROLES, load_catalog
+
+
+def test_catalog_loads_all_yaml_controls() -> None:
+    load_catalog.cache_clear()
+    catalog = load_catalog()
+    assert len(catalog.controls) == 12
+    ids = [c.id for c in catalog.controls]
+    assert len(ids) == len(set(ids)), "Control IDs must be unique"
+    for control in catalog.controls:
+        assert control.id.startswith("uupdp-")
+        assert control.title
+        assert control.citation.law
+        assert control.citation.article
+        assert control.citation.excerpt
+        assert control.obligation
+        assert len(control.accepted_evidence) >= 2
+        assert len(control.assessment_questions) >= 2
+        assert set(control.roles).issubset(VALID_ROLES)
+
+
+def test_get_control_by_id_and_legacy_key() -> None:
+    catalog = load_catalog()
+    by_id = catalog.get_control("uupdp-046-breach-notification")
+    by_legacy = catalog.get_control("breach_notification_72h")
+    assert by_id is not None
+    assert by_id == by_legacy
+    assert catalog.get_control("nonexistent-control") is None
+
+
+def test_search_obligations_filters_by_query_and_role() -> None:
+    catalog = load_catalog()
+    breach = catalog.search_obligations("3x24")
+    assert any(c.id == "uupdp-046-breach-notification" for c in breach)
+
+    prosesor_controls = catalog.search_obligations("", role="prosesor")
+    assert len(prosesor_controls) >= 5
+    assert all("prosesor" in c.roles for c in prosesor_controls)
+
+
+def test_map_system_to_controls_respects_profile() -> None:
+    catalog = load_catalog()
+    minimal = catalog.map_system_to_controls({"role": "pengendali"})
+    minimal_ids = {c.id for c in minimal}
+    assert "uupdp-020-lawful-basis-consent" in minimal_ids
+    assert "uupdp-056-crossborder-transfer" not in minimal_ids
+    assert "uupdp-010-automated-decision-optout" not in minimal_ids
+
+    high_risk = catalog.map_system_to_controls(
+        {
+            "role": "pengendali",
+            "cross_border_transfer": True,
+            "automated_decision_making": True,
+            "processes_specific_data": True,
+        }
+    )
+    high_risk_ids = {c.id for c in high_risk}
+    assert "uupdp-056-crossborder-transfer" in high_risk_ids
+    assert "uupdp-010-automated-decision-optout" in high_risk_ids
+    assert "uupdp-034-dpia" in high_risk_ids
+    assert "uupdp-053-dpo" in high_risk_ids

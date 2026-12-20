@@ -1,0 +1,21 @@
+id: uupdp-046-breach-notification
+legacy_key: breach_notification_72h
+title: Pemberitahuan Kegagalan Pelindungan Data Pribadi (3x24 Jam)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 46 ayat (1) dan ayat (2)
+  excerpt: Dalam hal terjadi kegagalan pelindungan Data Pribadi, Pengendali Data Pribadi wajib menyampaikan pemberitahuan secara tertulis paling lambat 3 x 24 (tiga kali dua puluh empat) jam kepada Subjek Data Pribadi dan lembaga, memuat Data Pribadi yang terungkap, kapan dan bagaimana terungkap, serta upaya penanganan dan pemulihan.
+obligation: Memiliki prosedur respons insiden dan templat pemberitahuan tertulis untuk melaporkan kegagalan pelindungan Data Pribadi maksimal 3x24 jam kepada Subjek Data Pribadi dan kanal lembaga pelindungan data yang dapat dikonfigurasi.
+accepted_evidence:
+  - Playbook respons insiden kebocoran data dengan SLA notifikasi 3x24 jam.
+  - Templat pemberitahuan tertulis yang memuat tiga unsur wajib Pasal 46 ayat (2) serta bukti latihan (tabletop exercise).
+assessment_questions:
+  - Apakah tim memiliki prosedur eskalasi insiden yang mampu mendeteksi dan menilai kebocoran data di bawah 72 jam?
+  - Apakah templat pemberitahuan mencakup jenis data terungkap, waktu/kronologi, dan upaya penanganan serta pemulihan?
+roles:
+  - pengendali
+tags:
+  - insiden
+  - kebocoran-data
+  - notifikasi-72-jam
+  - breach
