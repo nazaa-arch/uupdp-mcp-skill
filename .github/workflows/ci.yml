@@ -43,3 +43,6 @@ jobs:
 
       - name: Run tests with coverage gate (>= 85%)
         run: uv run pytest --cov=uupdp_mcp --cov-report=term-missing --cov-fail-under=85
+
+      - name: Run end-to-end example
+        run: uv run python examples/run_audit_example.py
