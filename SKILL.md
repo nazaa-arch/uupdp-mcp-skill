@@ -1,15 +1,49 @@
 ---
 name: uupdp-compliance
-description: Audit kode, payload API, dan dokumentasi sistem terhadap kepatuhan UU PDP (UU No. 27/2022) serta mendeteksi/meredaksi PII Indonesia (NIK, NPWP, nomor HP, email).
+description: Audit kode, payload API, dan arsitektur sistem terhadap katalog kontrol UU PDP (UU No. 27/2022) dan lapisan PP 33/2026 serta mendeteksi/meredaksi PII Indonesia (NIK, NPWP, nomor HP, email).
 ---
 
-# UU PDP Compliance & Indonesian PII Guard Skill
+# UU PDP Control Catalog & Indonesian PII Guard Skill
+
+> **Bukan nasihat hukum.** Katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan. Verifikasi penetapan kepatuhan resmi bersama praktisi hukum.
 
 Gunakan skill ini saat:
-- Memeriksa apakah log, prompt, atau dataset mengandung data pribadi penduduk Indonesia (NIK, NPWP, HP).
-- Meninjau arsitektur fitur baru yang menyimpan/memproses data pengguna di Indonesia.
+- Melakukan audit awal arsitektur atau fitur baru yang memproses data pribadi penduduk Indonesia.
+- Memetakan profil sistem (peran pengendali/prosesor, transfer lintas negara, pemrosesan otomatis/AI, data spesifik) ke kontrol UU 27/2022 dan lapisan PP 33/2026.
+- Memeriksa apakah log, prompt LLM, atau dataset mengandung PII Indonesia (NIK, NPWP, nomor HP Indonesia, email).
 
-## Perintah CLI
-- Scan PII: `python -m uupdp_mcp.cli scan --file <path>`
-- Redaksi PII: `python -m uupdp_mcp.cli redact --file <path>`
-- Audit Sistem: `python -m uupdp_mcp.cli audit --config <system_metadata.json>`
+## Alur Audit Sistem Menggunakan Katalog
+
+1. **Tentukan profil sistem** dalam JSON (peran `pengendali` atau `prosesor`, apakah ada `cross_border_transfer`, `automated_decision_making`, `processes_specific_data`, `public_service`, `large_scale_monitoring`, `high_risk_processing`).
+2. **Petakan kontrol yang berlaku** dengan tool MCP `map_system_to_controls` atau CLI `uupdp-mcp catalog map --profile <profile.json>`.
+3. **Telusuri detail tiap kontrol** dengan `get_control` (mengembalikan rujukan pasal JDIH, kewajiban, bukti yang diterima, pertanyaan asesmen, catatan Putusan MK Pasal 53 ayat (1) huruf b, dan lapisan PP 33/2026).
+4. **Cari kewajiban spesifik** berdasarkan kata kunci dan peran menggunakan `search_obligations`.
+5. **Pindai dan redaksi PII** pada sampel log/payload menggunakan `scan_indonesian_pii` dan `redact_indonesian_pii`.
+6. **Catat keterbatasan**: nomor pasal pelaksana spesifik PP 33/2026 yang belum diverifikasi dari salinan resmi serta kontrol yang bergantung pada Lembaga PDP (yang belum terbentuk) ditandai secara eksplisit di output katalog.
+
+## Tool MCP (`uupdp-mcp-server`)
+
+| Tool | Kegunaan |
+|---|---|
+| `get_control` | Mengambil detail kontrol UU PDP berdasarkan ID kanonik (`uupdp-046-breach-notification`) atau `legacy_key`. |
+| `search_obligations` | Mencari kewajiban UU PDP berdasarkan kata kunci dan filter peran (`pengendali`/`prosesor`). |
+| `map_system_to_controls` | Memetakan profil sistem ke daftar kontrol UU PDP yang berlaku. |
+| `scan_indonesian_pii` | Mendeteksi NIK, NPWP, nomor HP Indonesia, dan email pada teks. |
+| `redact_indonesian_pii` | Menyamarkan PII Indonesia sebelum masuk ke log atau prompt LLM. |
+| `audit_uupdp_compliance` | Menghitung skor kesiapan dari metadata boolean 7 kontrol dasar. |
+
+## Perintah CLI (`uupdp-mcp`)
+
+```bash
+# Katalog kontrol
+uupdp-mcp catalog map --profile system_profile.json
+uupdp-mcp catalog get uupdp-053-dpo
+uupdp-mcp catalog search --query "3x24" --role pengendali
+
+# Deteksi & redaksi PII (gunakan data sintetis untuk contoh)
+uupdp-mcp scan --file sample.txt
+uupdp-mcp redact --file sample.txt
+
+# Audit metadata cepat
+uupdp-mcp audit --config examples/sample_system.json
+```
