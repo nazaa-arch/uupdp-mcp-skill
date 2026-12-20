@@ -1,0 +1,153 @@
+{
+  "notice": "Seluruh sampel PII di dataset evaluasi ini bersifat SINTETIS (bukan data penduduk asli) dan dirancang untuk mengukur akurasi deteksi serta keterbatasan validator secara jujur.",
+  "pii_cases": [
+    {
+      "id": "pii-01",
+      "description": "NIK laki-laki valid (Jawa Timur, 15-08-1995)",
+      "text": "Pemohon dengan NIK 3578011508950001 mengajukan verifikasi.",
+      "expected": [["NIK", "3578011508950001"]]
+    },
+    {
+      "id": "pii-02",
+      "description": "NIK perempuan valid (+40 hari, DKI Jakarta, 15-08-1995 -> 55)",
+      "text": "Data kependudukan: 3171025508950002 terlampir.",
+      "expected": [["NIK", "3171025508950002"]]
+    },
+    {
+      "id": "pii-03",
+      "description": "NIK kabisat valid (29 Feb 2000)",
+      "text": "NIK 3273012902000001 terdaftar.",
+      "expected": [["NIK", "3273012902000001"]]
+    },
+    {
+      "id": "pii-04",
+      "description": "Negatif: nomor pesanan 16 digit dengan tanggal tidak valid (31 Feb)",
+      "text": "Nomor transaksi 3578013102950001 telah dibayar.",
+      "expected": []
+    },
+    {
+      "id": "pii-05",
+      "description": "Negatif: 16 digit dengan kode provinsi 00 tidak valid",
+      "text": "Kode referensi 0078011508950001 tidak mengandung PII.",
+      "expected": []
+    },
+    {
+      "id": "pii-06",
+      "description": "Negatif: 16 digit dengan nomor urut 0000",
+      "text": "Batch ID 3578011508950000 selesai diproses.",
+      "expected": []
+    },
+    {
+      "id": "pii-07",
+      "description": "NPWP 15 digit berformat standar",
+      "text": "NPWP perusahaan tercatat 12.345.678.9-012.345 di faktur.",
+      "expected": [["NPWP", "12.345.678.9-012.345"]]
+    },
+    {
+      "id": "pii-08",
+      "description": "Nomor HP Indonesia format 08 tanpa pemisah",
+      "text": "Hubungi petugas di 081234567890 untuk bantuan.",
+      "expected": [["PHONE_ID", "081234567890"]]
+    },
+    {
+      "id": "pii-09",
+      "description": "Nomor HP Indonesia format +628 tanpa pemisah",
+      "text": "WhatsApp aktif: +6285712345678.",
+      "expected": [["PHONE_ID", "+6285712345678"]]
+    },
+    {
+      "id": "pii-10",
+      "description": "Nomor HP Indonesia dengan tanda hubung (kasus sulit/keterbatasan regex)",
+      "text": "Kontak darurat: 0812-3456-7890.",
+      "expected": [["PHONE_ID", "0812-3456-7890"]]
+    },
+    {
+      "id": "pii-11",
+      "description": "Email standar domain .id",
+      "text": "Kirim salinan ke budi.santoso@contoh.id segera.",
+      "expected": [["EMAIL", "budi.santoso@contoh.id"]]
+    },
+    {
+      "id": "pii-12",
+      "description": "Kombinasi 4 kategori PII sekaligus",
+      "text": "NIK 3578011508950001, NPWP 12.345.678.9-012.345, HP 6281312345678, email ani@example.co.id",
+      "expected": [
+        ["NIK", "3578011508950001"],
+        ["NPWP", "12.345.678.9-012.345"],
+        ["PHONE_ID", "6281312345678"],
+        ["EMAIL", "ani@example.co.id"]
+      ]
+    },
+    {
+      "id": "pii-13",
+      "description": "Negatif: nomor telepon kantor (021) dan teks biasa",
+      "text": "Kantor pusat (021) 5551234 buka pukul 08:00 WIB.",
+      "expected": []
+    },
+    {
+      "id": "pii-14",
+      "description": "Negatif: nomor 16 digit menyerupai struktur NIK (false positive bawaan tanpa konteks semantik)",
+      "text": "Nomor kartu loyalitas 3171011205900001 belum aktif.",
+      "expected": []
+    }
+  ],
+  "catalog_mapping_cases": [
+    {
+      "id": "map-01",
+      "description": "Aplikasi UMKM domestik sederhana (pengendali, tanpa AI/cross-border/data spesifik)",
+      "profile": {"role": "pengendali"},
+      "expected_must_include": [
+        "uupdp-004-data-classification",
+        "uupdp-006-data-subject-rights",
+        "uupdp-020-lawful-basis-consent",
+        "uupdp-035-security-encryption",
+        "uupdp-046-breach-notification"
+      ],
+      "expected_must_exclude": [
+        "uupdp-010-automated-decision-optout",
+        "uupdp-034-dpia",
+        "uupdp-053-dpo",
+        "uupdp-056-crossborder-transfer"
+      ]
+    },
+    {
+      "id": "map-02",
+      "description": "Fintech credit scoring AI dengan transfer cloud luar negeri",
+      "profile": {
+        "role": "pengendali",
+        "automated_decision_making": true,
+        "cross_border_transfer": true,
+        "processes_specific_data": true
+      },
+      "expected_must_include": [
+        "uupdp-010-automated-decision-optout",
+        "uupdp-034-dpia",
+        "uupdp-053-dpo",
+        "uupdp-056-crossborder-transfer"
+      ],
+      "expected_must_exclude": []
+    },
+    {
+      "id": "map-03",
+      "description": "Vendor SaaS sebagai Prosesor Data Pribadi",
+      "profile": {"role": "prosesor", "large_scale_monitoring": true},
+      "expected_must_include": [
+        "uupdp-035-security-encryption",
+        "uupdp-043-retention-deletion",
+        "uupdp-051-processor-governance",
+        "uupdp-053-dpo"
+      ],
+      "expected_must_exclude": [
+        "uupdp-020-lawful-basis-consent",
+        "uupdp-046-breach-notification"
+      ]
+    },
+    {
+      "id": "map-04",
+      "description": "Layanan publik (memicu DPO secara tunggal pasca Putusan MK 151/PUU-XXII/2024)",
+      "profile": {"role": "pengendali", "public_service": true},
+      "expected_must_include": ["uupdp-053-dpo"],
+      "expected_must_exclude": ["uupdp-056-crossborder-transfer"]
+    }
+  ]
+}

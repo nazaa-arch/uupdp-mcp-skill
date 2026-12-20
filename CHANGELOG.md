@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-20
+
+### Added
+- Daftar periksa peninjauan hukum (`docs/legal-review-checklist.md`) dan pencatatan jujur status `pending_external_legal_review` (issue #28 / `v1.1.0`) di `manifest.yaml` dan `catalog/CHANGELOG.md`.
+- Panduan konsumsi paket untuk 5 repo kepatuhan hilir (`docs/downstream-usage.md`) dan test integrasi konsumen (`tests/test_downstream_consumer.py`).
+- Harness evaluasi deterministik (`eval/run_eval.py`, `eval/dataset.json`, `eval/results.json`) dengan interval kepercayaan 95% Wilson serta ringkasan hasil dan keterbatasan di `README.md`.
+
 ## [0.4.0] - 2026-12-20
 
 ### Added
@@ -50,7 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.1.0...v0.2.0

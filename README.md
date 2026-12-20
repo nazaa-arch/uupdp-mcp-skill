@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml)
 
-> **Status: dalam pengembangan (`v0.2.0` Fondasi).** API publik belum dibekukan sebelum `v1.0.0`.
+> **Status: dalam pengembangan (`v0.5.0` Review dan konsumsi).** API publik belum dibekukan sebelum `v1.0.0`.
 >
 > **Disclaimer bukan nasihat hukum:** Perangkat lunak dan katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, **bukan nasihat hukum**. Rujukan pasal mengacu pada teks resmi [UU No. 27 Tahun 2022 (JDIH Komdigi)](https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022). Konsultasikan dengan praktisi hukum untuk penetapan kepatuhan resmi.
 
@@ -37,11 +37,22 @@ uv run mypy uupdp_mcp
 uv run pytest --cov=uupdp_mcp --cov-fail-under=70
 ```
 
-## Keterbatasan Saat Ini (`v0.2.0`)
+## Hasil Evaluasi (`eval/results.json`)
 
-- Deteksi PII masih berbasis ekspresi reguler (regex) untuk 4 kategori (`NIK`, `NPWP`, `PHONE_ID`, `EMAIL`) dan belum melakukan validasi kalender/wilayah NIK secara penuh atau deteksi konteks semantik (false positive/negative masih mungkin terjadi).
-- Daftar kontrol di `uupdp_mcp/checker.py` masih 7 kontrol boolean dasar; katalog kontrol YAML terversi dengan rujukan UU 27/2022, catatan Putusan MK Pasal 53 ayat (1) huruf b, dan lapisan PP 33/2026 dijadwalkan pada `v0.3.0`.
-- Data di `examples/sample_system.json` bersifat sintetis.
+Evaluasi dijalankan secara deterministik lewat `uv run python eval/run_eval.py` pada dataset sintetis `eval/dataset.json` (14 kasus PII + 4 skenario pemetaan katalog):
+
+| Metrik | Hasil | Interval Kepercayaan 95% (Wilson) |
+|---|---|---|
+| PII Precision (TP=11, FP=1) | 91.67% | 64.61% – 98.51% |
+| PII Recall (TP=11, FN=1) | 91.67% | 64.61% – 98.51% |
+| PII Exact Case Accuracy (12/14) | 85.71% | 60.06% – 95.99% |
+| Catalog Mapping Accuracy (4/4) | 100.00% | 51.01% – 100.00% |
+
+**Keterbatasan yang terungkap dari evaluasi:**
+- **False positive tanpa konteks (`pii-14`):** angka 16 digit non-NIK (misalnya nomor kartu loyalitas) yang kebetulan memenuhi kode provinsi + tanggal lahir tetap terdeteksi sebagai NIK.
+- **False negative nomor HP berpemisah (`pii-10`):** nomor HP dengan tanda hubung di teks bebas (`0812-3456-7890`) belum tertangkap oleh `scan_pii` (walaupun `validate_phone_id` menerimanya).
+- **Ukuran sampel kecil:** interval kepercayaan 95% lebar karena dataset evaluasi sintetis hanya berisi 14 + 4 kasus.
+- **Status tinjauan hukum:** katalog belum ditinjau praktisi hukum independen (`pending_external_legal_review`, dilacak di [issue #28](https://github.com/nazaa-arch/uupdp-mcp-skill/issues/28) / `v1.1.0`), dan nomor pasal pelaksana spesifik PP 33/2026 masih berstatus `pending_official_copy`.
 
 ## Pengungkapan Bantuan AI
 
