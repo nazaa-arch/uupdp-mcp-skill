@@ -1,9 +1,13 @@
-"""Minimal JSON-RPC 2.0 MCP server over stdio for UU PDP compliance tools."""
+"""JSON-RPC 2.0 MCP server over stdio for UU PDP control catalog and PII tools."""
+
+from __future__ import annotations
 
 import json
 import sys
 from typing import Any
 
+from uupdp_mcp import __version__
+from uupdp_mcp.catalog import load_catalog
 from uupdp_mcp.checker import audit_uupdp, redact_pii, scan_pii
 
 TOOLS: list[dict[str, Any]] = [
@@ -34,10 +38,93 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["metadata"],
         },
     },
+    {
+        "name": "get_control",
+        "description": (
+            "Retrieve a specific UU PDP / PP 33/2026 control by canonical ID or legacy key."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {"control_id": {"type": "string"}},
+            "required": ["control_id"],
+        },
+    },
+    {
+        "name": "search_obligations",
+        "description": (
+            "Search UU PDP obligations and controls by keyword and optional role "
+            "(pengendali or prosesor)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "role": {"type": "string", "enum": ["pengendali", "prosesor"]},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "map_system_to_controls",
+        "description": (
+            "Map a system profile (role, cross_border_transfer, automated_decision_making, "
+            "processes_specific_data, public_service, large_scale_monitoring, high_risk_processing)"
+            " to applicable UU PDP controls."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {"profile": {"type": "object"}},
+            "required": ["profile"],
+        },
+    },
 ]
 
 
+def _call_tool(name: str, args: dict[str, Any]) -> tuple[Any, dict[str, Any] | None]:
+    catalog = load_catalog()
+
+    if name == "scan_indonesian_pii":
+        return scan_pii(str(args.get("text", ""))), None
+    if name == "redact_indonesian_pii":
+        return {"redacted_text": redact_pii(str(args.get("text", "")))}, None
+    if name == "audit_uupdp_compliance":
+        return audit_uupdp(dict(args.get("metadata", {}))), None
+    if name == "get_control":
+        control_id = str(args.get("control_id", ""))
+        control = catalog.get_control(control_id)
+        if control is None:
+            return None, {"code": -32602, "message": f"Control not found: {control_id}"}
+        return {
+            "catalog_version": catalog.manifest.catalog_version,
+            "disclaimer": catalog.manifest.disclaimer,
+            "control": control.to_dict(),
+        }, None
+    if name == "search_obligations":
+        query = str(args.get("query", ""))
+        role_val = args.get("role")
+        role = str(role_val) if role_val is not None else None
+        matches = catalog.search_obligations(query, role=role)
+        return {
+            "catalog_version": catalog.manifest.catalog_version,
+            "disclaimer": catalog.manifest.disclaimer,
+            "count": len(matches),
+            "controls": [c.to_dict() for c in matches],
+        }, None
+    if name == "map_system_to_controls":
+        profile = dict(args.get("profile", {}))
+        mapped = catalog.map_system_to_controls(profile)
+        return {
+            "catalog_version": catalog.manifest.catalog_version,
+            "disclaimer": catalog.manifest.disclaimer,
+            "count": len(mapped),
+            "controls": [c.to_dict() for c in mapped],
+        }, None
+
+    return None, {"code": -32601, "message": f"Unknown tool: {name}"}
+
+
 def handle_request(req: dict[str, Any]) -> dict[str, Any]:
+    """Process a single JSON-RPC 2.0 MCP request."""
     req_id = req.get("id")
     method = req.get("method")
     params: dict[str, Any] = req.get("params", {})
@@ -46,26 +133,16 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
         result: dict[str, Any] = {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "uupdp-mcp-skill", "version": "0.1.0"},
+            "serverInfo": {"name": "uupdp-mcp-skill", "version": __version__},
         }
     elif method == "tools/list":
         result = {"tools": TOOLS}
     elif method == "tools/call":
-        name = params.get("name")
-        args: dict[str, Any] = params.get("arguments", {})
-        payload: Any
-        if name == "scan_indonesian_pii":
-            payload = scan_pii(str(args.get("text", "")))
-        elif name == "redact_indonesian_pii":
-            payload = {"redacted_text": redact_pii(str(args.get("text", "")))}
-        elif name == "audit_uupdp_compliance":
-            payload = audit_uupdp(dict(args.get("metadata", {})))
-        else:
-            return {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "error": {"code": -32601, "message": f"Unknown tool: {name}"},
-            }
+        name = str(params.get("name", ""))
+        args: dict[str, Any] = dict(params.get("arguments", {}))
+        payload, error = _call_tool(name, args)
+        if error is not None:
+            return {"jsonrpc": "2.0", "id": req_id, "error": error}
         result = {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}]}
     else:
         return {
@@ -78,11 +155,21 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
+    """Run JSON-RPC 2.0 MCP server loop over stdin/stdout."""
     for line in sys.stdin:
         line = line.strip()
         if not line:
             continue
-        response = handle_request(json.loads(line))
+        try:
+            request = json.loads(line)
+        except json.JSONDecodeError as exc:
+            response: dict[str, Any] = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": f"Parse error: {exc.msg}"},
+            }
+        else:
+            response = handle_request(request)
         sys.stdout.write(json.dumps(response, ensure_ascii=False) + "\n")
         sys.stdout.flush()
 

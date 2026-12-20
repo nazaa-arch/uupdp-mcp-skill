@@ -9,20 +9,24 @@ from uupdp_mcp.catalog import (
     get_catalog_version,
     load_catalog,
 )
-from uupdp_mcp.checker import (
+from uupdp_mcp.checker import UUPDP_CONTROLS, audit_uupdp
+from uupdp_mcp.pii import (
     PII_PATTERNS,
-    UUPDP_CONTROLS,
+    VALID_PROVINCE_CODES,
     PiiFinding,
-    audit_uupdp,
     redact_pii,
     scan_pii,
+    validate_nik,
+    validate_npwp,
+    validate_phone_id,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "PII_PATTERNS",
     "UUPDP_CONTROLS",
+    "VALID_PROVINCE_CODES",
     "ArticleCitation",
     "CatalogManifest",
     "Control",
@@ -35,4 +39,7 @@ __all__ = [
     "load_catalog",
     "redact_pii",
     "scan_pii",
+    "validate_nik",
+    "validate_npwp",
+    "validate_phone_id",
 ]

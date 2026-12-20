@@ -1,77 +1,18 @@
-"""Core Indonesian PII detection, redaction, and UU PDP (UU No. 27/2022) compliance checker."""
+"""UU PDP (UU No. 27/2022) compliance checker and backward-compatible PII re-exports."""
 
-import re
-from dataclasses import asdict, dataclass
+from __future__ import annotations
+
 from typing import Any
 
-
-@dataclass
-class PiiFinding:
-    category: str
-    value: str
-    start: int
-    end: int
-    severity: str
-    reference: str
-
-
-PII_PATTERNS: list[tuple[str, re.Pattern[str], str, str]] = [
-    (
-        "NIK",
-        re.compile(
-            r"\b(?:1[1-9]|21|[37][1-6]|5[1-3]|6[1-5]|[89][12])\d{4}"
-            r"(?:[0-6]\d|7[01])(?:0[1-9]|1[0-2])\d{2}\d{4}\b"
-        ),
-        "high",
-        "UU PDP Pasal 4 ayat (3) - Data Pribadi Umum / Identitas Kependudukan",
-    ),
-    (
-        "NPWP",
-        re.compile(r"\b\d{2}\.\d{3}\.\d{3}\.\d-\d{3}\.\d{3}\b"),
-        "high",
-        "UU PDP Pasal 4 ayat (2) - Data Keuangan Pribadi",
-    ),
-    (
-        "PHONE_ID",
-        re.compile(r"(?<!\d)(?:\+62|62|0)8[1-9][0-9]{7,10}\b"),
-        "medium",
-        "UU PDP Pasal 4 ayat (3) - Data Kontak Pribadi",
-    ),
-    (
-        "EMAIL",
-        re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
-        "medium",
-        "UU PDP Pasal 4 ayat (3) - Data Kontak Pribadi",
-    ),
-]
-
-
-def scan_pii(text: str) -> list[dict[str, Any]]:
-    """Scan text for Indonesian PII patterns."""
-    findings: list[PiiFinding] = []
-    for category, pattern, severity, reference in PII_PATTERNS:
-        for match in pattern.finditer(text):
-            findings.append(
-                PiiFinding(
-                    category=category,
-                    value=match.group(0),
-                    start=match.start(),
-                    end=match.end(),
-                    severity=severity,
-                    reference=reference,
-                )
-            )
-    findings.sort(key=lambda item: item.start)
-    return [asdict(f) for f in findings]
-
-
-def redact_pii(text: str) -> str:
-    """Replace detected Indonesian PII with category tokens."""
-    redacted = text
-    for category, pattern, _, _ in PII_PATTERNS:
-        redacted = pattern.sub(f"[REDACTED_{category}]", redacted)
-    return redacted
-
+from uupdp_mcp.pii import (
+    PII_PATTERNS,
+    PiiFinding,
+    redact_pii,
+    scan_pii,
+    validate_nik,
+    validate_npwp,
+    validate_phone_id,
+)
 
 UUPDP_CONTROLS: list[tuple[str, str, str]] = [
     (
@@ -133,3 +74,16 @@ def audit_uupdp(metadata: dict[str, Any]) -> dict[str, Any]:
         "failed_count": len(failed),
         "failed_controls": failed,
     }
+
+
+__all__ = [
+    "PII_PATTERNS",
+    "UUPDP_CONTROLS",
+    "PiiFinding",
+    "audit_uupdp",
+    "redact_pii",
+    "scan_pii",
+    "validate_nik",
+    "validate_npwp",
+    "validate_phone_id",
+]

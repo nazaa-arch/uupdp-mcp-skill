@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-20
+
+### Added
+- Tool MCP baru pada `uupdp_mcp/mcp_server.py`: `get_control`, `search_obligations`, dan `map_system_to_controls`, serta penanganan error JSON-RPC `-32700` untuk input JSON rusak.
+- Subcommand CLI `uupdp-mcp catalog get|search|map` dengan dokumentasi exit code.
+- Modul reusable `uupdp_mcp/pii.py` untuk validasi, pemindaian, dan redaksi PII Indonesia (`validate_nik` dengan cek kode provinsi & tanggal lahir, `validate_npwp` 15/16 digit, `validate_phone_id`, `scan_pii`, `redact_pii`).
+
+### Changed
+- Perbarui `SKILL.md` dengan panduan audit sistem berbasis katalog kontrol UU PDP / PP 33/2026 dan daftar 6 tool MCP.
+- `uupdp_mcp/checker.py` kini mengekspor ulang fungsi PII dari `uupdp_mcp/pii.py` untuk menjaga kompatibilitas mundur.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added
@@ -39,7 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/releases/tag/v0.1.0

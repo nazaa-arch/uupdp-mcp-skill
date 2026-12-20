@@ -127,7 +127,7 @@ class TestMcpServer:
         assert __version__
 
         list_resp = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
-        assert len(list_resp["result"]["tools"]) == 3
+        assert len(list_resp["result"]["tools"]) == 6
 
     def test_tools_call_all_tools(self) -> None:
         scan_resp = handle_request(
@@ -185,4 +185,4 @@ class TestMcpServer:
             mcp_main()
         resp = json.loads(fake_out.getvalue().strip())
         assert resp["id"] == 9
-        assert len(resp["result"]["tools"]) == 3
+        assert len(resp["result"]["tools"]) == 6
