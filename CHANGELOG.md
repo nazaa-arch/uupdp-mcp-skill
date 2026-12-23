@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- Arsip lengkap hasil tinjauan hukum atas 12 kontrol katalog UU PDP & lapisan PP 33/2026 oleh **Alvi Rahmawati, S.H.** (Mahasiswi Magister Hukum, 24 Desember 2026) pada `docs/legal-review-2026-12-24.md` (menutup #28).
+- Atribut opsional `reviewer`, `reviewer_qualification`, dan `reviewed_at` pada `CatalogManifest` yang dibaca dari blok `legal_review` di `manifest.yaml` (kompatibel mundur penuh dengan seri `1.x`).
+
+### Changed
+- Naikkan versi katalog ke `1.1.0` (`review_status: peer_reviewed_legal_background`) dan terapkan seluruh koreksi hasil tinjauan hukum pada `uupdp-006` (`Pasal 5 s.d. Pasal 13` + Ps. 10–13), `uupdp-010` (rumusan mekanisme keberatan), `uupdp-034` (kelengkapan kriteria Pasal 34 ayat (2) + indikasi sumber sekunder PP 33/2026 Ps. 120–122), `uupdp-035` (penandaan enkripsi/RBAC/log audit sebagai contoh penerapan teknis), `uupdp-043` (`Pasal 42 s.d. Pasal 44`, pemisahan pengakhiran/penghapusan/pemusnahan, dan penghapusan klaim wajib otomatis), `uupdp-046` (penambahan Pasal 46 ayat (3) + indikasi sumber sekunder PP 33/2026 Ps. 114–119), `uupdp-056` (penegasan urutan berjenjang Pasal 56 ayat (2)–(4) + indikasi Bab V ~Ps. 160 & Ps. 165), serta penyempurnaan rumusan denda Pasal 185 PP 33/2026 (`terhadap variabel pelanggaran` jo. Pasal 57 ayat (3) UU PDP).
+- Perbaiki label rujukan Pasal 4 ayat (3) pada `uupdp_mcp/pii.py` dengan menghapus istilah non-UU `"Data Kontak Pribadi"` dan menandainya secara jujur sebagai penafsiran teknis data yang dikombinasikan untuk mengidentifikasi seseorang, serta selaraskan ringkasan pasal di `uupdp_mcp/checker.py`.
+
 ## [1.0.1] - 2026-12-20
 
 ### Fixed
@@ -73,7 +83,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.4.0...v0.5.0

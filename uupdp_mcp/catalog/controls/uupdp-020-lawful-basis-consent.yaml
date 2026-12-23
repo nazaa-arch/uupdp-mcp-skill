@@ -6,7 +6,7 @@ citation:
   article: Pasal 20 ayat (1) dan ayat (2) huruf a
   excerpt: Pengendali Data Pribadi wajib memiliki dasar pemrosesan Data Pribadi, antara lain persetujuan yang sah secara eksplisit dari Subjek Data Pribadi untuk 1 (satu) atau beberapa tujuan tertentu yang telah disampaikan oleh Pengendali Data Pribadi.
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
+  verified_at: "2026-12-24"
 obligation: Memastikan setiap aktivitas pemrosesan Data Pribadi memiliki dasar hukum yang sah dan terdokumentasi; apabila menggunakan persetujuan, persetujuan harus eksplisit, terpisah per tujuan, mudah dibuktikan, dan dapat ditarik kembali.
 accepted_evidence:
   - Catatan persetujuan (consent log) memuat identitas subjek data, waktu, versi pemberitahuan privasi, dan tujuan spesifik.
@@ -23,8 +23,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: false
   article_verification: "pending_official_copy"
   notes: "PP 33/2026 merinci mekanisme bukti persetujuan dan dasar pemrosesan sah; berlaku efektif 16 Januari 2027 (Pasal 225)."

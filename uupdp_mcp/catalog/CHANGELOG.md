@@ -2,6 +2,25 @@
 
 Katalog kontrol memiliki versi SemVer tersendiri yang terpisah dari versi paket Python (`uupdp-mcp-skill`).
 
+## [1.1.0] - 2026-12-24
+
+### Changed
+- **Koreksi prioritas `uupdp-006-data-subject-rights`:** Rujukan pasal diperluas dari `Pasal 6 s.d. Pasal 13` menjadi `Pasal 5 s.d. Pasal 13` (mencakup hak atas informasi di Pasal 5), dan ringkasan dilengkapi dengan hak keberatan keputusan otomatis (Ps. 10), penundaan/pembatasan (Ps. 11), gugatan & ganti rugi (Ps. 12), serta portabilitas data (Ps. 13).
+- **Koreksi prioritas `uupdp-043-retention-deletion`:** Rujukan pasal diperluas menjadi `Pasal 42 s.d. Pasal 44`, ringkasan membedakan syarat pengakhiran pemrosesan (Ps. 42), penghapusan (Ps. 43), dan pemusnahan (Ps. 44), serta rumusan kewajiban tidak lagi mengklaim penghapusan wajib `"otomatis"` melainkan `"mekanisme pengakhiran, penghapusan, dan pemusnahan (yang dapat dilakukan secara otomatis atau terjadwal)"`.
+- **Perbaikan presisi rumusan UU vs contoh teknis:**
+  - `uupdp-010-automated-decision-optout`: kewajiban dirumuskan sebagai mekanisme keberatan atas keputusan pemrosesan otomatis; *opt-out* dan *human-in-the-loop* ditandai sebagai cara pemenuhan teknis yang disarankan.
+  - `uupdp-034-dpia`: ringkasan dilengkapi seluruh kriteria Pasal 34 ayat (2) (evaluasi/penskoran/pemantauan sistematis, pencocokan/penggabungan data, dan pembatasan hak subjek data).
+  - `uupdp-035-security-encryption`: enkripsi *at rest*/*in transit*, hak akses minimum, dan log audit ditandai sebagai contoh penerapan teknis Pasal 35 & Pasal 39.
+  - `uupdp-046-breach-notification`: ditambahkan rujukan & ringkasan Pasal 46 ayat (3) (pemberitahuan kepada masyarakat dalam hal tertentu).
+  - `uupdp-056-crossborder-transfer`: dipertegas sifat **berjenjang** (bukan pilihan bebas) pada Pasal 56 ayat (2)–(4).
+- **Pembaruan lapisan PP No. 33 Tahun 2026:** Rumusan denda Pasal 185 dilengkapi frasa `"paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran"` (`jo. Pasal 57 ayat (3) UU PDP`), penambahan indikasi pasal sumber sekunder pada `034` (Ps. 120–122), `046` (Ps. 114–119), dan `056` (Bab V ~Ps. 160 & Ps. 165) dengan tetap mempertahankan `article_verification: pending_official_copy`, serta klarifikasi kewajiban pokok yang tetap berlaku sebelum Lembaga PDP terbentuk.
+
+### Legal Review Log
+- **Status:** `peer_reviewed_legal_background` (tinjauan sejawat berlatar hukum selesai; bukan *legal opinion* resmi; nomor pasal PP 33/2026 masih menunggu pencocokan salinan resmi JDIH).
+- **Reviewer:** Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum — Rekan Sejawat; izin pencantuman nama diberikan).
+- **Tanggal Review:** `2026-12-24`
+- **Arsip Lengkap:** lihat `docs/legal-review-2026-12-24.md` (menutup issue #28).
+
 ## [1.0.0] - 2026-12-20
 
 ### Added

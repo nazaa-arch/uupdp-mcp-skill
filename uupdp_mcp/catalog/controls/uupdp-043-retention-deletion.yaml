@@ -3,29 +3,30 @@ legacy_key: retention_policy
 title: Masa Retensi, Pengakhiran Pemrosesan, dan Penghapusan Data
 citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
-  article: Pasal 43 dan Pasal 44
-  excerpt: Pengendali Data Pribadi wajib mengakhiri pemrosesan Data Pribadi apabila telah mencapai masa retensi, tujuan pemrosesan telah tercapai, atau terdapat permintaan Subjek Data Pribadi, serta wajib menghapus atau memusnahkan Data Pribadi sesuai ketentuan.
+  article: Pasal 42 s.d. Pasal 44
+  excerpt: Pengendali Data Pribadi wajib mengakhiri pemrosesan apabila telah mencapai masa retensi, tujuan pemrosesan telah tercapai, atau terdapat permintaan Subjek Data Pribadi (Pasal 42); wajib menghapus Data Pribadi apabila tidak lagi diperlukan untuk pencapaian tujuan pemrosesan, Subjek Data Pribadi menarik kembali persetujuan, terdapat permintaan Subjek Data Pribadi, atau Data Pribadi diperoleh/diproses secara melawan hukum (Pasal 43); serta wajib memusnahkan Data Pribadi apabila telah habis masa retensinya dan berketerangan dimusnahkan berdasarkan jadwal retensi arsip, terdapat permintaan Subjek Data Pribadi, tidak berkaitan dengan penyelesaian proses hukum suatu perkara, dan/atau diperoleh/diproses secara melawan hukum (Pasal 44).
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
-obligation: Menetapkan jadwal retensi eksplisit untuk setiap kategori data pribadi serta menerapkan mekanisme penghapusan atau pemusnahan otomatis setelah masa retensi berakhir atau tujuan tercapai.
+  verified_at: "2026-12-24"
+obligation: Menetapkan jadwal retensi eksplisit untuk setiap kategori Data Pribadi serta menerapkan mekanisme pengakhiran pemrosesan, penghapusan, dan pemusnahan Data Pribadi (yang dapat dilakukan secara otomatis atau terjadwal) sesuai syarat masing-masing pada Pasal 42, Pasal 43, dan Pasal 44.
 accepted_evidence:
   - Dokumen jadwal retensi data per kategori data dan dasar hukum penyimpanannya.
-  - Mekanisme/job penghapusan otomatis (TTL/purge job) beserta log eksekusi penghapusan.
+  - Mekanisme/job penghapusan atau pemusnahan (misalnya TTL/purge job terjadwal) beserta log eksekusinya.
 assessment_questions:
   - Apakah setiap kategori data pribadi memiliki batas waktu retensi yang terdokumentasi?
-  - Apakah terdapat mekanisme otomatis atau terjadwal untuk menghapus/memusnahkan data setelah melewati masa retensi?
+  - Apakah terdapat mekanisme terjadwal (dapat otomatis) untuk mengakhiri pemrosesan serta menghapus atau memusnahkan data sesuai Pasal 42–44?
 roles:
   - pengendali
   - prosesor
 tags:
   - retensi
+  - pengakhiran
   - penghapusan
   - pemusnahan
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: false
   article_verification: "pending_official_copy"
-  notes: "PP 33/2026 mengatur kewajiban retensi, penghapusan, dan pemusnahan data pribadi; berlaku efektif 16 Januari 2027 (Pasal 225)."
+  notes: "PP 33/2026 mengatur kewajiban retensi, pengakhiran, penghapusan, dan pemusnahan data pribadi (berlaku efektif 16 Januari 2027, Pasal 225); peraturan Lembaga PDP dapat memengaruhi aturan teknis lanjutan namun kewajiban pokok tetap berlaku."

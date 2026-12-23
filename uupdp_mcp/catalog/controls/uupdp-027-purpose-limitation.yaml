@@ -6,7 +6,7 @@ citation:
   article: Pasal 27 dan Pasal 28
   excerpt: Pengendali Data Pribadi wajib melakukan pemrosesan Data Pribadi secara terbatas dan spesifik, sah secara hukum, dan transparan, serta sesuai dengan tujuan pemrosesan Data Pribadi.
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
+  verified_at: "2026-12-24"
 obligation: Membatasi pengumpulan dan pemrosesan Data Pribadi hanya pada tujuan yang spesifik, sah, dan telah diberitahukan sebelumnya secara transparan kepada Subjek Data Pribadi.
 accepted_evidence:
   - Pemberitahuan privasi (privacy notice) yang menjelaskan tujuan pemrosesan secara jelas sebelum data dikumpulkan.
@@ -23,8 +23,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: false
   article_verification: "pending_official_copy"
   notes: "PP 33/2026 memperkuat kewajiban transparansi dan pembatasan tujuan; berlaku efektif 16 Januari 2027 (Pasal 225)."

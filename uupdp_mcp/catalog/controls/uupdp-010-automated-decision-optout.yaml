@@ -5,8 +5,13 @@ citation:
   article: Pasal 10 ayat (1) dan ayat (2)
   excerpt: Subjek Data Pribadi berhak mengajukan keberatan atas tindakan pengambilan keputusan yang hanya didasarkan pada pemrosesan secara otomatis, termasuk pemrofilan, yang menimbulkan akibat hukum atau berdampak signifikan pada Subjek Data Pribadi.
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
-obligation: Menyediakan mekanisme keberatan (opt-out) dan peninjauan oleh manusia (human-in-the-loop) untuk setiap sistem AI atau pemrofilan otomatis yang menghasilkan keputusan berdampak hukum atau signifikan bagi individu.
+  verified_at: "2026-12-24"
+obligation: >-
+  Menyediakan mekanisme pengajuan keberatan bagi Subjek Data Pribadi atas tindakan pengambilan
+  keputusan yang hanya didasarkan pada pemrosesan otomatis (termasuk pemrofilan) yang menimbulkan
+  akibat hukum atau berdampak signifikan (contoh cara pemenuhan teknis yang disarankan: alur
+  keberatan/opt-out dan peninjauan oleh manusia/human-in-the-loop, serta mengikuti ketentuan
+  pelaksana PP 33/2026).
 accepted_evidence:
   - Alur eskalasi peninjauan manusia (human review) untuk keputusan otomatis/AI.
   - Pemberitahuan transparan kepada pengguna bahwa keputusan dibuat secara otomatis beserta cara mengajukan keberatan.
@@ -19,12 +24,13 @@ tags:
   - keputusan-otomatis
   - ai
   - pemrofilan
+  - keberatan
   - opt-out
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: false
   article_verification: "pending_official_copy"
-  notes: "PP 33/2026 mengatur pelaksanaan keberatan atas pemrosesan otomatis dan pemrofilan; berlaku efektif 16 Januari 2027 (Pasal 225)."
+  notes: "PP 33/2026 mengatur pelaksanaan keberatan atas pemrosesan otomatis dan pemrofilan (Pasal 10 ayat (2) UU PDP); berlaku efektif 16 Januari 2027 (Pasal 225)."

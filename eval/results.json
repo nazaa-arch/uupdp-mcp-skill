@@ -1,8 +1,8 @@
 {
-  "evaluated_at": "2026-12-20T05:42:46Z",
-  "package_version": "1.0.0",
-  "catalog_version": "1.0.0",
-  "legal_review_status": "pending_external_legal_review",
+  "evaluated_at": "2026-12-23T23:31:40Z",
+  "package_version": "1.1.0",
+  "catalog_version": "1.1.0",
+  "legal_review_status": "peer_reviewed_legal_background",
   "dataset": {
     "path": "eval/dataset.json",
     "synthetic": true,
@@ -68,6 +68,6 @@
     "Dataset evaluasi berisi 14 kasus PII sintetis dan 4 skenario pemetaan kontrol; ukuran sampel kecil sehingga interval kepercayaan 95% lebar.",
     "Scanner PII berbasis pola regex + validasi struktur NIK belum menggunakan pemahaman konteks semantik, sehingga angka 16 digit non-NIK yang kebetulan memenuhi struktur kode provinsi + tanggal lahir tetap terdeteksi sebagai false positive (lihat kasus pii-14).",
     "Nomor HP Indonesia yang ditulis dengan pemisah tanda hubung/spasi di tengah teks bebas (misalnya 0812-3456-7890, kasus pii-10) belum tertangkap oleh scan_pii meskipun validate_phone_id menerimanya.",
-    "Katalog kontrol belum ditinjau oleh praktisi hukum independen (status: pending_external_legal_review, dilacak pada milestone v1.1.0 / issue #28) dan nomor pasal pelaksana spesifik PP 33/2026 menunggu verifikasi salinan resmi."
+    "Katalog kontrol v1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: peer_reviewed_legal_background, bukan pendapat hukum resmi), namun nomor pasal pelaksana spesifik PP 33/2026 masih berasal dari sumber sekunder (pending_official_copy terhadap salinan resmi JDIH) dan cakupan baru meliputi 12 kontrol inti."
   ]
 }

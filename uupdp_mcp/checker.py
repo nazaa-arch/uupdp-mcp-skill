@@ -27,13 +27,15 @@ UUPDP_CONTROLS: list[tuple[str, str, str]] = [
     ),
     (
         "retention_policy",
-        "Kebijakan masa retensi & penghapusan otomatis",
-        "Pasal 43 & Pasal 44",
+        "Kebijakan masa retensi serta mekanisme pengakhiran, penghapusan, atau pemusnahan "
+        "(dapat otomatis)",
+        "Pasal 42 - Pasal 44",
     ),
     (
         "encryption_at_rest",
-        "Enkripsi data pribadi saat disimpan dan ditransmisikan",
-        "Pasal 35",
+        "Langkah pengamanan teknis operasional (contoh penerapan: enkripsi saat disimpan dan "
+        "ditransmisikan)",
+        "Pasal 35 & Pasal 39",
     ),
     (
         "breach_notification_72h",
@@ -47,8 +49,9 @@ UUPDP_CONTROLS: list[tuple[str, str, str]] = [
     ),
     (
         "data_subject_rights",
-        "Mekanisme akses, koreksi, dan penghapusan data oleh pengguna",
-        "Pasal 6 - Pasal 13",
+        "Mekanisme pemenuhan hak informasi, akses, koreksi, penghapusan, dan portabilitas "
+        "subjek data",
+        "Pasal 5 - Pasal 13",
     ),
 ]
 

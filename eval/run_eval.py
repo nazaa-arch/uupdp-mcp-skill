@@ -132,10 +132,12 @@ def run_evaluation() -> dict[str, Any]:
                 "meskipun validate_phone_id menerimanya."
             ),
             (
-                "Katalog kontrol belum ditinjau oleh praktisi hukum independen "
-                "(status: pending_external_legal_review, dilacak pada milestone v1.1.0 / issue "
-                "#28) dan nomor pasal pelaksana spesifik PP 33/2026 menunggu verifikasi salinan "
-                "resmi."
+                "Katalog kontrol v1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh "
+                "Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: "
+                "peer_reviewed_legal_background, bukan pendapat hukum resmi), namun nomor pasal "
+                "pelaksana spesifik PP 33/2026 masih berasal dari sumber sekunder "
+                "(pending_official_copy terhadap salinan resmi JDIH) dan cakupan baru meliputi "
+                "12 kontrol inti."
             ),
         ],
     }

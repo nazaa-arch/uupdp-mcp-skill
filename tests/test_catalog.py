@@ -103,3 +103,25 @@ def test_every_control_has_pp33_2026_layer() -> None:
     breach = catalog.get_control("uupdp-046-breach-notification")
     assert breach is not None and breach.pp33_2026 is not None
     assert breach.pp33_2026.lembaga_pdp_dependency is True
+
+
+def test_legal_review_metadata_and_corrected_citations() -> None:
+    load_catalog.cache_clear()
+    catalog = load_catalog()
+    assert catalog.manifest.review_status == "peer_reviewed_legal_background"
+    assert catalog.manifest.reviewer == "Alvi Rahmawati, S.H."
+    assert catalog.manifest.reviewed_at == "2026-12-24"
+
+    dsr = catalog.get_control("uupdp-006-data-subject-rights")
+    assert dsr is not None
+    assert dsr.citation.article == "Pasal 5 s.d. Pasal 13"
+    assert "Pasal 13" in dsr.citation.excerpt
+
+    retention = catalog.get_control("uupdp-043-retention-deletion")
+    assert retention is not None
+    assert retention.citation.article == "Pasal 42 s.d. Pasal 44"
+    assert "Pasal 42" in retention.citation.excerpt
+
+    transfer = catalog.get_control("uupdp-056-crossborder-transfer")
+    assert transfer is not None
+    assert "berjenjang" in transfer.citation.excerpt.lower()
