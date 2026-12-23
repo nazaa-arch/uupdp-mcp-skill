@@ -3,16 +3,23 @@ title: Transfer Data Pribadi ke Luar Wilayah Hukum Indonesia
 citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 56 ayat (1) s.d. ayat (4)
-  excerpt: Pengendali Data Pribadi dapat melakukan transfer Data Pribadi kepada Pengendali dan/atau Prosesor di luar wilayah hukum RI dengan memastikan negara tujuan memiliki tingkat pelindungan setara atau lebih tinggi, atau memastikan terdapat pelindungan yang memadai dan bersifat mengikat, atau memperoleh persetujuan Subjek Data Pribadi.
+  excerpt: >-
+    Pengendali Data Pribadi dapat melakukan transfer Data Pribadi kepada Pengendali dan/atau
+    Prosesor di luar wilayah hukum RI melalui mekanisme berjenjang (bukan pilihan bebas): (1) wajib
+    memastikan negara kedudukan penerima memiliki tingkat pelindungan Data Pribadi yang setara atau
+    lebih tinggi dari yang diatur dalam UU ini (ayat (2)); (2) dalam hal ketentuan tersebut tidak
+    terpenuhi, wajib memastikan terdapat pelindungan Data Pribadi yang memadai dan bersifat
+    mengikat (ayat (3)); (3) dalam hal ketentuan ayat (2) dan ayat (3) tidak terpenuhi, wajib
+    mendapatkan persetujuan Subjek Data Pribadi (ayat (4)).
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
-obligation: Memetakan seluruh aliran transfer Data Pribadi lintas negara (termasuk region cloud dan API LLM luar negeri) dan mendokumentasikan dasar hukum transfer berjenjang sesuai Pasal 56 ayat (2)–(4).
+  verified_at: "2026-12-24"
+obligation: Memetakan seluruh aliran transfer Data Pribadi lintas negara (termasuk region cloud dan API LLM luar negeri) dan mendokumentasikan dasar hukum transfer secara berjenjang sesuai urutan Pasal 56 ayat (2), ayat (3), dan ayat (4).
 accepted_evidence:
   - Peta aliran data lintas negara (cross-border data flow map) yang mencatat negara tujuan dan penerima data.
-  - Dokumen penilaian kesetaraan pelindungan, klausul kontrak baku/mengikat, atau catatan persetujuan eksplisit untuk transfer.
+  - Dokumen penilaian kesetaraan pelindungan; atau jika tidak terpenuhi, klausul pelindungan memadai dan mengikat; atau jika tidak terpenuhi, catatan persetujuan Subjek Data Pribadi.
 assessment_questions:
   - Apakah sistem mengirim atau menyimpan data pribadi ke server atau penyedia API di luar wilayah hukum Indonesia?
-  - Apakah mekanisme pengamanan transfer sesuai urutan Pasal 56 (kesetaraan, pelindungan mengikat, atau persetujuan subjek data) telah terdokumentasi?
+  - Apakah mekanisme pengamanan transfer sesuai urutan berjenjang Pasal 56 (kesetaraan; jika tidak terpenuhi, pelindungan memadai dan mengikat; jika tidak terpenuhi, persetujuan subjek data) telah terdokumentasi?
 roles:
   - pengendali
 tags:
@@ -22,8 +29,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; indikasi sumber sekunder/salinan daring: Bab V mulai sekitar Pasal 160 dengan mekanisme berjenjang di Pasal 165, menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: true
   article_verification: "pending_official_copy"
-  notes: "Penilaian kesetaraan dan aturan teknis transfer lintas negara menunggu peraturan Lembaga PDP; nomor pasal pelaksana spesifik PP 33/2026 menunggu verifikasi salinan resmi."
+  notes: "Penetapan kesetaraan negara tujuan dan aturan teknis transfer lintas negara menunggu peraturan Lembaga PDP; indikasi nomor pasal pelaksana PP 33/2026 (Bab V, sekitar Pasal 160–165) berasal dari sumber sekunder dan menunggu verifikasi salinan resmi JDIH."

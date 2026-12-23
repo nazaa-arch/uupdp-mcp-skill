@@ -4,9 +4,9 @@ title: Penunjukan Pejabat atau Petugas Pelindungan Data Pribadi (DPO)
 citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
   article: Pasal 53 ayat (1) dan ayat (2)
-  excerpt: Pengendali Data Pribadi dan Prosesor Data Pribadi wajib menunjuk pejabat atau petugas yang melaksanakan fungsi pelindungan Data Pribadi dalam hal pemrosesan untuk kepentingan pelayanan publik, kegiatan inti memerlukan pemantauan teratur dan sistematis dalam skala besar, atau pemrosesan skala besar atas Data Pribadi spesifik dan/atau data tindak pidana.
+  excerpt: Pengendali Data Pribadi dan Prosesor Data Pribadi wajib menunjuk pejabat atau petugas yang melaksanakan fungsi pelindungan Data Pribadi dalam hal pemrosesan untuk kepentingan pelayanan publik, kegiatan inti memerlukan pemantauan teratur dan sistematis dalam skala besar, dan/atau pemrosesan skala besar atas Data Pribadi spesifik dan/atau data tindak pidana.
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
+  verified_at: "2026-12-24"
   court_decision: >-
     Putusan MK No. 151/PUU-XXII/2024 (30 Juli 2025): kata "dan" pada Pasal 53 ayat (1) huruf b
     dinyatakan bertentangan dengan UUD NRI 1945 dan tidak mempunyai kekuatan hukum mengikat sepanjang
@@ -29,8 +29,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: true
   article_verification: "pending_official_copy"
-  notes: "Ketentuan kompetensi dan pendaftaran DPO mengikuti PP 33/2026 (efektif 16 Januari 2027) serta peraturan teknis Lembaga PDP setelah terbentuk."
+  notes: "Kewajiban pokok menunjuk DPO apabila kriteria Pasal 53 ayat (1) terpenuhi tidak perlu ditunda menunggu Lembaga PDP; ketentuan teknis pendaftaran/kompetensi lanjutan mengikuti PP 33/2026 (efektif 16 Januari 2027) serta peraturan Lembaga PDP setelah terbentuk."

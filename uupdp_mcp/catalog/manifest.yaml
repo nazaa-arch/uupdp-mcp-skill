@@ -1,12 +1,16 @@
-catalog_version: "1.0.0"
+catalog_version: "1.1.0"
 schema_version: "1.0.0"
 law_reference: "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi & PP No. 33 Tahun 2026"
 disclaimer: "Katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, bukan nasihat hukum."
-review_status: "pending_external_legal_review"
+review_status: "peer_reviewed_legal_background"
 legal_review:
-  status: "pending_external_legal_review"
-  reviewer: null
-  reviewed_at: null
+  status: "peer_reviewed_legal_background"
+  reviewer: "Alvi Rahmawati, S.H."
+  reviewer_qualification: "Mahasiswi Magister Hukum"
+  reviewer_relationship: "Rekan Sejawat"
+  reviewed_at: "2026-12-24"
+  name_disclosure_consent: true
+  report_doc: "docs/legal-review-2026-12-24.md"
   tracking_issue: "https://github.com/nazaa-arch/uupdp-mcp-skill/issues/28"
 effective_dates:
   uu_27_2022_enacted: "2022-10-17"

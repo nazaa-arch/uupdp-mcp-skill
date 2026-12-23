@@ -94,6 +94,9 @@ class CatalogManifest:
     disclaimer: str
     review_status: str = "pending_external_legal_review"
     effective_dates: dict[str, str] = field(default_factory=dict)
+    reviewer: str | None = None
+    reviewer_qualification: str | None = None
+    reviewed_at: str | None = None
 
 
 @dataclass(frozen=True)
@@ -229,6 +232,7 @@ def load_catalog() -> ControlCatalog:
     manifest_path = root / "manifest.yaml"
     if manifest_path.exists():
         m_raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+        lr_raw = dict(m_raw.get("legal_review") or {})
         manifest = CatalogManifest(
             catalog_version=str(m_raw["catalog_version"]),
             schema_version=str(m_raw["schema_version"]),
@@ -238,6 +242,13 @@ def load_catalog() -> ControlCatalog:
             effective_dates={
                 str(k): str(v) for k, v in dict(m_raw.get("effective_dates", {})).items()
             },
+            reviewer=str(lr_raw["reviewer"]) if lr_raw.get("reviewer") else None,
+            reviewer_qualification=(
+                str(lr_raw["reviewer_qualification"])
+                if lr_raw.get("reviewer_qualification")
+                else None
+            ),
+            reviewed_at=str(lr_raw["reviewed_at"]) if lr_raw.get("reviewed_at") else None,
         )
     else:
         manifest = CatalogManifest(

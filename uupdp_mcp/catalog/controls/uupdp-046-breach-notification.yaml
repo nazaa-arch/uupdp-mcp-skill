@@ -3,11 +3,11 @@ legacy_key: breach_notification_72h
 title: Pemberitahuan Kegagalan Pelindungan Data Pribadi (3x24 Jam)
 citation:
   law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
-  article: Pasal 46 ayat (1) dan ayat (2)
-  excerpt: Dalam hal terjadi kegagalan pelindungan Data Pribadi, Pengendali Data Pribadi wajib menyampaikan pemberitahuan secara tertulis paling lambat 3 x 24 (tiga kali dua puluh empat) jam kepada Subjek Data Pribadi dan lembaga, memuat Data Pribadi yang terungkap, kapan dan bagaimana terungkap, serta upaya penanganan dan pemulihan.
+  article: Pasal 46 ayat (1), ayat (2), dan ayat (3)
+  excerpt: Dalam hal terjadi kegagalan pelindungan Data Pribadi, Pengendali Data Pribadi wajib menyampaikan pemberitahuan secara tertulis paling lambat 3 x 24 (tiga kali dua puluh empat) jam kepada Subjek Data Pribadi dan lembaga (ayat (1)), yang minimal memuat Data Pribadi yang terungkap, kapan dan bagaimana Data Pribadi terungkap, serta upaya penanganan dan pemulihan atas terungkapnya Data Pribadi (ayat (2)). Dalam hal tertentu, Pengendali Data Pribadi wajib memberitahukan kegagalan pelindungan Data Pribadi kepada masyarakat (ayat (3)).
   source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
-  verified_at: "2026-12-20"
-obligation: Memiliki prosedur respons insiden dan templat pemberitahuan tertulis untuk melaporkan kegagalan pelindungan Data Pribadi maksimal 3x24 jam kepada Subjek Data Pribadi dan kanal lembaga pelindungan data yang dapat dikonfigurasi.
+  verified_at: "2026-12-24"
+obligation: Memiliki prosedur respons insiden dan templat pemberitahuan tertulis untuk melaporkan kegagalan pelindungan Data Pribadi maksimal 3x24 jam kepada Subjek Data Pribadi dan kanal lembaga pelindungan data yang dapat dikonfigurasi (serta pemberitahuan kepada masyarakat dalam hal tertentu sesuai Pasal 46 ayat (3)).
 accepted_evidence:
   - Playbook respons insiden kebocoran data dengan SLA notifikasi 3x24 jam.
   - Templat pemberitahuan tertulis yang memuat tiga unsur wajib Pasal 46 ayat (2) serta bukti latihan (tabletop exercise).
@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 (denda administratif hingga 2% pendapatan tahunan)"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; indikasi sumber sekunder/salinan daring: Pasal 114–119 dengan tenggat 3x24 jam di Pasal 114 ayat (2), menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
   lembaga_pdp_dependency: true
   article_verification: "pending_official_copy"
-  notes: "Kanal pelaporan ke Lembaga PDP dibuat dapat dikonfigurasi karena Lembaga PDP belum terbentuk; tenggat 3x24 jam berlaku bersama PP 33/2026 (efektif 16 Januari 2027, Pasal 225)."
+  notes: "Pemberitahuan kepada Subjek Data Pribadi tetap wajib dilaksanakan maksimal 3x24 jam tanpa menunggu Lembaga PDP; kanal pelaporan ke Lembaga PDP dan tata cara teknisnya menunggu pembentukan serta peraturan Lembaga PDP (indikasi sumber sekunder PP 33/2026: Pasal 114–119)."

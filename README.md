@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml)
 
-> **Status: Stabil (`v1.0.0`).** API publik Python, CLI, dan MCP dibekukan sesuai kebijakan Semantic Versioning di bawah.
+> **Status: Stabil (`v1.1.0`, Katalog `1.1.0`).** API publik Python, CLI, dan MCP dibekukan sesuai kebijakan Semantic Versioning di bawah. Katalog kontrol telah menjalani tinjauan sejawat berlatar hukum oleh **Alvi Rahmawati, S.H.** (Mahasiswi Magister Hukum, 24 Desember 2026 — lihat [arsip tinjauan](docs/legal-review-2026-12-24.md)).
 >
 > **Disclaimer bukan nasihat hukum:** Perangkat lunak dan katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, **bukan nasihat hukum**. Rujukan pasal mengacu pada teks resmi [UU No. 27 Tahun 2022 (JDIH Komdigi)](https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022) dan [Anotasi Putusan MK No. 151/PUU-XXII/2024 (MKRI)](https://s.mkri.id/public/content/infoumum/undang/pdf/Anotasi_151_UU%20No.%2027%20thn%202022%20PDP%20-hype.pdf). Konsultasikan dengan praktisi hukum untuk penetapan kepatuhan resmi.
 
@@ -12,7 +12,7 @@ Katalog kontrol UU PDP (UU No. 27 Tahun 2022) dan lapisan PP No. 33 Tahun 2026 y
 
 ![uupdp-mcp-skill v1.0.0 CLI Demo](docs/demo-v1.0.0.svg)
 
-Dokumentasi teknis: [Arsitektur](docs/architecture.md) · [ADR 0001](docs/adr/0001-yaml-catalog-separate-semver.md) · [ADR 0002](docs/adr/0002-reusable-pii-module-and-mk-151.md) · [Konsumsi Repo Hilir](docs/downstream-usage.md) · [Mutation Testing](docs/mutation-testing-v1.0.0.md)
+Dokumentasi teknis: [Arsitektur](docs/architecture.md) · [Tinjauan Hukum (`2026-12-24`)](docs/legal-review-2026-12-24.md) · [ADR 0001](docs/adr/0001-yaml-catalog-separate-semver.md) · [ADR 0002](docs/adr/0002-reusable-pii-module-and-mk-151.md) · [Konsumsi Repo Hilir](docs/downstream-usage.md) · [Mutation Testing](docs/mutation-testing-v1.0.0.md)
 
 ## Quickstart (Teruji)
 
@@ -82,7 +82,8 @@ Evaluasi dijalankan secara deterministik lewat `uv run python eval/run_eval.py` 
 - **False positive tanpa konteks (`pii-14`):** angka 16 digit non-NIK (misalnya nomor kartu loyalitas) yang kebetulan memenuhi kode provinsi + tanggal lahir tetap terdeteksi sebagai NIK.
 - **False negative nomor HP berpemisah (`pii-10`):** nomor HP dengan tanda hubung di teks bebas (`0812-3456-7890`) belum tertangkap oleh `scan_pii` (walaupun `validate_phone_id` menerimanya).
 - **Ukuran sampel kecil:** interval kepercayaan 95% lebar karena dataset evaluasi sintetis hanya berisi 14 + 4 kasus.
-- **Status tinjauan hukum:** katalog belum ditinjau praktisi hukum independen (`pending_external_legal_review`, dilacak di [issue #28](https://github.com/nazaa-arch/uupdp-mcp-skill/issues/28) / `v1.1.0`), dan nomor pasal pelaksana spesifik PP 33/2026 masih berstatus `pending_official_copy`.
+- **Status tinjauan hukum & salinan PP 33/2026:** katalog `v1.1.0` telah ditinjau oleh rekan sejawat berlatar hukum (**Alvi Rahmawati, S.H.**, Mahasiswi Magister Hukum, 24 Desember 2026; status `peer_reviewed_legal_background` — lihat [docs/legal-review-2026-12-24.md](docs/legal-review-2026-12-24.md)), namun tinjauan tersebut **bukan pendapat hukum (*legal opinion*) resmi**, dan nomor pasal pelaksana spesifik PP No. 33 Tahun 2026 masih berasal dari sumber sekunder (`pending_official_copy` terhadap salinan resmi JDIH).
+- **Cakupan 12 kontrol inti:** katalog saat ini memfokuskan 12 kontrol teknis utama dan belum mencakup seluruh kewajiban UU PDP sebagai kontrol tersendiri — antara lain prinsip pemrosesan (Ps. 16), syarat bentuk persetujuan (Ps. 22), data anak & disabilitas (Ps. 25–26), akurasi data (Ps. 29), tenggat pembaruan & akses (Ps. 30 & 32), perekaman kegiatan pemrosesan/RoPA (Ps. 31), kerahasiaan & pengawasan (Ps. 36–38), penghentian pasca-penarikan persetujuan (Ps. 40–41), serta pemberitahuan aksi korporasi (Ps. 48).
 
 ## Pengungkapan Bantuan AI
 

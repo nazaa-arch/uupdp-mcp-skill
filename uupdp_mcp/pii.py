@@ -78,7 +78,8 @@ PII_PATTERNS: list[tuple[str, re.Pattern[str], str, str]] = [
         "NIK",
         NIK_CANDIDATE_PATTERN,
         "high",
-        "UU PDP Pasal 4 ayat (3) - Data Pribadi Umum / Identitas Kependudukan",
+        "UU PDP Pasal 4 ayat (3) - Data Pribadi Umum (data yang dikombinasikan untuk "
+        "mengidentifikasi seseorang; penafsiran teknis)",
     ),
     (
         "NPWP",
@@ -90,13 +91,15 @@ PII_PATTERNS: list[tuple[str, re.Pattern[str], str, str]] = [
         "PHONE_ID",
         PHONE_ID_PATTERN,
         "medium",
-        "UU PDP Pasal 4 ayat (3) - Data Kontak Pribadi",
+        "UU PDP Pasal 4 ayat (3) - Data Pribadi Umum (data yang dikombinasikan untuk "
+        "mengidentifikasi seseorang; penafsiran teknis)",
     ),
     (
         "EMAIL",
         EMAIL_PATTERN,
         "medium",
-        "UU PDP Pasal 4 ayat (3) - Data Kontak Pribadi",
+        "UU PDP Pasal 4 ayat (3) - Data Pribadi Umum (data yang dikombinasikan untuk "
+        "mengidentifikasi seseorang; penafsiran teknis)",
     ),
 ]
 
