@@ -1,0 +1,30 @@
+id: uupdp-029-data-accuracy-verification
+title: Akurasi, Kelengkapan, Konsistensi, dan Verifikasi Data Pribadi
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 29 ayat (1) dan ayat (2)
+  excerpt: Pengendali Data Pribadi wajib memastikan akurasi, kelengkapan, dan konsistensi Data Pribadi sesuai dengan ketentuan peraturan perundang-undangan serta wajib melakukan verifikasi Data Pribadi tersebut.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-27"
+obligation: Menjaga agar Data Pribadi yang diproses selalu akurat, lengkap, konsisten lintas sistem, dan terverifikasi secara proporsional sebelum digunakan untuk pengambilan keputusan atau layanan kepada Subjek Data Pribadi.
+accepted_evidence:
+  - Aturan validasi skema input (contoh penerapan: validasi format NIK, NPWP, tanggal, dan nomor telepon) pada gerbang pengumpulan data.
+  - Prosedur rekonsiliasi/verifikasi berkala serta mekanisme koreksi mandiri oleh pengguna atas data yang tidak akurat.
+assessment_questions:
+  - Apakah sistem memvalidasi dan memverifikasi keakuratan Data Pribadi saat dikumpulkan dan sebelum digunakan?
+  - Apakah perubahan data oleh pengguna tersinkronisasi secara konsisten ke basis data turunan?
+roles:
+  - pengendali
+tags:
+  - akurasi
+  - verifikasi
+  - konsistensi
+  - kualitas-data
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); rincian teknis verifikasi mengikuti PP 33/2026 efektif 16 Januari 2027."

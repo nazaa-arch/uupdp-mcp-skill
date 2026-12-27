@@ -1,0 +1,31 @@
+id: uupdp-016-processing-principles
+title: Prinsip Pelindungan Data Pribadi
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 16 ayat (1) dan ayat (2)
+  excerpt: Pengumpulan Data Pribadi dilakukan secara terbatas dan spesifik, sah secara hukum, dan transparan; pemrosesan dilakukan sesuai tujuan, menjamin hak Subjek Data Pribadi, akurat, lengkap, tidak menyesatkan, mutakhir, dapat dipertanggungjawabkan, serta dilindungi dari akses tidak sah, pengungkapan tidak sah, pengubahan, penyalahgunaan, perusakan, dan/atau penghilangan.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-27"
+obligation: Menerapkan prinsip dasar pelindungan Data Pribadi pada seluruh siklus hidup pemrosesan (pengumpulan, penyimpanan, pemrosesan, analisis, hingga pemusnahan) serta menyediakan bukti akuntabilitas penerapan prinsip tersebut.
+accepted_evidence:
+  - Kebijakan privasi internal dan pedoman minimisasi data yang memetakan penerapan seluruh prinsip Pasal 16 ayat (2).
+  - Hasil tinjauan arsitektur/desain (privacy by design) beserta daftar periksa akuntabilitas sebelum fitur dirilis.
+assessment_questions:
+  - Apakah seluruh siklus pemrosesan Data Pribadi menerapkan prinsip minimisasi, pembatasan tujuan, transparansi, dan akuntabilitas?
+  - Apakah tersedia dokumentasi yang membuktikan pemenuhan prinsip pelindungan data kepada otoritas atau auditor?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - prinsip-pemrosesan
+  - minimisasi
+  - akuntabilitas
+  - privacy-by-design
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); rincian teknis pelaksanaan mengikuti PP 33/2026 efektif 16 Januari 2027."

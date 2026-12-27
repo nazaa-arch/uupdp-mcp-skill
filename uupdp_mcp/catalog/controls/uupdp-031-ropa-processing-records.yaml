@@ -1,0 +1,31 @@
+id: uupdp-031-ropa-processing-records
+title: Perekaman Seluruh Kegiatan Pemrosesan Data Pribadi (RoPA)
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 31 jo. Pasal 51 ayat (2)
+  excerpt: Pengendali Data Pribadi wajib melakukan perekaman terhadap seluruh kegiatan pemrosesan Data Pribadi; kewajiban perekaman tersebut juga berlaku bagi Prosesor Data Pribadi sesuai Pasal 51 ayat (2).
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-27"
+obligation: Menyelenggarakan dan memutakhirkan catatan kegiatan pemrosesan Data Pribadi (Record of Processing Activities / RoPA) yang mencakup kategori data, tujuan, dasar pemrosesan, pihak penerima/prosesor, aliran lintas negara, retensi, dan kontrol pengamanan.
+accepted_evidence:
+  - Dokumen atau repositori RoPA yang terversi dan ditinjau berkala oleh pemilik sistem dan fungsi privasi/DPO.
+  - Catatan integrasi prosesor/vendor serta peta aliran data (data lineage) yang cocok dengan inventaris aplikasi produksi.
+assessment_questions:
+  - Apakah seluruh aktivitas pemrosesan Data Pribadi tercatat dalam RoPA yang mutakhir?
+  - Apakah Prosesor Data Pribadi juga memelihara rekaman kegiatan pemrosesan atas nama Pengendali?
+roles:
+  - pengendali
+  - prosesor
+tags:
+  - ropa
+  - perekaman
+  - inventaris
+  - akuntabilitas
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); format baku RoPA mengikuti ketentuan PP 33/2026 efektif 16 Januari 2027."

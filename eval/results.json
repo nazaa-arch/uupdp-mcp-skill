@@ -1,49 +1,133 @@
 {
-  "evaluated_at": "2026-12-23T23:31:40Z",
-  "package_version": "1.1.0",
-  "catalog_version": "1.1.0",
+  "evaluated_at": "2026-12-27T13:23:05Z",
+  "package_version": "1.2.0",
+  "catalog_version": "1.2.0",
+  "catalog_controls_count": 21,
   "legal_review_status": "peer_reviewed_legal_background",
   "dataset": {
     "path": "eval/dataset.json",
     "synthetic": true,
-    "pii_cases_count": 14,
-    "catalog_mapping_cases_count": 4
+    "pii_cases_count": 125,
+    "catalog_mapping_cases_count": 24
   },
   "pii_detection": {
-    "true_positives": 11,
+    "true_positives": 95,
     "false_positives": 1,
     "false_negatives": 1,
-    "precision": 0.9167,
+    "precision": 0.9896,
     "precision_ci95": [
-      0.6461,
-      0.9851
+      0.9433,
+      0.9982
     ],
-    "recall": 0.9167,
+    "recall": 0.9896,
     "recall_ci95": [
-      0.6461,
-      0.9851
+      0.9433,
+      0.9982
     ],
-    "f1": 0.9167,
-    "exact_case_accuracy": 0.8571,
+    "f1": 0.9896,
+    "exact_case_accuracy": 0.984,
     "exact_case_ci95": [
-      0.6006,
-      0.9599
+      0.9435,
+      0.9956
     ],
+    "per_category": {
+      "BANK_ACCOUNT_ID": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "BPJS_ID": {
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EMAIL": {
+        "true_positives": 11,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "NIK": {
+        "true_positives": 20,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "support": 20,
+        "precision": 0.9524,
+        "recall": 1.0,
+        "f1": 0.9756
+      },
+      "NO_KK": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "NPWP": {
+        "true_positives": 9,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PASSPORT_ID": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PAYMENT_CARD": {
+        "true_positives": 9,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "support": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PHONE_ID": {
+        "true_positives": 27,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "support": 28,
+        "precision": 1.0,
+        "recall": 0.9643,
+        "f1": 0.9818
+      }
+    },
     "failures": [
       {
-        "id": "pii-10",
-        "description": "Nomor HP Indonesia dengan tanda hubung (kasus sulit/keterbatasan regex)",
+        "id": "pii-123",
+        "description": "Kasus sulit: HP dieja dalam kata Bahasa Indonesia (di luar cakupan regex)",
         "false_positives": [],
         "false_negatives": [
           [
             "PHONE_ID",
-            "0812-3456-7890"
+            "kosong delapan satu dua tiga empat lima enam tujuh delapan sembilan nol"
           ]
         ]
       },
       {
-        "id": "pii-14",
-        "description": "Negatif: nomor 16 digit menyerupai struktur NIK (false positive bawaan tanpa konteks semantik)",
+        "id": "pii-124",
+        "description": "Kasus sulit: dump CSV 16 digit tanpa label apa pun menyerupai NIK",
         "false_positives": [
           [
             "NIK",
@@ -55,19 +139,19 @@
     ]
   },
   "catalog_mapping": {
-    "passed": 4,
-    "total": 4,
+    "passed": 24,
+    "total": 24,
     "accuracy": 1.0,
     "accuracy_ci95": [
-      0.5101,
+      0.862,
       1.0
     ],
     "failures": []
   },
   "limitations": [
-    "Dataset evaluasi berisi 14 kasus PII sintetis dan 4 skenario pemetaan kontrol; ukuran sampel kecil sehingga interval kepercayaan 95% lebar.",
-    "Scanner PII berbasis pola regex + validasi struktur NIK belum menggunakan pemahaman konteks semantik, sehingga angka 16 digit non-NIK yang kebetulan memenuhi struktur kode provinsi + tanggal lahir tetap terdeteksi sebagai false positive (lihat kasus pii-14).",
-    "Nomor HP Indonesia yang ditulis dengan pemisah tanda hubung/spasi di tengah teks bebas (misalnya 0812-3456-7890, kasus pii-10) belum tertangkap oleh scan_pii meskipun validate_phone_id menerimanya.",
-    "Katalog kontrol v1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: peer_reviewed_legal_background, bukan pendapat hukum resmi), namun nomor pasal pelaksana spesifik PP 33/2026 masih berasal dari sumber sekunder (pending_official_copy terhadap salinan resmi JDIH) dan cakupan baru meliputi 12 kontrol inti."
+    "Dataset evaluasi sintetis diperluas menjadi 125 kasus PII dan 24 skenario pemetaan kontrol (sebelumnya 14 + 4), namun tetap bersifat sintetis dan belum mencakup dokumen dunia nyata berformat PDF/OCR atau bahasa daerah.",
+    "Mode default context_aware=True menekan false positive umum (kartu loyalitas, order ID, resi, virtual account, batch/trace ID) dalam satu klausa, tetapi angka 16 digit acak tanpa label apa pun sama sekali (mis. dump CSV mentah) yang kebetulan cocok dengan kode provinsi dan tanggal lahir tetap dapat terdeteksi sebagai NIK kecuali mode ketat require_nik_context=True diaktifkan.",
+    "Scanner berbasis pola deterministik dan validasi checksum/struktur sehingga belum menangkap nomor yang dieja dalam kata ('kosong delapan satu dua...') maupun entitas bebas seperti nama lengkap dan alamat rumah tanpa model NER.",
+    "12 kontrol inti katalog 1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: peer_reviewed_legal_background, bukan pendapat hukum resmi); 9 kontrol tambahan pada katalog 1.2.0 disusun mandiri dari teks resmi UU 27/2022. Nomor pasal pelaksana spesifik PP 33/2026 masih pending_official_copy terhadap salinan resmi JDIH."
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: uupdp-compliance
-description: Audit kode, payload API, dan arsitektur sistem terhadap katalog kontrol UU PDP (UU No. 27/2022) dan lapisan PP 33/2026 serta mendeteksi/meredaksi PII Indonesia (NIK, NPWP, nomor HP, email).
+description: Audit kode, payload API, dan arsitektur sistem terhadap katalog 21 kontrol UU PDP (UU No. 27/2022) dan lapisan PP 33/2026 serta mendeteksi/meredaksi PII Indonesia context-aware (NIK, NO_KK, NPWP/NITKU, PHONE_ID, EMAIL, PAYMENT_CARD, BANK_ACCOUNT_ID, BPJS_ID, PASSPORT_ID).
 ---
 
 # UU PDP Control Catalog & Indonesian PII Guard Skill
@@ -10,7 +10,7 @@ description: Audit kode, payload API, dan arsitektur sistem terhadap katalog kon
 Gunakan skill ini saat:
 - Melakukan audit awal arsitektur atau fitur baru yang memproses data pribadi penduduk Indonesia.
 - Memetakan profil sistem (peran pengendali/prosesor, transfer lintas negara, pemrosesan otomatis/AI, data spesifik) ke kontrol UU 27/2022 dan lapisan PP 33/2026.
-- Memeriksa apakah log, prompt LLM, atau dataset mengandung PII Indonesia (NIK, NPWP, nomor HP Indonesia, email).
+- Memeriksa apakah log, prompt LLM, atau dataset mengandung PII Indonesia (`NIK`, `NO_KK`, `NPWP`/`NITKU`, `PHONE_ID` berpemisah, `EMAIL` standar & tersamar, `PAYMENT_CARD` Luhn, `BANK_ACCOUNT_ID`, `BPJS_ID`, `PASSPORT_ID`).
 
 ## Alur Audit Sistem Menggunakan Katalog
 
@@ -28,8 +28,8 @@ Gunakan skill ini saat:
 | `get_control` | Mengambil detail kontrol UU PDP berdasarkan ID kanonik (`uupdp-046-breach-notification`) atau `legacy_key`. |
 | `search_obligations` | Mencari kewajiban UU PDP berdasarkan kata kunci dan filter peran (`pengendali`/`prosesor`). |
 | `map_system_to_controls` | Memetakan profil sistem ke daftar kontrol UU PDP yang berlaku. |
-| `scan_indonesian_pii` | Mendeteksi NIK, NPWP, nomor HP Indonesia, dan email pada teks. |
-| `redact_indonesian_pii` | Menyamarkan PII Indonesia sebelum masuk ke log atau prompt LLM. |
+| `scan_indonesian_pii` | Mendeteksi PII Indonesia multi-pola dengan penekanan false positive kontekstual (`context_aware`, opsional `require_nik_context`). |
+| `redact_indonesian_pii` | Menyamarkan PII Indonesia sebelum masuk ke log atau prompt LLM (`context_aware`, opsional `require_nik_context`). |
 | `audit_uupdp_compliance` | Menghitung skor kesiapan dari metadata boolean 7 kontrol dasar. |
 
 ## Perintah CLI (`uupdp-mcp`)

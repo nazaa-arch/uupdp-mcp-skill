@@ -16,7 +16,7 @@ def test_catalog_has_semver_manifest() -> None:
 def test_catalog_loads_all_yaml_controls() -> None:
     load_catalog.cache_clear()
     catalog = load_catalog()
-    assert len(catalog.controls) == 12
+    assert len(catalog.controls) == 21
     ids = [c.id for c in catalog.controls]
     assert len(ids) == len(set(ids)), "Control IDs must be unique"
     for control in catalog.controls:
@@ -125,3 +125,34 @@ def test_legal_review_metadata_and_corrected_citations() -> None:
     transfer = catalog.get_control("uupdp-056-crossborder-transfer")
     assert transfer is not None
     assert "berjenjang" in transfer.citation.excerpt.lower()
+
+
+def test_v120_expanded_controls_and_mapping_flags() -> None:
+    load_catalog.cache_clear()
+    catalog = load_catalog()
+    assert catalog.manifest.catalog_version == "1.2.0"
+
+    expected_new = {
+        "uupdp-016-processing-principles",
+        "uupdp-022-consent-form-validity",
+        "uupdp-025-children-disability-data",
+        "uupdp-029-data-accuracy-verification",
+        "uupdp-030-update-access-sla-3x24h",
+        "uupdp-031-ropa-processing-records",
+        "uupdp-036-confidentiality-supervision",
+        "uupdp-040-withdrawal-halt-delay",
+        "uupdp-048-corporate-action-notice",
+    }
+    ids = {c.id for c in catalog.controls}
+    assert expected_new.issubset(ids)
+
+    minimal_ids = {c.id for c in catalog.map_system_to_controls({"role": "pengendali"})}
+    assert "uupdp-025-children-disability-data" not in minimal_ids
+    assert "uupdp-048-corporate-action-notice" not in minimal_ids
+    assert "uupdp-031-ropa-processing-records" in minimal_ids
+
+    edtech_ids = {c.id for c in catalog.map_system_to_controls({"processes_children_data": True})}
+    assert {"uupdp-025-children-disability-data", "uupdp-034-dpia"}.issubset(edtech_ids)
+
+    ma_ids = {c.id for c in catalog.map_system_to_controls({"corporate_action": True})}
+    assert "uupdp-048-corporate-action-notice" in ma_ids

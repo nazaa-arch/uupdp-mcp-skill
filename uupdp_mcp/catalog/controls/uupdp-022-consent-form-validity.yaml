@@ -1,0 +1,30 @@
+id: uupdp-022-consent-form-validity
+title: Syarat Bentuk dan Keabsahan Persetujuan
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 22 ayat (1) s.d. ayat (5)
+  excerpt: Persetujuan pemrosesan Data Pribadi dilakukan melalui persetujuan tertulis atau terekam, dapat disampaikan secara elektronik atau nonelektronik, mempunyai kekuatan hukum yang sama, serta klausul persetujuan yang disatukan dengan perjanjian lain wajib memenuhi kriteria dapat dibedakan dengan jelas, menggunakan format yang mudah dipahami, dan memakai bahasa yang sederhana dan jelas.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-27"
+obligation: Memastikan setiap persetujuan yang diminta dari Subjek Data Pribadi berbentuk tertulis atau terekam, tidak tersembunyi di dalam syarat dan ketentuan umum, dapat dibedakan secara tegas per tujuan, dan menggunakan bahasa Indonesia yang sederhana dan mudah dipahami.
+accepted_evidence:
+  - Tangkapan layar/desain antarmuka alur persetujuan terpisah (unbundled opt-in) tanpa kotak centang pra-pilih.
+  - Rekaman audit persetujuan (consent log) yang menyimpan stempel waktu, metode penyampaian, teks versi bahasa sederhana, dan identitas subjek.
+assessment_questions:
+  - Apakah klausul persetujuan dipisahkan secara jelas dari dokumen perjanjian umum atau syarat layanan?
+  - Apakah setiap persetujuan tersimpan dalam bentuk tertulis atau terekam sehingga memiliki kekuatan pembuktian?
+roles:
+  - pengendali
+tags:
+  - persetujuan
+  - bentuk-persetujuan
+  - unbundled
+  - bahasa-jelas
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); persetujuan yang tidak memenuhi syarat bentuk Pasal 22 dinyatakan batal demi hukum (Pasal 22 ayat (5))."

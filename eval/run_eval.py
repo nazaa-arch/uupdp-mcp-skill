@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -35,18 +36,27 @@ def run_evaluation() -> dict[str, Any]:
     tp = fp = fn = 0
     exact_case_matches = 0
     pii_failures: list[dict[str, Any]] = []
+    cat_stats: dict[str, dict[str, int]] = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
 
     for case in dataset["pii_cases"]:
         expected = {(item[0], item[1]) for item in case["expected"]}
         found_raw = scan_pii(case["text"])
         predicted = {(str(f["category"]), str(f["value"])) for f in found_raw}
 
-        case_tp = len(expected & predicted)
-        case_fp = len(predicted - expected)
-        case_fn = len(expected - predicted)
-        tp += case_tp
-        fp += case_fp
-        fn += case_fn
+        matched = expected & predicted
+        fps = predicted - expected
+        fns = expected - predicted
+
+        tp += len(matched)
+        fp += len(fps)
+        fn += len(fns)
+
+        for cat, _ in matched:
+            cat_stats[cat]["tp"] += 1
+        for cat, _ in fps:
+            cat_stats[cat]["fp"] += 1
+        for cat, _ in fns:
+            cat_stats[cat]["fn"] += 1
 
         if expected == predicted:
             exact_case_matches += 1
@@ -55,14 +65,30 @@ def run_evaluation() -> dict[str, Any]:
                 {
                     "id": case["id"],
                     "description": case["description"],
-                    "false_positives": sorted(list(x) for x in (predicted - expected)),
-                    "false_negatives": sorted(list(x) for x in (expected - predicted)),
+                    "false_positives": sorted(list(x) for x in fps),
+                    "false_negatives": sorted(list(x) for x in fns),
                 }
             )
 
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
+
+    per_category: dict[str, dict[str, Any]] = {}
+    for cat in sorted(cat_stats):
+        st = cat_stats[cat]
+        cp = st["tp"] / (st["tp"] + st["fp"]) if (st["tp"] + st["fp"]) else 0.0
+        cr = st["tp"] / (st["tp"] + st["fn"]) if (st["tp"] + st["fn"]) else 0.0
+        cf1 = (2 * cp * cr / (cp + cr)) if (cp + cr) else 0.0
+        per_category[cat] = {
+            "true_positives": st["tp"],
+            "false_positives": st["fp"],
+            "false_negatives": st["fn"],
+            "support": st["tp"] + st["fn"],
+            "precision": round(cp, 4),
+            "recall": round(cr, 4),
+            "f1": round(cf1, 4),
+        }
 
     mapping_passed = 0
     mapping_failures: list[dict[str, Any]] = []
@@ -88,6 +114,7 @@ def run_evaluation() -> dict[str, Any]:
         "evaluated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "package_version": __version__,
         "catalog_version": get_catalog_version(),
+        "catalog_controls_count": len(catalog.controls),
         "legal_review_status": catalog.manifest.review_status,
         "dataset": {
             "path": "eval/dataset.json",
@@ -106,6 +133,7 @@ def run_evaluation() -> dict[str, Any]:
             "f1": round(f1, 4),
             "exact_case_accuracy": round(exact_case_matches / total_pii_cases, 4),
             "exact_case_ci95": list(wilson_ci_95(exact_case_matches, total_pii_cases)),
+            "per_category": per_category,
             "failures": pii_failures,
         },
         "catalog_mapping": {
@@ -117,27 +145,30 @@ def run_evaluation() -> dict[str, Any]:
         },
         "limitations": [
             (
-                "Dataset evaluasi berisi 14 kasus PII sintetis dan 4 skenario pemetaan kontrol; "
-                "ukuran sampel kecil sehingga interval kepercayaan 95% lebar."
+                f"Dataset evaluasi sintetis diperluas menjadi {total_pii_cases} kasus PII dan "
+                f"{total_map_cases} skenario pemetaan kontrol (sebelumnya 14 + 4), namun tetap "
+                "bersifat sintetis dan belum mencakup dokumen dunia nyata berformat PDF/OCR atau "
+                "bahasa daerah."
             ),
             (
-                "Scanner PII berbasis pola regex + validasi struktur NIK belum menggunakan "
-                "pemahaman konteks semantik, sehingga angka 16 digit non-NIK yang kebetulan "
-                "memenuhi struktur kode provinsi + tanggal lahir tetap terdeteksi sebagai false "
-                "positive (lihat kasus pii-14)."
+                "Mode default context_aware=True menekan false positive umum (kartu loyalitas, "
+                "order ID, resi, virtual account, batch/trace ID) dalam satu klausa, tetapi "
+                "angka 16 digit acak tanpa label apa pun sama sekali (mis. dump CSV mentah) "
+                "yang kebetulan cocok dengan kode provinsi dan tanggal lahir tetap dapat "
+                "terdeteksi sebagai NIK kecuali mode ketat require_nik_context=True diaktifkan."
             ),
             (
-                "Nomor HP Indonesia yang ditulis dengan pemisah tanda hubung/spasi di tengah teks "
-                "bebas (misalnya 0812-3456-7890, kasus pii-10) belum tertangkap oleh scan_pii "
-                "meskipun validate_phone_id menerimanya."
+                "Scanner berbasis pola deterministik dan validasi checksum/struktur sehingga "
+                "belum menangkap nomor yang dieja dalam kata ('kosong delapan satu dua...') "
+                "maupun entitas bebas seperti nama lengkap dan alamat rumah tanpa model NER."
             ),
             (
-                "Katalog kontrol v1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh "
-                "Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: "
-                "peer_reviewed_legal_background, bukan pendapat hukum resmi), namun nomor pasal "
-                "pelaksana spesifik PP 33/2026 masih berasal dari sumber sekunder "
-                "(pending_official_copy terhadap salinan resmi JDIH) dan cakupan baru meliputi "
-                "12 kontrol inti."
+                "12 kontrol inti katalog 1.1.0 telah menjalani tinjauan sejawat berlatar hukum "
+                "oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: "
+                "peer_reviewed_legal_background, bukan pendapat hukum resmi); 9 kontrol "
+                "tambahan pada katalog 1.2.0 disusun mandiri dari teks resmi UU 27/2022. "
+                "Nomor pasal pelaksana spesifik PP 33/2026 masih pending_official_copy terhadap "
+                "salinan resmi JDIH."
             ),
         ],
     }

@@ -1,4 +1,4 @@
-catalog_version: "1.1.0"
+catalog_version: "1.2.0"
 schema_version: "1.0.0"
 law_reference: "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi & PP No. 33 Tahun 2026"
 disclaimer: "Katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, bukan nasihat hukum."
@@ -9,6 +9,8 @@ legal_review:
   reviewer_qualification: "Mahasiswi Magister Hukum"
   reviewer_relationship: "Rekan Sejawat"
   reviewed_at: "2026-12-24"
+  reviewed_catalog_version: "1.1.0"
+  supplemental_controls_note: "9 kontrol tambahan di katalog 1.2.0 (Ps. 16, 22, 25-26, 29, 30 & 32, 31, 36-38, 40-41, 48) disusun mandiri oleh penulis berdasarkan teks resmi UU 27/2022 untuk menindaklanjuti Pertanyaan 6 tinjauan 2026-12-24."
   name_disclosure_consent: true
   report_doc: "docs/legal-review-2026-12-24.md"
   tracking_issue: "https://github.com/nazaa-arch/uupdp-mcp-skill/issues/28"

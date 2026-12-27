@@ -16,12 +16,13 @@ from uupdp_mcp.pii import (
     PiiFinding,
     redact_pii,
     scan_pii,
+    validate_luhn,
     validate_nik,
     validate_npwp,
     validate_phone_id,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 __all__ = [
     "PII_PATTERNS",
@@ -39,6 +40,7 @@ __all__ = [
     "load_catalog",
     "redact_pii",
     "scan_pii",
+    "validate_luhn",
     "validate_nik",
     "validate_npwp",
     "validate_phone_id",

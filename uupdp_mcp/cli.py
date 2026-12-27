@@ -25,10 +25,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     scan_p = sub.add_parser("scan", help="Scan text or file for Indonesian PII")
     scan_p.add_argument("--text", type=str, help="Inline text to scan")
     scan_p.add_argument("--file", type=Path, help="Path to text file")
+    scan_p.add_argument(
+        "--no-context",
+        action="store_true",
+        help="Disable clause-level negative-context false-positive suppression",
+    )
+    scan_p.add_argument(
+        "--require-nik-context",
+        action="store_true",
+        help="Require explicit identity cue (NIK/KTP/etc.) before flagging 16-digit NIKs",
+    )
 
     redact_p = sub.add_parser("redact", help="Redact Indonesian PII from text or file")
     redact_p.add_argument("--text", type=str, help="Inline text to redact")
     redact_p.add_argument("--file", type=Path, help="Path to text file")
+    redact_p.add_argument(
+        "--no-context",
+        action="store_true",
+        help="Disable clause-level negative-context false-positive suppression",
+    )
+    redact_p.add_argument(
+        "--require-nik-context",
+        action="store_true",
+        help="Require explicit identity cue (NIK/KTP/etc.) before redacting 16-digit NIKs",
+    )
 
     audit_p = sub.add_parser("audit", help="Audit JSON system metadata against UU PDP")
     audit_p.add_argument("--config", type=Path, required=True, help="Path to metadata JSON file")
@@ -65,9 +85,25 @@ def main(argv: Sequence[str] | None = None) -> int:
             content = ""
 
         if args.command == "scan":
-            print(json.dumps(scan_pii(content), indent=2, ensure_ascii=False))
+            print(
+                json.dumps(
+                    scan_pii(
+                        content,
+                        context_aware=not args.no_context,
+                        require_nik_context=bool(args.require_nik_context),
+                    ),
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
         else:
-            print(redact_pii(content))
+            print(
+                redact_pii(
+                    content,
+                    context_aware=not args.no_context,
+                    require_nik_context=bool(args.require_nik_context),
+                )
+            )
         return 0
 
     if args.command == "audit":

@@ -13,19 +13,34 @@ from uupdp_mcp.checker import audit_uupdp, redact_pii, scan_pii
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "scan_indonesian_pii",
-        "description": "Detect Indonesian PII (NIK, NPWP, phone numbers, emails) in text.",
+        "description": (
+            "Detect Indonesian PII (NIK, NO_KK, NPWP/NITKU, PHONE_ID, EMAIL, PAYMENT_CARD, "
+            "BANK_ACCOUNT_ID, BPJS_ID, PASSPORT_ID) in text with context-aware false-positive "
+            "suppression."
+        ),
         "inputSchema": {
             "type": "object",
-            "properties": {"text": {"type": "string"}},
+            "properties": {
+                "text": {"type": "string"},
+                "context_aware": {"type": "boolean", "default": True},
+                "require_nik_context": {"type": "boolean", "default": False},
+            },
             "required": ["text"],
         },
     },
     {
         "name": "redact_indonesian_pii",
-        "description": "Redact Indonesian PII from text before logging or LLM calls.",
+        "description": (
+            "Redact Indonesian PII from text before logging or LLM calls, with context-aware "
+            "false-positive suppression."
+        ),
         "inputSchema": {
             "type": "object",
-            "properties": {"text": {"type": "string"}},
+            "properties": {
+                "text": {"type": "string"},
+                "context_aware": {"type": "boolean", "default": True},
+                "require_nik_context": {"type": "boolean", "default": False},
+            },
             "required": ["text"],
         },
     },
@@ -84,9 +99,25 @@ def _call_tool(name: str, args: dict[str, Any]) -> tuple[Any, dict[str, Any] | N
     catalog = load_catalog()
 
     if name == "scan_indonesian_pii":
-        return scan_pii(str(args.get("text", ""))), None
+        return (
+            scan_pii(
+                str(args.get("text", "")),
+                context_aware=bool(args.get("context_aware", True)),
+                require_nik_context=bool(args.get("require_nik_context", False)),
+            ),
+            None,
+        )
     if name == "redact_indonesian_pii":
-        return {"redacted_text": redact_pii(str(args.get("text", "")))}, None
+        return (
+            {
+                "redacted_text": redact_pii(
+                    str(args.get("text", "")),
+                    context_aware=bool(args.get("context_aware", True)),
+                    require_nik_context=bool(args.get("require_nik_context", False)),
+                )
+            },
+            None,
+        )
     if name == "audit_uupdp_compliance":
         return audit_uupdp(dict(args.get("metadata", {}))), None
     if name == "get_control":

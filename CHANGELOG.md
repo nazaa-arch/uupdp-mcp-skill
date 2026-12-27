@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-27
+
+### Added
+- **Multi-pola & validator PII Indonesia lanjutan (`uupdp_mcp/pii.py`):**
+  - Deteksi `NIK` berpemisah (`4-4-4-4` dan `6-6-4` dengan spasi/tanda hubung/titik).
+  - Deteksi `NPWP` tanda hubung/spasi, 15 digit tanpa pemisah kontekstual, 16 digit NIK-NPWP, dan 22 digit `NITKU`.
+  - Deteksi `EMAIL` tersamar (`[at]`, `(at)`, fullwidth `＠`, `[dot]`, `(dot)`).
+  - Kategori baru: `NO_KK` (kontekstual), `PAYMENT_CARD` (validasi Luhn + IIN dengan anti-kolisi JCB `35xx` vs NIK Jawa Timur), `BANK_ACCOUNT_ID` (kontekstual & pengecualian Virtual Account), `BPJS_ID`, dan `PASSPORT_ID`.
+  - Fungsi publik baru `validate_luhn` serta opsi keyword-only backward-compatible `context_aware: bool = True` dan `require_nik_context: bool = False` pada `scan_pii`, `redact_pii`, CLI (`--no-context`, `--require-nik-context`), dan tool MCP.
+- **Ekspansi katalog UU PDP `1.2.0` (12 → 21 kontrol):** menambahkan 9 kontrol yang direkomendasikan Pertanyaan 6 tinjauan 2026-12-24 (`Ps. 16`, `Ps. 22`, `Ps. 25–26`, `Ps. 29`, `Ps. 30 & 32`, `Ps. 31`, `Ps. 36–38`, `Ps. 40–41`, dan `Ps. 48`) beserta flag pemetaan baru (`processes_children_data`, `processes_disability_data`, `vulnerable_subjects`, `corporate_action`).
+- **Dataset evaluasi sintetis diperluas 8.3×** (`eval/dataset.json`: 14 + 4 → **125 kasus PII + 24 skenario pemetaan katalog = 149 kasus**) lengkap dengan rincian per kategori pada `eval/run_eval.py`.
+
+### Fixed
+- **False negative nomor HP berpemisah (`pii-10`):** `PHONE_ID_PATTERN` dan `validate_phone_id` kini menangkap pemisah tanda hubung, spasi, titik, tanda kurung `(0812)`/`(+62)`, dan `+62 (0)` tanpa menangkap landline (`(021)`, `(031)`, `0274`).
+- **False positive kontekstual (`pii-14`):** penekanan klausa-terbatas (`context_aware=True`) membedakan ID non-PII (`kartu loyalitas`, `order id`, `resi`, `AWB`, `invoice`, `batch/trace/request id`, `virtual account`, `no. meter`, `kode billing`) dari PII asli, serta menghindari pemotongan klausa pada singkatan umum (`no.`, `rek.`, `telp.`, `tgl.`, `jl.`, `an.`).
+
+### Changed
+- Perbarui bagian **Pengungkapan Bantuan AI** di `README.md` untuk menegaskan bahwa rilis mulai **`v1.0.0` ke atas dikerjakan sendiri oleh penulis** (sementara `v0.1.0` otomatis dan `v0.2.0`–`v0.5.0` memakai bantuan agen coding AI).
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
@@ -83,7 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v0.5.0...v1.0.0

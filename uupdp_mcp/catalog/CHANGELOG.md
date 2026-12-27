@@ -2,6 +2,24 @@
 
 Katalog kontrol memiliki versi SemVer tersendiri yang terpisah dari versi paket Python (`uupdp-mcp-skill`).
 
+## [1.2.0] - 2026-12-27
+
+### Added
+- **Ekspansi katalog dari 12 → 21 kontrol** untuk menindaklanjuti seluruh rekomendasi cakupan pada Pertanyaan 6 tinjauan hukum 2026-12-24 (disusun mandiri oleh penulis berdasarkan teks resmi UU No. 27 Tahun 2022):
+  - `uupdp-016-processing-principles` — Pasal 16 ayat (1)–(2)
+  - `uupdp-022-consent-form-validity` — Pasal 22 ayat (1)–(5)
+  - `uupdp-025-children-disability-data` — Pasal 25 ayat (1)–(2) & Pasal 26 ayat (1)–(3)
+  - `uupdp-029-data-accuracy-verification` — Pasal 29 ayat (1)–(2)
+  - `uupdp-030-update-access-sla-3x24h` — Pasal 30 & Pasal 32 ayat (1)–(2)
+  - `uupdp-031-ropa-processing-records` — Pasal 31 jo. Pasal 51 ayat (2)
+  - `uupdp-036-confidentiality-supervision` — Pasal 36, Pasal 37, & Pasal 38 jo. Pasal 51 ayat (2)
+  - `uupdp-040-withdrawal-halt-delay` — Pasal 40 ayat (1)–(2) & Pasal 41 ayat (1)–(3)
+  - `uupdp-048-corporate-action-notice` — Pasal 48 ayat (1)–(3)
+
+### Legal Review Log
+- **12 kontrol inti (`1.1.0`):** `peer_reviewed_legal_background` oleh Alvi Rahmawati, S.H. (`2026-12-24`).
+- **9 kontrol tambahan (`1.2.0`):** disusun mandiri oleh penulis dari teks resmi UU 27/2022 (menunggu peninjauan lanjutan sejawat hukum bila diperlukan; pasal pelaksana PP 33/2026 tetap `pending_official_copy`).
+
 ## [1.1.0] - 2026-12-24
 
 ### Changed

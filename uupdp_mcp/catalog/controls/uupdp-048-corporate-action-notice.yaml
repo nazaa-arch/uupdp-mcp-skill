@@ -1,0 +1,30 @@
+id: uupdp-048-corporate-action-notice
+title: Pemberitahuan Pengalihan Data saat Aksi Korporasi
+citation:
+  law: UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi
+  article: Pasal 48 ayat (1) s.d. ayat (3)
+  excerpt: Pengendali Data Pribadi yang berbentuk badan hukum yang melakukan penggabungan, pemisahan, pengambilalihan, peleburan, atau pembubaran wajib menyampaikan pemberitahuan pengalihan Data Pribadi kepada Subjek Data Pribadi sebelum dan sesudah dilakukannya aksi korporasi tersebut.
+  source_url: https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022
+  verified_at: "2026-12-27"
+obligation: Memastikan pemberitahuan resmi kepada Subjek Data Pribadi disiapkan dan dikirimkan sebelum dan sesudah terjadinya penggabungan, pemisahan, pengambilalihan, peleburan, atau pembubaran badan hukum yang melibatkan pengalihan Data Pribadi.
+accepted_evidence:
+  - Daftar periksa kepatuhan privasi untuk proses uji tuntas (due diligence) M&A atau restrukturisasi korporasi.
+  - Templat dan log pengiriman pemberitahuan pra- dan pasca-aksi korporasi kepada Subjek Data Pribadi beserta kanal keberatan/penarikan persetujuan.
+assessment_questions:
+  - Apakah tim hukum dan rekayasa memiliki playbook pemberitahuan sebelum dan sesudah pengalihan Data Pribadi dalam aksi korporasi?
+  - Apakah entitas penerima tetap terikat pada tujuan pemrosesan dan standar pelindungan Data Pribadi yang berlaku?
+roles:
+  - pengendali
+tags:
+  - aksi-korporasi
+  - merger
+  - akuisisi
+  - pengalihan-data
+
+pp33_2026:
+  effective_date: "2027-01-16"
+  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  lembaga_pdp_dependency: false
+  article_verification: "pending_official_copy"
+  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); tata cara teknis pemberitahuan aksi korporasi mengikuti PP 33/2026 efektif 16 Januari 2027."

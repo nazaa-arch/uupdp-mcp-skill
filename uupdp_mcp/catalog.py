@@ -160,10 +160,22 @@ class ControlCatalog:
                 profile.get("automated_decision_making", False)
             ):
                 continue
+            if control.id == "uupdp-025-children-disability-data" and not (
+                bool(profile.get("processes_children_data", False))
+                or bool(profile.get("processes_disability_data", False))
+                or bool(profile.get("vulnerable_subjects", False))
+            ):
+                continue
             if control.id == "uupdp-034-dpia" and not (
                 bool(profile.get("high_risk_processing", False))
                 or bool(profile.get("processes_specific_data", False))
                 or bool(profile.get("automated_decision_making", False))
+                or bool(profile.get("large_scale_monitoring", False))
+                or bool(profile.get("processes_children_data", False))
+            ):
+                continue
+            if control.id == "uupdp-048-corporate-action-notice" and not bool(
+                profile.get("corporate_action", False)
             ):
                 continue
             if control.id == "uupdp-053-dpo" and not (
