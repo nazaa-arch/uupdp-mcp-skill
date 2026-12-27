@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Keenam Belas Pasal 114–119 (LNRI 2026 No. 88, TLNRI No. 7190)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Keenam Belas Pasal 114–119 (SLA 3x24 jam di Pasal 114 ayat (1), titik mulai hitung di Pasal 114 ayat (2), kewajiban Prosesor di Pasal 118; LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (1) (Pasal 114 ayat (1) dan Pasal 115 ayat (1)), Pasal 184 ayat (2) huruf d, dan Pasal 185 ayat (1)–(3) jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran; dapat ditetapkan sampai dengan Rp0,00/0% dengan pertimbangan tertentu)"
   lembaga_pdp_dependency: true
-  article_verification: "verified_fulltext_lnri_2026_88"
-  notes: "Pasal 114–119 merinci tata cara pemberitahuan tertulis kegagalan pelindungan Data Pribadi paling lambat 3x24 jam kepada Subjek Data dan Lembaga PDP serta pemberitahuan publik (kanal resmi Lembaga menunggu ketentuan Pasal 119)."
+  article_verification: "verified_official_copy"
+  notes: "Pasal 114 ayat (1) mewajibkan pemberitahuan tertulis paling lambat 3 x 24 jam kepada Subjek Data dan Lembaga; ayat (2) menetapkan titik mulai hitung sejak kegagalan 'diketahui secara pasti, patut, dan wajar'. Pasal 115 mengatur pemberitahuan publik; Pasal 116–117 dokumentasi & SOP insiden internal; Pasal 118 mewajibkan Prosesor melapor ke Pengendali pada kesempatan pertama; Pasal 119 Peraturan Lembaga PDP."

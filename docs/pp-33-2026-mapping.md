@@ -1,50 +1,106 @@
-# Pemetaan Lengkap UU No. 27 Tahun 2022 ↔ PP No. 33 Tahun 2026
+# Pemetaan Resmi UU No. 27 Tahun 2022 ↔ PP No. 33 Tahun 2026
 
-> **Catatan:** Dokumen ini adalah referensi rekayasa dan kepatuhan teknis untuk **Katalog `1.3.0`** (`uupdp-mcp-skill v1.3.0`), bukan nasihat hukum (*legal opinion*).
+> **Catatan:** Dokumen ini adalah referensi rekayasa dan kepatuhan teknis untuk **Katalog `1.3.1`** (`uupdp-mcp-skill v1.3.1`), bukan nasihat hukum (*legal opinion*).
 
-## Identitas Peraturan Pelaksana
+## Identitas & Bukti Salinan Resmi
 
 | Atribut | Nilai |
 | --- | --- |
 | Peraturan | **Peraturan Pemerintah Nomor 33 Tahun 2026** tentang Peraturan Pelaksanaan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi |
-| Lembaran Negara | **LNRI Tahun 2026 Nomor 88** |
-| Tambahan Lembaran Negara | **TLNRI Nomor 7190** |
-| Struktur | **12 Bab, 225 Pasal** |
+| Status Pengesahan | **`SALINAN`** — *"Salinan sesuai dengan aslinya"* oleh Deputi Bidang Perundang-undangan dan Administrasi Hukum Kementerian Sekretariat Negara RI (**Lydia Silvanna Djaman**) |
+| Penandatangan | Presiden RI **Prabowo Subianto** & Menteri Sekretaris Negara **Prasetyo Hadi** (Jakarta, 16 Juli 2026) |
+| Lembaran Negara | **LNRI Tahun 2026 Nomor 88** (hlm. 120) |
+| Tambahan Lembaran Negara | **TLNRI Nomor 7190** (hlm. 172) |
+| Nomor Registrasi Salinan | **`SK No 291638 A` – `SK No 291852 A`** (172 halaman total: 120 hlm. Batang Tubuh + 52 hlm. Penjelasan) |
+| Sidik Jari Berkas PDF | `9,563,281 bytes` · SHA-256 `314ab05b0657f638303a28cf62d606d669d805f58455e904061e8aacb5a86824` |
 | Ditetapkan & Diundangkan | **16 Juli 2026** |
 | Mulai Berlaku Efektif | **16 Januari 2027** (6 bulan sejak diundangkan, **Pasal 225**) |
-| Status Verifikasi Katalog | `verified_fulltext_lnri_2026_88` |
-| Sumber Verifikasi | Teks lengkap 12 Bab / 225 Pasal PP 33/2026 (`datahukum.com` dan salinan PDF 57 halaman `pemerintahdigital.id`, SHA-256 `edb207c89259efaf4495377b02b471046cd7473b286fd581cfbee9375ccf1fed`) |
+| Status Verifikasi Katalog | **`verified_official_copy`** |
+| Rujukan Ringkasan Daring | [datahukum.com — PP 33 Tahun 2026](https://www.datahukum.com/peraturan/PP_33_Tahun_2026.html) (dicocokkan silang dengan Salinan Resmi 172 halaman) |
 
-> **Catatan transparansi:** Pada saat pemutakhiran `v1.3.0`, indeks pencarian `peraturan.bpk.go.id` menampilkan Perpres/PMK 33/2026 untuk kueri `33 Tahun 2026`. Karena itu, katalog menggunakan label verifikasi `verified_fulltext_lnri_2026_88` (terverifikasi terhadap teks lengkap LNRI 2026 No. 88 / TLNRI No. 7190) — bukan klaim unduhan langsung dari portal BPK.
+## Struktur Lengkap 12 Bab (Pasal 1 – Pasal 225)
 
-## Ringkasan Sanksi Administratif
+| Bab | Judul Bab | Rentang Pasal | Keterangan Ringkas |
+| --- | --- | --- | --- |
+| **Bab I** | Ketentuan Umum | Ps. 1–4 | 27 definisi, ruang lingkup teritorial & pengecualian pribadi/rumah tangga |
+| **Bab II** | Data Pribadi | Ps. 5–7 | Klasifikasi Data Pribadi Spesifik & Umum (termasuk 4 teknik pengombinasian) |
+| **Bab III** | Pemrosesan Data Pribadi | Ps. 8–19 | Jenis pemrosesan, prinsip, Pengendali Bersama, Prosesor (11 klausul), sub-prosesor, alat visual/CCTV |
+| **Bab IV** | Hak dan Kewajiban | Ps. 20–159 | 23 Bagian: permohonan hak, dasar pemrosesan (Ps. 30–57), transparansi, akurasi, RoPA, retensi, akses, penghapusan, penarikan, keputusan otomatis, penundaan, ganti rugi, portabilitas, kegagalan PDP, DPIA, keamanan, aksi korporasi, akuntabilitas, Prosesor, PPDP, dan pengecualian |
+| **Bab V** | Transfer Data Pribadi ke Luar Wilayah Hukum NKRI | Ps. 160–174 | 7 kewajiban pra-transfer, mekanisme berjenjang (Ps. 165), kesetaraan, SCC/BCR, dan syarat ketat persetujuan |
+| **Bab VI** | Kerja Sama Internasional | Ps. 175–178 | Kerja sama pemerintah & otoritas PDP lintas negara |
+| **Bab VII** | Partisipasi Masyarakat | Ps. 179 | Pendidikan, pelatihan, advokasi, sosialisasi, dan pengawasan |
+| **Bab VIII** | Pengawasan terhadap Kepatuhan Pengendali Data Pribadi | Ps. 180–183 | Pemantauan, pemeriksaan, perintah tertulis Lembaga, dan publikasi hasil pengawasan |
+| **Bab IX** | Sanksi Administratif | Ps. 184–199 | Jenis sanksi, daftar pelanggaran Ps. 184(1), denda ≤2% Ps. 185, penanganan pengaduan & keberatan |
+| **Bab X** | Penyelesaian Sengketa | Ps. 200–222 | Arbitrase, pengadilan, fasilitasi & tata cara mediasi |
+| **Bab XI** | Ketentuan Peralihan | Ps. 223 | Keberlakuan kewajiban sebelum Peraturan Lembaga ditetapkan |
+| **Bab XII** | Ketentuan Penutup | Ps. 224–225 | Ketentuan yang tetap berlaku & mulai berlaku 6 bulan sejak diundangkan (16 Januari 2027) |
 
-Seluruh 21 kontrol pada katalog `1.3.0` merujuk:
+## Definisi Kritis bagi Tim Rekayasa
 
-- **PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP** — denda administratif paling tinggi **2%** dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran.
+| Istilah Resmi | Rujukan | Definisi Operasional |
+| --- | --- | --- |
+| **`Hari`** | Pasal 1 angka 19 | **Hari kerja** (bukan hari kalender!). Bedakan dari tenggat eksplisit **`3 x 24 jam`** di bawah. |
+| **`Kegagalan Pelindungan Data Pribadi`** | Pasal 1 angka 18 | Kegagalan melindungi kerahasiaan, integritas, dan ketersediaan (disengaja/tidak disengaja) atas data yang dikirim, disimpan, atau diproses. |
+| **`Anak`** | Pasal 1 angka 21 | Setiap orang berusia **di bawah 18 tahun dan belum menikah**. |
+| **`PPDP`** | Pasal 1 angka 25 | Pejabat atau Petugas yang Melaksanakan Fungsi Pelindungan Data Pribadi (istilah resmi pengganti *DPO* dalam PP 33/2026). |
 
-## Tabel Silang 21 Kontrol (`UU 27/2022` ↔ `PP 33/2026`)
+## Daftar Lengkap Tenggat Waktu Operasional (SLA)
 
-| Control ID | UU No. 27 Tahun 2022 | Pasal Pelaksana PP No. 33 Tahun 2026 | Ketergantungan Lembaga PDP | Catatan Utama |
-| --- | --- | --- | :---: | --- |
-| `uupdp-004-data-classification` | Pasal 4 ayat (1)–(3) | Bab II Pasal 5, 6, 7 | Tidak | Klasifikasi Data Pribadi Umum & Spesifik |
-| `uupdp-006-data-subject-rights` | Pasal 5–13 | Bab IV Pasal 20–27, 61–66, 70–73, 76–89, 90–104, 105–110, 111–113 | Ya | Portabilitas/interoperabilitas (Ps. 113) & peralihan (Ps. 223) |
-| `uupdp-010-automated-decision-optout` | Pasal 10 | Bab IV Bag. Kedua Belas Pasal 93–96 | Ya | Tanggapan & campur tangan manusia (Ps. 94–95); delegasi (Ps. 96) |
-| `uupdp-016-processing-principles` | Pasal 16 ayat (1)–(2) | Bab III Pasal 8–9 (+ Ps. 17–19 visual/CCTV) jo. Bab IV Pasal 138, 141 | Tidak | Prinsip pemrosesan operasional & akuntabilitas |
-| `uupdp-020-lawful-basis-consent` | Pasal 20–21 | Bab IV Bag. Kedua Pasal 30–31, 32–37, 40–57 | Tidak | Seluruh dasar hukum pemrosesan Data Pribadi |
-| `uupdp-022-consent-form-validity` | Pasal 22 ayat (1)–(5) | Bab IV Bag. Kedua Par. 2 Pasal 32–37 | Tidak | Keabsahan, keterpisahan & bahasa persetujuan |
-| `uupdp-025-children-disability-data` | Pasal 25–26 | Bab IV Pasal 38 (Anak) & Pasal 39 (Disabilitas) jo. Pasal 23 | Tidak | Persetujuan orang tua/wali & perlindungan disabilitas |
-| `uupdp-027-purpose-limitation` | Pasal 27–28 | Bab IV Bag. Ketiga Pasal 58–60, Pasal 65, Bag. Kelima Pasal 67–68 | Tidak | Pembatasan tujuan & larangan klausul eksonerasi |
-| `uupdp-029-data-accuracy-verification` | Pasal 29 ayat (1)–(2) | Bab IV Bag. Keenam Pasal 69 jo. Pasal 140 | Tidak | Keakuratan, kelengkapan & kekinian data |
-| `uupdp-030-update-access-sla-3x24h` | Pasal 30 & Pasal 32 | Bab IV Bag. Ketujuh Pasal 70–73 (3x24j di Ps. 71) & Bag. Kesembilan Pasal 76–78 (3x24j di Ps. 77) jo. Pasal 22 | Tidak | Tenggat layanan 3x24 jam untuk perbaikan & akses |
-| `uupdp-031-ropa-processing-records` | Pasal 31 jo. Pasal 51 ayat (2) | Bab IV Bag. Kedelapan Pasal 74 jo. Pasal 140 (+ Bab III Ps. 17–19) | Tidak | Pencatatan seluruh kegiatan pemrosesan (RoPA) |
-| `uupdp-034-dpia` | Pasal 34 ayat (1)–(2) | Bab IV Bag. Ketujuh Belas Pasal 120, 121, 122 | Ya | DPIA wajib berjalan (Ps. 121 & 223); konsultasi Lembaga (Ps. 122) |
-| `uupdp-035-security-encryption` | Pasal 35 & Pasal 39 | Bab IV Bag. Kedelapan Belas Pasal 123, 124, 130 jo. Pasal 140 | Tidak | Pengamanan teknis & organisasional proporsional risiko |
-| `uupdp-036-confidentiality-supervision` | Pasal 36–38 jo. Pasal 51 ayat (2) | Bab IV Bag. Kedelapan Belas Pasal 125, 126–128, 129 jo. Pasal 140 | Tidak | Kerahasiaan, pencegahan akses tidak sah & pengawasan |
-| `uupdp-040-withdrawal-halt-delay` | Pasal 40–41 | Bab IV Bag. Kesebelas Pasal 90–92 & Bag. Ketiga Belas Pasal 97–104 (3x24j di Ps. 99) | Tidak | Penghentian, penundaan & pembatasan pemrosesan |
-| `uupdp-043-retention-deletion` | Pasal 42–44 | Bab IV Pasal 75 & Bag. Kesepuluh Pasal 79–89 | Ya | Retensi/penghapusan/pemusnahan; pedoman Lembaga (Ps. 89) |
-| `uupdp-046-breach-notification` | Pasal 46 ayat (1)–(3) | Bab IV Bag. Keenam Belas Pasal 114–119 | Ya | Notifikasi 3x24 jam & pemberitahuan publik; kanal Lembaga (Ps. 119) |
-| `uupdp-048-corporate-action-notice` | Pasal 48 ayat (1)–(3) | Bab IV Bag. Kesembilan Belas Pasal 131–137 | Tidak | Pemberitahuan aksi korporasi (merger, akuisisi, dll.) |
-| `uupdp-051-processor-governance` | Pasal 51 | Bab III Pasal 13–16 & Bab IV Bag. Kedua Puluh Satu Pasal 139–141 | Tidak | Tata kelola & tanggung jawab Pengendali–Prosesor |
-| `uupdp-053-dpo` | Pasal 53 (jo. Putusan MK 151/PUU-XXII/2024) | Bab I Pasal 1 angka 25 & Bab IV Bag. Kedua Puluh Dua Pasal 142–147 | Tidak | Definisi, kriteria, independensi & tugas DPO |
-| `uupdp-056-crossborder-transfer` | Pasal 56 ayat (1)–(4) | Bab V Pasal 160–174 (berjenjang Ps. 165, kesetaraan Ps. 167–168, memadai/SCC Ps. 169–172, persetujuan Ps. 173–174) | Ya | Transfer berjenjang lintas batas; penetapan Lembaga (Ps. 167, 170) |
+### A. Sembilan Tenggat `3 x 24 Jam`
+
+| No | Pasal | Peristiwa Pemicu | Kewajiban |
+| ---: | --- | --- | --- |
+| 1 | **Pasal 71 ayat (1)** | Permintaan pembaruan/perbaikan diterima | Memperbarui dan/atau memperbaiki kesalahan/ketidakakuratan Data Pribadi |
+| 2 | **Pasal 77 ayat (1)** | Permintaan akses diterima | Memberikan akses Data Pribadi kepada Subjek Data |
+| 3 | **Pasal 78 ayat (2)** | Permohonan salinan diterima & terverifikasi | Konfirmasi dan penyampaian jangka waktu penyediaan salinan Data Pribadi |
+| 4 | **Pasal 87 ayat (5)** | Penghapusan/pemusnahan dilakukan | Pemberitahuan sebelum atau setelah penghapusan/pemusnahan (sesuai Ps. 87(3)–(4)) |
+| 5 | **Pasal 92 ayat (2)** | Permintaan penarikan persetujuan diterima | Menghentikan pemrosesan Data Pribadi |
+| 6 | **Pasal 99 ayat (1)** | Permintaan penundaan/pembatasan diterima | Melaksanakan penundaan/pembatasan pemrosesan sebagian atau seluruhnya |
+| 7 | **Pasal 100 ayat (2)** | Penolakan penundaan/pembatasan diterima & terverifikasi | Menyampaikan penolakan disertai alasan dan konsekuensi |
+| 8 | **Pasal 103 ayat (2)** | Penundaan/pembatasan selesai dilaksanakan | Memberitahukan pelaksanaan penundaan/pembatasan kepada Subjek Data |
+| 9 | **Pasal 114 ayat (1)** | Kegagalan PDP diketahui secara pasti, patut, dan wajar (**ayat (2)**) | Pemberitahuan tertulis kepada Subjek Data **dan** Lembaga PDP |
+
+### B. Tenggat `Hari` (= Hari Kerja, Pasal 1 angka 19)
+
+| Pasal | Tenggat | Kewajiban / Proses |
+| --- | --- | --- |
+| **Pasal 64** | **30 Hari kerja** | Pemberitahuan kepada Subjek Data bila Data Pribadi diperoleh **secara tidak langsung** |
+| **Pasal 190 ayat (1)** | **3 Hari kerja** | Pemeriksaan dokumen pengaduan oleh Lembaga |
+| **Pasal 192 ayat (10)–(11)** | **14 Hari kerja** (+ maks. **60 Hari kerja**) | Pemeriksaan & penelusuran dugaan pelanggaran oleh Lembaga |
+| **Pasal 195 ayat (1)** | **30 Hari kerja** | Penjatuhan keputusan sanksi administratif setelah pemeriksaan selesai |
+| **Pasal 195 ayat (5)** | **30 Hari kerja** | Pelaksanaan keputusan sanksi administratif oleh Pengendali/Prosesor sejak diumumkan |
+| **Pasal 197 ayat (1), (3), (5)** | **14 / 14 / 7 Hari kerja** | Keberatan tertulis / penetapan keputusan keberatan / penyampaian keputusan |
+| **Pasal 218 ayat (1) & (4)** | **30 Hari kerja** (+1× maks. **30 Hari kerja**) | Jangka waktu mediasi di Lembaga |
+
+## Sanksi Administratif (Bab IX Pasal 184–185)
+
+- **Jenis Sanksi (Pasal 184 ayat (2)):** (a) peringatan tertulis; (b) penghentian sementara kegiatan pemrosesan; (c) penghapusan atau pemusnahan Data Pribadi; dan/atau (d) **denda administratif**.
+- **Plafon Denda (Pasal 185 ayat (1) jo. Pasal 57 ayat (3) UU PDP):** paling tinggi **2%** dari pendapatan tahunan atau penerimaan tahunan terhadap **variabel pelanggaran**.
+- **Variabel Pelanggaran (Pasal 185 ayat (2) huruf a–j):** dampak negatif, durasi pelanggaran, jenis Data Pribadi, jumlah Subjek Data terdampak, proses temuan, tingkat keterbukaan/kerja sama, skala usaha, kemampuan membayar, riwayat kepatuhan, dan variabel relevan lain.
+- **Klausul Nihil (Pasal 185 ayat (3)):** dengan pertimbangan tertentu, denda administratif dapat ditetapkan sampai dengan **Rp0,00 (0%)**.
+
+## Tabel Silang Lengkap 21 Kontrol (`UU 27/2022` ↔ `PP 33/2026` ↔ `Pasal 184(1)`)
+
+| Control ID | UU 27/2022 | Pasal Pelaksana PP 33/2026 (`verified_official_copy`) | Predikat Denda Ps. 184(1) | Tergantung Lembaga PDP |
+| --- | --- | --- | --- | :---: |
+| `uupdp-004-data-classification` | Ps. 4(1)–(3) | Bab II Ps. 5, 6(1)–(4), 7(1)–(4) | *Via* Ps. 62(1), 74(1), 120(1), 123(1) | Tidak |
+| `uupdp-006-data-subject-rights` | Ps. 5–13 | Bab IV Ps. 20–27, 61–66, 70–73, 76–89, 90–104, 105–110, 111–113 | Ps. 62, 71, 77, 80, 82, 84, 87, 92, 99, 103 | Ya (Ps. 110, 113) |
+| `uupdp-010-automated-decision-optout` | Ps. 10 | Bab IV Bag. XII Ps. 93–96 | *Via* Ps. 62(1), 92(1), 120(1) | Ya (Ps. 96) |
+| `uupdp-016-processing-principles` | Ps. 16(1)–(2) | Bab III Ps. 8–9, 17–19 (visual/CCTV) jo. Bab IV Ps. 138, 141 | Ps. 138(1), 140 | Tidak |
+| `uupdp-020-lawful-basis-consent` | Ps. 20–21 | Bab IV Bag. II Ps. 30–57 (Par. 1–7 lengkap) | Ps. 30(1), 33(1), 36(1) | Tidak |
+| `uupdp-022-consent-form-validity` | Ps. 22(1)–(5) | Bab IV Bag. II Par. 2 Ps. 32–37 jo. Ps. 44, 65 | Ps. 33(1), 36(1) | Tidak |
+| `uupdp-025-children-disability-data` | Ps. 25–26 | Bab IV Bag. II Par. 2 Ps. 38(1)–(8), 39(1)–(6) jo. Ps. 23, 41(2) | Ps. 38(2), 39(4) | Tidak |
+| `uupdp-027-purpose-limitation` | Ps. 27–28 | Bab IV Bag. III Ps. 58–60, Bag. IV Ps. 61–66, Bag. V Ps. 67–68 | Ps. 58, 62(1)&(5), 67(1) | Tidak |
+| `uupdp-029-data-accuracy-verification` | Ps. 29(1)–(2) | Bab IV Bag. VI Ps. 69(1)–(9) jo. Ps. 140 | Ps. 69(1)&(2), 140 | Tidak |
+| `uupdp-030-update-access-sla-3x24h` | Ps. 30 & 32 | Bab IV Bag. VII Ps. 70–73 (`71(1)`) & Bag. IX Ps. 76–78 (`77(1)`, `78(2)`) jo. Ps. 22, 148–154 | Ps. 71(1)&(6), 77(1)&(4) | Tidak |
+| `uupdp-031-ropa-processing-records` | Ps. 31 jo. 51(2) | Bab IV Bag. VIII Ps. 74(1)–(10) jo. Ps. 138(2)(b), 140, 141(2)(a) | Ps. 74(1), 138(1), 140 | Tidak |
+| `uupdp-034-dpia` | Ps. 34(1)–(2) | Bab IV Bag. XVII Ps. 120–122 jo. Ps. 131(4) | Ps. 120(1) | Ya (Ps. 122) |
+| `uupdp-035-security-encryption` | Ps. 35 & 39 | Bab IV Bag. XVIII Ps. 123(1)–(7), 124, 130 jo. Ps. 140 | Ps. 123(1), 130(1), 140 | Tidak |
+| `uupdp-036-confidentiality-supervision` | Ps. 36–38 jo. 51(2) | Bab IV Bag. XVIII Ps. 125, 126–128, 129 jo. Ps. 140 | Ps. 125(1), 126(1), 129, 140 | Tidak |
+| `uupdp-040-withdrawal-halt-delay` | Ps. 40–41 | Bab IV Bag. XI Ps. 90–92 (`92(2)`) & Bag. XIII Ps. 97–104 (`99(1)`, `100(2)`, `103(2)`) | Ps. 92(1), 99(1), 103(1) | Tidak |
+| `uupdp-043-retention-deletion` | Ps. 42–44 | Bab IV Ps. 75 & Bag. X Ps. 79–89 (`82(4)` backup, `87(5)` 3×24j, `88` Prosesor) | Ps. 80(1), 82(1), 84(1), 87(1) | Ya (Ps. 89) |
+| `uupdp-046-breach-notification` | Ps. 46(1)–(3) | Bab IV Bag. XVI Ps. 114–119 (`114(1)` 3×24j, `114(2)` titik mulai, `118` Prosesor) | Ps. 114(1), 115(1) | Ya (Ps. 119) |
+| `uupdp-048-corporate-action-notice` | Ps. 48(1)–(3) | Bab IV Bag. XIX Ps. 131–137 (`131(4)` DPIA, `131(6)` bersama, `133`, `134`, `132`/`136`) | Ps. 133(1) | Tidak |
+| `uupdp-051-processor-governance` | Ps. 51 | Bab III Bag. III Ps. 10–16 (`14` 11 klausul, `15(2)` sub-prosesor) & Bab IV Bag. XXI Ps. 139–141 | Ps. 15(2), 139(1), 140 | Tidak |
+| `uupdp-053-dpo` | Ps. 53 (MK 151/PUU-XXII/2024) | Bab I Ps. 1 angka 25 & Bab IV Bag. XXII Ps. 142–147 (`142(1)(b)` `"dan/atau"`) | Ps. 142(1) | Ya (Ps. 142(2), 143(2), 144(3)) |
+| `uupdp-056-crossborder-transfer` | Ps. 56(1)–(4) | Bab V Ps. 160–174 (`161–164`, `165` berjenjang, `167–172`, `173(2)` syarat ketat) | Ps. 160(2), 165(1)–(3) | Ya (Ps. 167, 170, 171) |

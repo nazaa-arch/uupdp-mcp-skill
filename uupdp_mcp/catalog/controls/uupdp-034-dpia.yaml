@@ -30,8 +30,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Ketujuh Belas Pasal 120, Pasal 121, dan Pasal 122 (LNRI 2026 No. 88, TLNRI No. 7190)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Ketujuh Belas Pasal 120–122 jo. Pasal 131 ayat (4) (LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (1) (Pasal 120 ayat (1)), Pasal 184 ayat (2) huruf d, dan Pasal 185 ayat (1)–(3) jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran; dapat ditetapkan sampai dengan Rp0,00/0% dengan pertimbangan tertentu)"
   lembaga_pdp_dependency: true
-  article_verification: "verified_fulltext_lnri_2026_88"
-  notes: "Pasal 120–121 mengatur pelaksanaan dan dokumentasi DPIA yang wajib berjalan sejak 16 Januari 2027 (peralihan Ps. 223); Pasal 122 mengatur konsultasi dengan Lembaga PDP apabila risiko tinggi tidak dapat dimitigasi."
+  article_verification: "verified_official_copy"
+  notes: "Pasal 120–121 mewajibkan DPIA sebelum pemrosesan berisiko tinggi dan wajib diperbarui saat aksi korporasi (Ps. 131 ayat (4)). Penjelasan Pasal 120 ayat (2) huruf f menyebut eksplisit kecerdasan buatan, machine learning, smart technology, dan IoT. Pasal 121 ayat (6) mewajibkan dokumentasi saran PPDP. Pasal 122 mengatur konsultasi kepada Lembaga PDP dan delegasi Peraturan Lembaga."

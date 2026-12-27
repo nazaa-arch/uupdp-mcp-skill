@@ -180,9 +180,10 @@ def run_evaluation() -> dict[str, Any]:
             (
                 "12 kontrol inti katalog 1.1.0 telah menjalani tinjauan sejawat berlatar hukum "
                 "oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; bukan pendapat "
-                "hukum resmi). Seluruh 21 kontrol pada katalog 1.3.0 telah dipetakan ke pasal "
-                "pelaksana terverifikasi dari teks lengkap PP No. 33 Tahun 2026 "
-                "(LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190; 12 Bab, 225 Pasal)."
+                "hukum resmi). Seluruh 21 kontrol pada katalog 1.3.1 berstatus "
+                "verified_official_copy terhadap Salinan Resmi Kemensetneg RI 172 halaman "
+                "PP No. 33 Tahun 2026 (LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190; 12 Bab, "
+                "225 Pasal)."
             ),
         ],
     }

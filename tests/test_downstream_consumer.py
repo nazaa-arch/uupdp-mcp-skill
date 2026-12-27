@@ -30,7 +30,7 @@ def test_downstream_public_api_exports() -> None:
 
 def test_downstream_catalog_and_pii_workflow() -> None:
     catalog = uupdp_mcp.load_catalog()
-    assert uupdp_mcp.get_catalog_version() == "1.3.0"
+    assert uupdp_mcp.get_catalog_version() == "1.3.1"
 
     # Simulate dpia-ai-checklist-cli / pp33-2026-countdown-compliance-kit consumption
     ai_controls = catalog.map_system_to_controls(

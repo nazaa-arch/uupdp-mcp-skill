@@ -61,3 +61,14 @@ Dokumen ini mengarsipkan hasil peninjauan berlatar hukum atas `uupdp-mcp-skill` 
      - Kerahasiaan dan pengawasan pihak yang terlibat pemrosesan (**Pasal 36–38**)
      - Penundaan dan penghentian pemrosesan setelah persetujuan ditarik (**Pasal 40–41**)
      - Pemberitahuan kepada Subjek Data Pribadi saat aksi korporasi penggabungan, pemisahan, pengambilalihan, peleburan, atau pembubaran (**Pasal 48**)
+
+---
+
+## Adendum Verifikasi Salinan Resmi PP No. 33 Tahun 2026 (`2026-12-27`, Katalog `v1.3.1`)
+
+Catatan tinjauan `2026-12-24` di atas dipertahankan apa adanya sebagai arsip historis. Pada **`2026-12-27`** (rilis **`v1.3.1`** / Katalog **`1.3.1`**), status `pending_official_copy` pada seluruh **21 kontrol** telah diselesaikan menjadi **`verified_official_copy`** melalui pencocokan langsung dengan **Salinan Resmi Kemensetneg RI 172 halaman** (`SALINAN`, `SK No 291638 A`–`291852 A`, `LNRI Tahun 2026 Nomor 88` hlm. 120, `TLNRI Nomor 7190` hlm. 172, SHA-256 `314ab05b0657f638303a28cf62d606d669d805f58455e904061e8aacb5a86824`).
+
+Koreksi rincian kecil atas catatan sumber sekunder butir 2 di atas:
+- Pada `uupdp-046-breach-notification`, kewajiban tertulis **`3 x 24 jam`** kepada Subjek Data dan Lembaga berada pada **Pasal 114 ayat (1)**, sedangkan **Pasal 114 ayat (2)** mengatur titik mulai hitung (*"diketahui secara pasti, patut, dan wajar"*).
+- Seluruh 9 tenggat `3 x 24 jam`, struktur 12 Bab / 225 Pasal, dan predikat sanksi Pasal 184 ayat (1) / Pasal 185 dirangkum lengkap di [`docs/pp-33-2026-mapping.md`](pp-33-2026-mapping.md).
+

@@ -1,7 +1,7 @@
 {
-  "evaluated_at": "2026-12-27T13:43:18Z",
-  "package_version": "1.3.0",
-  "catalog_version": "1.3.0",
+  "evaluated_at": "2026-12-27T13:55:52Z",
+  "package_version": "1.3.1",
+  "catalog_version": "1.3.1",
   "catalog_controls_count": 21,
   "legal_review_status": "peer_reviewed_legal_background",
   "dataset": {
@@ -275,6 +275,6 @@
     "Dataset evaluasi sintetis diperluas menjadi 240 kasus PII dan 30 skenario pemetaan kontrol (total 270 kasus), namun tetap sintetis dan belum mencakup dokumen dunia nyata berformat PDF/OCR atau bahasa daerah.",
     "Mode default (context_aware=True, min_confidence=0.0) menekan false positive umum dan dokumen publik/admin (DIPA, RUP, Satker, Surat, SK, Putusan, NIB, NIP, NPSN, KBLI, SPK, Kontrak, Akta), namun dump CSV mentah 16 digit tanpa label sama sekali tetap terdeteksi (skor 0.62) kecuali mode presisi tinggi (min_confidence=0.75) atau require_nik_context=True digunakan.",
     "Deteksi nama lengkap (PERSON_ID) dan alamat jalan/RT-RW (ADDRESS_ID) bersifat opsional melalui enable_ner=True (HeuristicNerBackend nol-dependensi atau ekstra opsional [ml]/[transformers]).",
-    "12 kontrol inti katalog 1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; bukan pendapat hukum resmi). Seluruh 21 kontrol pada katalog 1.3.0 telah dipetakan ke pasal pelaksana terverifikasi dari teks lengkap PP No. 33 Tahun 2026 (LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190; 12 Bab, 225 Pasal)."
+    "12 kontrol inti katalog 1.1.0 telah menjalani tinjauan sejawat berlatar hukum oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; bukan pendapat hukum resmi). Seluruh 21 kontrol pada katalog 1.3.1 berstatus verified_official_copy terhadap Salinan Resmi Kemensetneg RI 172 halaman PP No. 33 Tahun 2026 (LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190; 12 Bab, 225 Pasal)."
   ]
 }

@@ -2,6 +2,19 @@
 
 Katalog kontrol memiliki versi SemVer tersendiri yang terpisah dari versi paket Python (`uupdp-mcp-skill`).
 
+## [1.3.1] - 2026-12-27
+
+### Changed
+- **Verifikasi langsung Salinan Resmi Kemensetneg RI (172 halaman) PP No. 33 Tahun 2026:** Seluruh 21 kontrol YAML dimutakhirkan dari `verified_fulltext_lnri_2026_88` menjadi `article_verification: verified_official_copy` berdasarkan `SALINAN` bersertifikat (`SK No 291638 A`–`291852 A`, SHA-256 `314ab05b0657f638303a28cf62d606d669d805f58455e904061e8aacb5a86824`; LNRI Tahun 2026 Nomor 88 hlm. 120, TLNRI Nomor 7190 hlm. 172) dan pencocokan silang ringkasan `datahukum.com`.
+- **Koreksi & presisi pasal/istilah resmi pada 21 kontrol:**
+  - `uupdp-020`: Bagian Kedua Paragraf 2 (`Persetujuan yang Sah Secara Eksplisit`) mencakup **Pasal 32–39** (bukan berhenti di 37), dengan rentang lengkap **Pasal 30–57**.
+  - `uupdp-022`: memisahkan larangan penggabungan syarat & ketentuan (Penjelasan Ps. 32(2)), anti-penurunan kualitas layanan (Ps. 35), dan larangan klausul eksonerasi (**Ps. 44 & Ps. 65**).
+  - `uupdp-027`: menambahkan **Bagian Keempat Pasal 61–66** (tenggat **30 Hari kerja** perolehan tidak langsung di Ps. 64).
+  - `uupdp-029` & `uupdp-031`: menyelaraskan istilah resmi (*"akurasi, kelengkapan, dan konsistensi Data Pribadi"*; *"Perekaman terhadap Kegiatan Pemrosesan Data Pribadi"*), memindahkan rujukan CCTV Ps. 17–19 agar fokus di `uupdp-016`.
+  - `uupdp-030`, `uupdp-040`, `uupdp-043`, & `uupdp-046`: melengkapi seluruh 9 SLA **`3 x 24 jam`** (`Ps. 71(1)`, `77(1)`, `78(2)`, `87(5)`, `92(2)`, `99(1)`, `100(2)`, `103(2)`, `114(1)`), memisahkan **Ps. 114(1)** vs titik mulai hitung **Ps. 114(2)**, serta kewajiban Prosesor melapor insiden di **Ps. 118** dan penghapusan *backup* di Penjelasan **Ps. 82(4)**.
+  - `uupdp-034`, `uupdp-035`, `uupdp-036`, `uupdp-048`, `uupdp-051`, `uupdp-053`, & `uupdp-056`: menambahkan `Ps. 131(4)` (pembaruan DPIA aksi korporasi), *privacy by design/by default* (`Ps. 124`), memperbaiki urutan deskripsi `Ps. 125` vs `Ps. 126–128` vs `Ps. 129`, 11 klausul Prosesor (`Ps. 14 huruf a–k`) & izin sub-prosesor (`Ps. 15(2)`), kodifikasi `"dan/atau"` **PPDP** (`Ps. 142(1) huruf b`), serta 7 langkah pra-transfer (`Ps. 161–163`) & syarat kumulatif transfer berbasis persetujuan (`Ps. 173(2)`).
+  - `administrative_fine_ref`: mencantumkan pasal predikat spesifik di **Pasal 184 ayat (1)** untuk setiap kontrol plus catatan klausul `Rp0,00 / 0%` di **Pasal 185 ayat (3)**.
+
 ## [1.3.0] - 2026-12-27
 
 ### Changed

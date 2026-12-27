@@ -19,3 +19,7 @@ Sebelum putusan MK, rumusan kata "dan" di akhir huruf b menimbulkan tafsir kumul
 - `processes_specific_data = True` (pemrosesan skala besar Data Pribadi Spesifik dan/atau data tindak pidana).
 
 Implementasi `ControlCatalog.map_system_to_controls()` di `uupdp_mcp/catalog.py` mengikuti bunyi pasca putusan ini.
+
+## Kodifikasi dalam PP No. 33 Tahun 2026
+
+Pada **Salinan Resmi PP No. 33 Tahun 2026** (`LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190`), **Pasal 142 ayat (1) huruf b** secara eksplisit memuat frasa **`"dan/atau"`** sehingga mengodifikasi Putusan MK No. 151/PUU-XXII/2024 dengan menggunakan istilah resmi **PPDP** (Pasal 1 angka 25) bagi Pengendali maupun Prosesor Data Pribadi.

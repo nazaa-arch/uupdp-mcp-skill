@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 Bab III Pasal 8–9 (serta Pasal 17–19 untuk perekaman visual/CCTV) jo. Bab IV Pasal 138 dan Pasal 141 (LNRI 2026 No. 88, TLNRI No. 7190)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab III Bagian Kesatu–Kedua Pasal 8–9, Bagian Keempat Pasal 17–19 (alat pemroses/pengolah data visual/CCTV), jo. Bab IV Pasal 138 dan Pasal 141 (LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (1) (Pasal 138 ayat (1) dan Pasal 140), Pasal 184 ayat (2) huruf d, dan Pasal 185 ayat (1)–(3) jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran; dapat ditetapkan sampai dengan Rp0,00/0% dengan pertimbangan tertentu)"
   lembaga_pdp_dependency: false
-  article_verification: "verified_fulltext_lnri_2026_88"
-  notes: "Bab III Pasal 8–9 menjabarkan prinsip pemrosesan Data Pribadi secara operasional, termasuk ketentuan pemrosesan visual/CCTV pada Pasal 17–19 dan tanggung jawab akuntabilitas di Pasal 138 & 141."
+  article_verification: "verified_official_copy"
+  notes: "Bab III Pasal 8–9 menjabarkan prinsip pemrosesan Data Pribadi secara operasional; Pasal 17–19 mengatur pemasangan alat visual/CCTV di tempat umum (tujuan terbatas, pemberitahuan narahubung, larangan identifikasi kecuali penegakan hukum); Pasal 138 & 141 mewajibkan akuntabilitas dan audit bagi Pengendali & Prosesor."

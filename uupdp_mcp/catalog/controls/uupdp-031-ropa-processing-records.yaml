@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Kedelapan Pasal 74 jo. Pasal 140 (serta Bab III Pasal 17–19 untuk pencatatan visual/CCTV; LNRI 2026 No. 88, TLNRI No. 7190)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Kedelapan Pasal 74 ayat (1)–(10) jo. Pasal 138 ayat (2) huruf b, Pasal 140, dan Pasal 141 ayat (2) huruf a (LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (1) (Pasal 74 ayat (1), Pasal 138 ayat (1), dan Pasal 140), Pasal 184 ayat (2) huruf d, dan Pasal 185 ayat (1)–(3) jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran; dapat ditetapkan sampai dengan Rp0,00/0% dengan pertimbangan tertentu)"
   lembaga_pdp_dependency: false
-  article_verification: "verified_fulltext_lnri_2026_88"
-  notes: "Pasal 74 merinci komponen wajib pencatatan seluruh kegiatan pemrosesan (RoPA) bagi Pengendali dan Prosesor sebagai bukti akuntabilitas Pasal 140."
+  article_verification: "verified_official_copy"
+  notes: "Menggunakan istilah resmi 'Perekaman terhadap Kegiatan Pemrosesan Data Pribadi'. Pasal 74 ayat (2) huruf a–m memuat 13 butir wajib bagi Pengendali (termasuk kontak PPDP, Masa Retensi, dan pemetaan aliran data); ayat (5) huruf a–d memuat 4 butir wajib bagi Prosesor. Wajib diserahkan kepada Lembaga bila diminta (ayat (9))."

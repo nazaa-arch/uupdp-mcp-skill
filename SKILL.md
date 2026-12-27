@@ -1,6 +1,6 @@
 ---
 name: uupdp-compliance
-description: Audit kode, payload API, dan arsitektur sistem terhadap katalog 21 kontrol UU PDP (UU No. 27/2022) dan pasal terverifikasi PP 33/2026 (LNRI 2026 No. 88) serta mendeteksi/meredaksi PII Indonesia context-aware dengan normalisasi adversarial, confidence scoring, dan NER opsional.
+description: Audit kode, payload API, dan arsitektur sistem terhadap katalog 21 kontrol UU PDP (UU No. 27/2022) dan pasal resmi terverifikasi PP 33/2026 (verified_official_copy, LNRI 2026 No. 88) serta mendeteksi/meredaksi PII Indonesia context-aware dengan normalisasi adversarial, confidence scoring, dan NER opsional.
 ---
 
 # UU PDP Control Catalog & Indonesian PII Guard Skill
@@ -16,7 +16,7 @@ Gunakan skill ini saat:
 
 1. **Tentukan profil sistem** dalam JSON (peran `pengendali` atau `prosesor`, apakah ada `cross_border_transfer`, `automated_decision_making`, `processes_specific_data`, `public_service`, `large_scale_monitoring`, `high_risk_processing`, `processes_children_data`, `processes_disability_data`, `vulnerable_subjects`, `corporate_action`).
 2. **Petakan kontrol yang berlaku** dengan tool MCP `map_system_to_controls` atau CLI `uupdp-mcp catalog map --profile <profile.json>`.
-3. **Telusuri detail tiap kontrol** dengan `get_control` (mengembalikan rujukan pasal JDIH, kewajiban, bukti yang diterima, pertanyaan asesmen, catatan Putusan MK Pasal 53 ayat (1) huruf b, dan pasal pelaksana PP 33/2026 yang sudah diverifikasi terhadap LNRI 2026 No. 88).
+3. **Telusuri detail tiap kontrol** dengan `get_control` (mengembalikan rujukan pasal JDIH, kewajiban, bukti yang diterima, pertanyaan asesmen, catatan Putusan MK Pasal 53 ayat (1) huruf b, dan pasal pelaksana PP 33/2026 berstatus `verified_official_copy` terhadap Salinan Resmi Kemensetneg RI 172 halaman `LNRI 2026 No. 88, TLNRI No. 7190`).
 4. **Cari kewajiban spesifik** berdasarkan kata kunci dan peran menggunakan `search_obligations`.
 5. **Pindai dan redaksi PII** pada sampel log/payload menggunakan `scan_indonesian_pii` dan `redact_indonesian_pii` (dukung `include_confidence`, `min_confidence`, dan `enable_ner`).
 6. **Catat keterbatasan**: kontrol yang masih bergantung pada aturan teknis Lembaga PDP ditandai secara eksplisit melalui `lembaga_pdp_dependency: true`.

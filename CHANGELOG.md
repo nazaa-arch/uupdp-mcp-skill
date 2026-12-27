@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-27
+
+### Changed
+- **Verifikasi langsung Salinan Resmi Kemensetneg RI (172 halaman) PP No. 33 Tahun 2026 (`catalog 1.3.1`):** seluruh 21 kontrol YAML dimutakhirkan dari `verified_fulltext_lnri_2026_88` menjadi `article_verification: verified_official_copy` (`SK No 291638 A`–`291852 A`, SHA-256 `314ab05b0657f638303a28cf62d606d669d805f58455e904061e8aacb5a86824`; `LNRI Tahun 2026 Nomor 88` hlm. 120, `TLNRI Nomor 7190` hlm. 172) serta dicocokkan silang dengan ringkasan `datahukum.com`.
+- **Presisi pasal, 9 SLA `3 x 24 jam`, & predikat sanksi Pasal 184(1):**
+  - Memperbarui `uupdp-020` (`Ps. 30–57`), `uupdp-022` (`Ps. 44 & 65` eksonerasi), `uupdp-027` (`Bag. IV Ps. 61–66` + `30 Hari kerja` Ps. 64), `uupdp-029`/`031` (istilah resmi & memindahkan CCTV `Ps. 17–19` ke `016`), `uupdp-030` (`Ps. 78(2)`), `uupdp-034` (`Ps. 131(4)` & *AI/ML* Penjelasan `Ps. 120(2)(f)`), `uupdp-035` (`Ps. 124` *by design/by default*), `uupdp-036` (memperbaiki deskripsi `Ps. 125` vs `126–128` vs `129`), `uupdp-040` (`Ps. 92(2)` `3x24j`), `uupdp-043` (`Ps. 82(4)` *backup* & `Ps. 87(5)` `3x24j`), `uupdp-046` (`Ps. 114(1)` vs `114(2)` & `Ps. 118` Prosesor), `uupdp-048` (`Ps. 131(6)` & `134`), `uupdp-051` (11 klausul `Ps. 14` & sub-prosesor `Ps. 15(2)`), `uupdp-053` (kodifikasi `"dan/atau"` **PPDP** di `Ps. 142(1)(b)`), serta `uupdp-056` (`Ps. 161–163` & syarat ketat `Ps. 173(2)`).
+  - Memperbarui `docs/pp-33-2026-mapping.md`, `docs/legal-review-checklist.md` (menghapus status basi `1.1.0`/`pending_official_copy`), `docs/legal-review-2026-12-24.md` (adendum `2026-12-27`), `docs/mk-151-puu-xxii-2024.md`, dan `docs/architecture.md`.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added
@@ -119,7 +127,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.1...v1.1.0

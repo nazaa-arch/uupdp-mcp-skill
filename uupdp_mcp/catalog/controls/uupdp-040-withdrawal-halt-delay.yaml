@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Kesebelas Pasal 90–92 dan Bagian Ketiga Belas Pasal 97–104 (SLA 3x24 jam di Pasal 99; LNRI 2026 No. 88, TLNRI No. 7190)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Kesebelas Pasal 90–92 (SLA 3x24 jam penghentian di Pasal 92 ayat (2)) dan Bagian Ketiga Belas Pasal 97–104 (SLA 3x24 jam di Pasal 99 ayat (1), Pasal 100 ayat (2), dan Pasal 103 ayat (2); LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (1) (Pasal 92 ayat (1), Pasal 99 ayat (1), dan Pasal 103 ayat (1)), Pasal 184 ayat (2) huruf d, dan Pasal 185 ayat (1)–(3) jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran; dapat ditetapkan sampai dengan Rp0,00/0% dengan pertimbangan tertentu)"
   lembaga_pdp_dependency: false
-  article_verification: "verified_fulltext_lnri_2026_88"
-  notes: "Bagian Kesebelas (Ps. 90–92) mengatur penghentian pemrosesan atas penarikan persetujuan; Bagian Ketiga Belas (Ps. 97–104) mengatur penundaan/pembatasan pemrosesan dengan tenggat 3x24 jam pada Pasal 99."
+  article_verification: "verified_official_copy"
+  notes: "Bagian Kesebelas (Ps. 90–92) menetapkan tenggat paling lambat 3 x 24 jam sejak permintaan penarikan persetujuan diterima untuk menghentikan pemrosesan (Ps. 92 ayat (2)). Bagian Ketiga Belas (Ps. 97–104) menetapkan SLA 3 x 24 jam untuk pelaksanaan penundaan/pembatasan (Ps. 99 ayat (1)), penolakan (Ps. 100 ayat (2)), dan pemberitahuan telah dilaksanakan (Ps. 103 ayat (2))."
