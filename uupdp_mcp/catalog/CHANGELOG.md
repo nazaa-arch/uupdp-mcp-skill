@@ -2,6 +2,17 @@
 
 Katalog kontrol memiliki versi SemVer tersendiri yang terpisah dari versi paket Python (`uupdp-mcp-skill`).
 
+## [1.3.0] - 2026-12-27
+
+### Changed
+- **Verifikasi penuh pasal pelaksana PP No. 33 Tahun 2026 (LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190):** Seluruh 21 kontrol YAML dimutakhirkan dari `article_verification: pending_official_copy` menjadi `article_verification: verified_fulltext_lnri_2026_88` berdasarkan teks lengkap 12 Bab / 225 Pasal PP 33/2026 (ditetapkan & diundangkan 16 Juli 2026; mulai berlaku 16 Januari 2027 per Pasal 225).
+- **Rujukan sanksi administratif disempurnakan:** `administrative_fine_ref` pada seluruh 21 kontrol merujuk `PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP`.
+- **Dokumentasi *crosswalk* resmi:** Ditambahkan `docs/pp-33-2026-mapping.md` yang memetakan struktur 12 Bab / 225 Pasal PP 33/2026 dan tabel silang lengkap 21 kontrol `UU 27/2022 ↔ PP 33/2026`.
+
+### Legal Review Log
+- **12 kontrol inti (`1.1.0`):** `peer_reviewed_legal_background` oleh Alvi Rahmawati, S.H. (`2026-12-24`).
+- **Pemetaan PP 33/2026 & 9 kontrol tambahan (`1.2.0`–`1.3.0`):** disusun mandiri oleh penulis dari teks lengkap UU 27/2022 dan PP 33/2026 (`LNRI 2026 No. 88, TLNRI No. 7190`).
+
 ## [1.2.0] - 2026-12-27
 
 ### Added

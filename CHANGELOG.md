@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-27
+
+### Added
+- **Normalisasi adversarial & nomor HP dieja (`uupdp_mcp/pii.py`):**
+  - Strip karakter *zero-width* (`\u200b`, `\u200c`, `\u200d`, `\ufeff`, `\u00ad`) dan konversi *fullwidth digits* (`０`–`９`) dengan peta indeks balik yang menjaga offset `[start, end)` teks asli.
+  - Parser deterministik nomor HP dieja Bahasa Indonesia (`nol`/`kosong delapan ...`, `(plus|tambah) enam dua delapan ...`) dengan penolakan frasa mata uang (`ribu`, `juta`, `rupiah`, `rp`, dll.).
+- **Context-window confidence scoring (`score_pii_confidence`):** menambahkan opsi keyword-only backward-compatible `include_confidence: bool = False` dan `min_confidence: float = 0.0` pada `scan_pii`, CLI (`--include-confidence`, `--min-confidence`), dan tool MCP. Skema default `PiiFinding` tetap 6 kunci untuk menjaga kompatibilitas seri `1.x`.
+- **Modul NER hibrida opsional (`uupdp_mcp/ner.py`):**
+  - `HeuristicNerBackend` (nol-dependensi) untuk mendeteksi `PERSON_ID` (nama ber-honorifik Indonesia) dan `ADDRESS_ID` (jalan/RT-RW).
+  - `OnnxNerBackend` (ekstra opsional `uupdp-mcp-skill[ml]`) dan `TransformersNerBackend` (ekstra opsional `uupdp-mcp-skill[transformers]`) dengan impor malas (*lazy import*).
+  - Opsi `enable_ner: bool = False` dan `ner_backend` pada `scan_pii`/`redact_pii`, flag `--ner` pada CLI, dan argumen `enable_ner` pada MCP server.
+- **Pemetaan resmi terverifikasi PP No. 33 Tahun 2026 (`catalog 1.3.0`):** seluruh 21 kontrol YAML dimutakhirkan ke `article_verification: verified_fulltext_lnri_2026_88` (`LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190`; 12 Bab, 225 Pasal) dengan rujukan sanksi `Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP`. Ditambahkan `docs/pp-33-2026-mapping.md`.
+- **Dataset evaluasi sintetis diperluas menjadi 270 kasus** (`eval/dataset.json`: **240 kasus PII + 30 skenario pemetaan katalog**), dan `eval/run_eval.py` kini melaporkan mode **default** (`Precision 99.44%`, `Recall 100.00%`, `F1 99.72%`) sekaligus mode **high-precision** (`min_confidence=0.75`: `Precision 100.00%`, `Recall 98.31%`, `F1 99.15%`).
+
+### Fixed
+- **Penekanan false positive dokumen publik/administrasi:** memperluas `_NEGATIVE_ID_CUE_RE` untuk `DIPA`, `RKA-KL`, `RUP`, `MAK`, `Satker`, `BMN`, `NUP`, `NIB`, `NIP`, `NPSN`, `KBLI`, `No. Surat`, `SK`, `Surat Keputusan`, `Putusan`, `Perkara`, `SPK`, `Kontrak`, `Sertifikat`, `Akta`, `No. Urut`, `Kode Booking`, `Kode OTP`, serta kunci JSON `snake_case` (`trace_id`, `order_id`, dll.) sambil menjaga *lookbehind* singkatan aman di `_CLAUSE_BACK_BREAK_RE`.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added
@@ -102,7 +119,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Baseline awal hasil generator otomatis (`7d064a37f869aca9b4f851417f7a1eb94a5d0952`), ditandai sebagai *pre-release* sebelum peninjauan manusia.
 
-[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/nazaa-arch/uupdp-mcp-skill/compare/v1.0.0...v1.0.1

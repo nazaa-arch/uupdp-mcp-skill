@@ -2,17 +2,32 @@
 
 [![CI](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/uupdp-mcp-skill/actions/workflows/ci.yml)
 
-> **Status: Stabil (`v1.2.0`, Katalog `1.2.0` — 21 Kontrol).** API publik Python, CLI, dan MCP dibekukan sesuai kebijakan Semantic Versioning di bawah. 12 kontrol inti (`v1.1.0`) telah menjalani tinjauan sejawat berlatar hukum oleh **Alvi Rahmawati, S.H.** (Mahasiswi Magister Hukum, 24 Desember 2026 — lihat [arsip tinjauan](docs/legal-review-2026-12-24.md)); 9 kontrol tambahan di `v1.2.0` melengkapi rekomendasi cakupan Pertanyaan 6 dari teks resmi UU 27/2022.
+> **Status: Stabil (`v1.3.0`, Katalog `1.3.0` — 21 Kontrol Terverifikasi PP 33/2026).** API publik Python, CLI, dan MCP dibekukan sesuai kebijakan Semantic Versioning di bawah. 12 kontrol inti (`v1.1.0`) telah menjalani tinjauan sejawat berlatar hukum oleh **Alvi Rahmawati, S.H.** (Mahasiswi Magister Hukum, 24 Desember 2026 — lihat [arsip tinjauan](docs/legal-review-2026-12-24.md)); seluruh **21 kontrol** pada Katalog `1.3.0` kini telah dipetakan ke pasal pelaksana terverifikasi dari teks lengkap **PP No. 33 Tahun 2026 (LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190; 12 Bab, 225 Pasal)**.
 >
-> **Disclaimer bukan nasihat hukum:** Perangkat lunak dan katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, **bukan nasihat hukum**. Rujukan pasal mengacu pada teks resmi [UU No. 27 Tahun 2022 (JDIH Komdigi)](https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022) dan [Anotasi Putusan MK No. 151/PUU-XXII/2024 (MKRI)](https://s.mkri.id/public/content/infoumum/undang/pdf/Anotasi_151_UU%20No.%2027%20thn%202022%20PDP%20-hype.pdf). Konsultasikan dengan praktisi hukum untuk penetapan kepatuhan resmi.
+> **Disclaimer bukan nasihat hukum:** Perangkat lunak dan katalog ini adalah alat bantu teknis untuk tim rekayasa dan kepatuhan, **bukan nasihat hukum**. Rujukan pasal mengacu pada teks resmi [UU No. 27 Tahun 2022 (JDIH Komdigi)](https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undangundang%2Bnomor%2B27%2Btahun%2B2022), [Anotasi Putusan MK No. 151/PUU-XXII/2024 (MKRI)](https://s.mkri.id/public/content/infoumum/undang/pdf/Anotasi_151_UU%20No.%2027%20thn%202022%20PDP%20-hype.pdf), dan pemetaan PP No. 33 Tahun 2026 ([docs/pp-33-2026-mapping.md](docs/pp-33-2026-mapping.md)). Konsultasikan dengan praktisi hukum untuk penetapan kepatuhan resmi.
 
-Katalog kontrol UU PDP (UU No. 27 Tahun 2022) dan lapisan PP No. 33 Tahun 2026 yang terversi dan bersitasi pasal (**21 kontrol**), dilengkapi validator dan pemindai PII Indonesia *context-aware* (`NIK`, `NO_KK`, `NPWP`/`NITKU`, `PHONE_ID`, `EMAIL`, `PAYMENT_CARD`, `BANK_ACCOUNT_ID`, `BPJS_ID`, `PASSPORT_ID`), diekspos sebagai paket Python, CLI (`uupdp-mcp`), MCP server (`uupdp-mcp-server`), dan Agent Skill (`SKILL.md`).
+Katalog kontrol UU PDP (UU No. 27 Tahun 2022) dan lapisan PP No. 33 Tahun 2026 yang terversi dan bersitasi pasal (**21 kontrol**), dilengkapi validator dan pemindai PII Indonesia *context-aware* (`NIK`, `NO_KK`, `NPWP`/`NITKU`, `PHONE_ID` termasuk berpemisah & dieja, `EMAIL` standar & tersamar, `PAYMENT_CARD`, `BANK_ACCOUNT_ID`, `BPJS_ID`, `PASSPORT_ID`), normalisasi adversarial (*zero-width* & *fullwidth digits*), skor kepercayaan (*confidence scoring*), serta dukungan opsional NER hibrida (`PERSON_ID`, `ADDRESS_ID`), diekspos sebagai paket Python, CLI (`uupdp-mcp`), MCP server (`uupdp-mcp-server`), dan Agent Skill (`SKILL.md`).
 
 ## Demo (`v1.0.0`)
 
 ![uupdp-mcp-skill v1.0.0 CLI Demo](docs/demo-v1.0.0.svg)
 
-Dokumentasi teknis: [Arsitektur](docs/architecture.md) · [Tinjauan Hukum (`2026-12-24`)](docs/legal-review-2026-12-24.md) · [ADR 0001](docs/adr/0001-yaml-catalog-separate-semver.md) · [ADR 0002](docs/adr/0002-reusable-pii-module-and-mk-151.md) · [Konsumsi Repo Hilir](docs/downstream-usage.md) · [Mutation Testing](docs/mutation-testing-v1.0.0.md)
+Dokumentasi teknis: [Arsitektur](docs/architecture.md) · [Pemetaan PP 33/2026](docs/pp-33-2026-mapping.md) · [Tinjauan Hukum (`2026-12-24`)](docs/legal-review-2026-12-24.md) · [ADR 0001](docs/adr/0001-yaml-catalog-separate-semver.md) · [ADR 0002](docs/adr/0002-reusable-pii-module-and-mk-151.md) · [Konsumsi Repo Hilir](docs/downstream-usage.md) · [Mutation Testing](docs/mutation-testing-v1.0.0.md)
+
+## Instalasi
+
+Dependensi inti tetap ringan dan **nol-ML** (`PyYAML>=6.0.2,<7.0`). Untuk deteksi entitas bebas berbasis model ML/NER, tersedia ekstra opsional:
+
+```bash
+# Inti (zero-ML, termasuk HeuristicNerBackend)
+pip install uupdp-mcp-skill
+
+# Opsional: backend ONNX Runtime + Tokenizers
+pip install "uupdp-mcp-skill[ml]"
+
+# Opsional: backend HuggingFace Transformers
+pip install "uupdp-mcp-skill[transformers]"
+```
 
 ## Quickstart (Teruji)
 
@@ -21,15 +36,16 @@ Prasyarat: Python 3.11–3.13 dan [`uv`](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 
-# 1. Katalog kontrol UU PDP & PP 33/2026
+# 1. Katalog kontrol UU PDP & PP 33/2026 (21 kontrol terverifikasi)
 uv run uupdp-mcp catalog get uupdp-053-dpo
 uv run uupdp-mcp catalog search --query "3x24" --role pengendali
 uv run uupdp-mcp catalog map --profile examples/sample_system.json
 
-# 2. Pindai dan redaksi PII Indonesia (menggunakan data sintetis, mendukung pemisah & filter konteks)
+# 2. Pindai dan redaksi PII Indonesia (data sintetis: pemisah, dieja, adversarial, skor keyakinan)
 uv run uupdp-mcp scan --text "NIK: 3578 0115 0895 0001, HP: 0812-3456-7890"
-uv run uupdp-mcp scan --text "3171011205900001" --require-nik-context
-uv run uupdp-mcp redact --text "Email: budi [at] example.id, NPWP: 12-345-678-9-012-345, rek. 1234567890"
+uv run uupdp-mcp scan --text "3171011205900001" --min-confidence 0.75 --include-confidence
+uv run uupdp-mcp scan --text "Bapak Budi Santoso tinggal di Jl. Sudirman No. 12, RT 01/RW 02" --ner
+uv run uupdp-mcp redact --text "HP kosong delapan satu dua tiga empat lima enam tujuh delapan sembilan nol"
 
 # 3. Audit metadata sistem sintetis
 uv run uupdp-mcp audit --config examples/sample_system.json
@@ -38,11 +54,39 @@ uv run uupdp-mcp audit --config examples/sample_system.json
 uv run uupdp-mcp-server
 ```
 
-## API Publik Beku (`v1.0.0`)
+## Cakupan 21 Kontrol (`UU 27/2022` ↔ `PP 33/2026`)
 
-Simbol berikut dijamin stabil selama seri `1.x`:
+Seluruh 21 kontrol pada Katalog `1.3.0` berstatus `article_verification: verified_fulltext_lnri_2026_88` dengan sanksi administratif **Bab IX Pasal 184 ayat (2) huruf d & Pasal 185 jo. Pasal 57 ayat (3) UU PDP** (denda paling tinggi 2% pendapatan/penerimaan tahunan terhadap variabel pelanggaran). Detail lengkap tersedia di [docs/pp-33-2026-mapping.md](docs/pp-33-2026-mapping.md).
 
-- **Paket Python (`uupdp_mcp`):** `load_catalog`, `get_catalog_version`, `ControlCatalog`, `Control`, `CatalogManifest`, `ArticleCitation`, `Pp33Layer`, `scan_pii`, `redact_pii`, `validate_nik`, `validate_npwp`, `validate_phone_id`, `validate_luhn`, `PiiFinding`, `PII_PATTERNS`, `VALID_PROVINCE_CODES`, `audit_uupdp`, `UUPDP_CONTROLS`, `__version__`.
+| Control ID | UU 27/2022 | PP 33/2026 (LNRI 2026 No. 88) | Tergantung Lembaga PDP |
+| --- | --- | --- | :---: |
+| `uupdp-004-data-classification` | Ps. 4 ayat (1)–(3) | Bab II Ps. 5–7 | Tidak |
+| `uupdp-006-data-subject-rights` | Ps. 5–13 | Bab IV Ps. 20–27, 61–66, 70–73, 76–89, 90–104, 105–110, 111–113 | Ya |
+| `uupdp-010-automated-decision-optout` | Ps. 10 | Bab IV Bag. XII Ps. 93–96 | Ya |
+| `uupdp-016-processing-principles` | Ps. 16 ayat (1)–(2) | Bab III Ps. 8–9 (+ Ps. 17–19) jo. Bab IV Ps. 138, 141 | Tidak |
+| `uupdp-020-lawful-basis-consent` | Ps. 20–21 | Bab IV Bag. II Ps. 30–31, 32–37, 40–57 | Tidak |
+| `uupdp-022-consent-form-validity` | Ps. 22 ayat (1)–(5) | Bab IV Bag. II Par. 2 Ps. 32–37 | Tidak |
+| `uupdp-025-children-disability-data` | Ps. 25–26 | Bab IV Ps. 38–39 jo. Ps. 23 | Tidak |
+| `uupdp-027-purpose-limitation` | Ps. 27–28 | Bab IV Bag. III Ps. 58–60, Ps. 65, Bag. V Ps. 67–68 | Tidak |
+| `uupdp-029-data-accuracy-verification` | Ps. 29 ayat (1)–(2) | Bab IV Bag. VI Ps. 69 jo. Ps. 140 | Tidak |
+| `uupdp-030-update-access-sla-3x24h` | Ps. 30 & Ps. 32 | Bab IV Bag. VII Ps. 70–73 (3x24j Ps. 71) & Bag. IX Ps. 76–78 (3x24j Ps. 77) jo. Ps. 22 | Tidak |
+| `uupdp-031-ropa-processing-records` | Ps. 31 jo. Ps. 51(2) | Bab IV Bag. VIII Ps. 74 jo. Ps. 140 (+ Bab III Ps. 17–19) | Tidak |
+| `uupdp-034-dpia` | Ps. 34 ayat (1)–(2) | Bab IV Bag. XVII Ps. 120–122 | Ya |
+| `uupdp-035-security-encryption` | Ps. 35 & Ps. 39 | Bab IV Bag. XVIII Ps. 123–124, 130 jo. Ps. 140 | Tidak |
+| `uupdp-036-confidentiality-supervision` | Ps. 36–38 jo. Ps. 51(2) | Bab IV Bag. XVIII Ps. 125–129 jo. Ps. 140 | Tidak |
+| `uupdp-040-withdrawal-halt-delay` | Ps. 40–41 | Bab IV Bag. XI Ps. 90–92 & Bag. XIII Ps. 97–104 (3x24j Ps. 99) | Tidak |
+| `uupdp-043-retention-deletion` | Ps. 42–44 | Bab IV Ps. 75 & Bag. X Ps. 79–89 | Ya |
+| `uupdp-046-breach-notification` | Ps. 46 ayat (1)–(3) | Bab IV Bag. XVI Ps. 114–119 | Ya |
+| `uupdp-048-corporate-action-notice` | Ps. 48 ayat (1)–(3) | Bab IV Bag. XIX Ps. 131–137 | Tidak |
+| `uupdp-051-processor-governance` | Ps. 51 | Bab III Ps. 13–16 & Bab IV Bag. XXI Ps. 139–141 | Tidak |
+| `uupdp-053-dpo` | Ps. 53 (MK 151/PUU-XXII/2024) | Bab I Ps. 1 angka 25 & Bab IV Bag. XXII Ps. 142–147 | Tidak |
+| `uupdp-056-crossborder-transfer` | Ps. 56 ayat (1)–(4) | Bab V Ps. 160–174 (berjenjang Ps. 165, 167–174) | Ya |
+
+## API Publik Beku (`v1.x`)
+
+Simbol berikut dijamin stabil selama seri `1.x` (default skema `PiiFinding` tetap 6 kunci; kunci `confidence` hanya ditambahkan bila `include_confidence=True`):
+
+- **Paket Python (`uupdp_mcp`):** `load_catalog`, `get_catalog_version`, `ControlCatalog`, `Control`, `CatalogManifest`, `ArticleCitation`, `Pp33Layer`, `scan_pii`, `redact_pii`, `score_pii_confidence`, `validate_nik`, `validate_npwp`, `validate_phone_id`, `validate_luhn`, `PiiFinding`, `PII_PATTERNS`, `VALID_PROVINCE_CODES`, `HeuristicNerBackend`, `OnnxNerBackend`, `TransformersNerBackend`, `NerBackend`, `NerSpan`, `load_ner_backend`, `audit_uupdp`, `UUPDP_CONTROLS`, `__version__`.
 - **CLI (`uupdp-mcp`):** `scan`, `redact`, `audit`, `catalog get`, `catalog search`, `catalog map`.
 - **MCP Tools (`uupdp-mcp-server`):** `get_control`, `search_obligations`, `map_system_to_controls`, `scan_indonesian_pii`, `redact_indonesian_pii`, `audit_uupdp_compliance`.
 
@@ -70,32 +114,36 @@ uv run pytest --cov=uupdp_mcp --cov-fail-under=85
 
 ## Hasil Evaluasi (`eval/results.json`)
 
-Evaluasi dijalankan secara deterministik lewat `uv run python eval/run_eval.py` pada dataset sintetis `eval/dataset.json` (**125 kasus PII + 24 skenario pemetaan katalog = 149 kasus**, diperluas dari 14 + 4 pada `v1.1.0`):
+Evaluasi dijalankan secara deterministik lewat `uv run python eval/run_eval.py` pada dataset sintetis `eval/dataset.json` (**240 kasus PII + 30 skenario pemetaan katalog = 270 kasus**, diperluas dari 125 + 24 pada `v1.2.0` dan 14 + 4 pada `v1.1.0`):
 
-| Metrik | Hasil (`v1.2.0`) | Interval Kepercayaan 95% (Wilson) |
-|---|---|---|
-| PII Precision (TP=95, FP=1) | **98.96%** | 94.33% – 99.82% |
-| PII Recall (TP=95, FN=1) | **98.96%** | 94.33% – 99.82% |
-| PII F1 Score | **98.96%** | — |
-| PII Exact Case Accuracy (123/125) | **98.40%** | 94.35% – 99.56% |
-| Catalog Mapping Accuracy (24/24) | **100.00%** | 86.20% – 100.00% |
+| Mode / Metrik | Hasil (`v1.3.0`) | Interval Kepercayaan 95% (Wilson) |
+| --- | --- | --- |
+| **Default** (`min_confidence=0.0`) — Precision (TP=178, FP=1) | **99.44%** | 96.90% – 99.90% |
+| **Default** (`min_confidence=0.0`) — Recall (TP=178, FN=0) | **100.00%** | 97.89% – 100.00% |
+| **Default** — F1 Score | **99.72%** | — |
+| **Default** — Exact Case Accuracy (239/240) | **99.58%** | 97.68% – 99.93% |
+| **High-Precision** (`min_confidence=0.75`) — Precision (TP=175, FP=0) | **100.00%** | 97.85% – 100.00% |
+| **High-Precision** (`min_confidence=0.75`) — Recall (TP=175, FN=3) | **98.31%** | 95.16% – 99.43% |
+| **High-Precision** — F1 Score | **99.15%** | — |
+| **High-Precision** — Exact Case Accuracy (238/240) | **99.17%** | 97.01% – 99.77% |
+| **Catalog Mapping Accuracy** (30/30) | **100.00%** | 88.65% – 100.00% |
 
-**Performa per kategori PII (`eval/results.json`):** `EMAIL` (11/11, F1 1.00), `NPWP`/`NITKU` (9/9, F1 1.00), `PAYMENT_CARD` (9/9, F1 1.00 — termasuk anti-kolisi JCB `3578` vs NIK Jatim), `BANK_ACCOUNT_ID` (6/6, F1 1.00), `BPJS_ID` (5/5, F1 1.00), `NO_KK` (4/4, F1 1.00), `PASSPORT_ID` (4/4, F1 1.00), `NIK` (TP=20, FP=1, F1 0.9756), `PHONE_ID` (TP=27, FN=1, F1 0.9818).
+**Performa per kategori PII (mode default, `eval/results.json`):** `BANK_ACCOUNT_ID` (10/10, F1 1.00), `BPJS_ID` (7/7, F1 1.00), `EMAIL` (18/18, F1 1.00), `NO_KK` (6/6, F1 1.00), `NPWP`/`NITKU` (13/13, F1 1.00), `PASSPORT_ID` (6/6, F1 1.00), `PAYMENT_CARD` (13/13, F1 1.00 — termasuk anti-kolisi JCB `3578` vs NIK Jatim), `PHONE_ID` (53/53, F1 1.00 — termasuk nomor dieja, zero-width, dan fullwidth), `NIK` (TP=52, FP=1, F1 0.9905).
 
-**Perbaikan dari `v1.1.0` → `v1.2.0`:**
-- **False negative nomor HP berpemisah (`pii-10`) teratasi:** kini mendukung hyphen (`0812-3456-7890`), spasi, titik, tanda kurung `(0812)`/`(+62)`, dan `+62 (0)`.
-- **False positive kontekstual (`pii-14`) teratasi:** mode default `context_aware=True` menekan kartu loyalitas, order ID, resi, AWB, invoice, batch/trace/request ID, SKU, token listrik, virtual account, dan kode billing dalam batas klausa (dengan opsi ketat `--require-nik-context` / `require_nik_context=True` untuk dump CSV mentah).
-- **Cakupan multi-pola & katalog penuh:** menambah kategori `NO_KK`, `PAYMENT_CARD` (Luhn + anti-kolisi `35xx`), `BANK_ACCOUNT_ID`, `BPJS_ID`, `PASSPORT_ID`, NIK berpemisah, NPWP/NITKU, serta email tersamar (`[at]`/`(at)`/`＠`/`[dot]`). Katalog diperluas dari 12 → **21 kontrol** (menambah Ps. 16, 22, 25–26, 29, 30 & 32, 31, 36–38, 40–41, dan 48).
+**Peningkatan utama `v1.2.0` → `v1.3.0`:**
+- **Normalisasi adversarial & nomor HP dieja:** membersihkan karakter *zero-width* (`\u200b`/`\u200c`/`\u200d`/`\ufeff`/`\u00ad`) dan *fullwidth digits* (`０`–`９`) sambil menjaga indeks `[start, end)` asli, serta mendeteksi nomor HP dieja dalam Bahasa Indonesia (*"kosong delapan satu dua..."*, *"plus enam dua..."*) sembari menolak frasa nominal rupiah.
+- **Penekanan dokumen publik/admin & *confidence scoring*:** memperluas daftar konteks negatif untuk `DIPA`, `RKA-KL`, `RUP`, `MAK`, `Satker`, `BMN`, `NUP`, `NIB`, `NIP`, `NPSN`, `KBLI`, `No. Surat`, `SK`, `Putusan`, `Perkara`, `SPK`, `Kontrak`, `Sertifikat`, `Akta`, serta kunci JSON `snake_case` (`trace_id`, `order_id`, dll.). Ditambahkan `score_pii_confidence` + opsi `include_confidence` dan `min_confidence`.
+- **NER hibrida opsional (`uupdp_mcp/ner.py`):** `HeuristicNerBackend` (nol-dependensi) untuk `PERSON_ID` & `ADDRESS_ID`, plus `OnnxNerBackend` (`[ml]`) dan `TransformersNerBackend` (`[transformers]`).
+- **Verifikasi penuh PP No. 33 Tahun 2026:** seluruh 21 kontrol kini berstatus `verified_fulltext_lnri_2026_88` (`LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190`; 12 Bab, 225 Pasal).
 
 **Keterbatasan yang masih ada (jujur):**
-- **Dump mentah tanpa label (`pii-124`):** deretan 16 digit acak tanpa konteks sama sekali yang kebetulan memenuhi kode provinsi & tanggal lahir tetap terdeteksi sebagai NIK pada mode default (`require_nik_context=False`). Aktifkan `--require-nik-context` untuk menekan kasus ini.
-- **Nomor dieja dalam kata (`pii-123`) & NER bebas:** pemindai deterministik berbasis regex + checksum belum menangkap nomor yang dieja (*"kosong delapan satu dua..."*) atau nama lengkap/alamat tanpa model NER.
-- **Dataset sintetis:** meski diperluas ke 149 kasus, seluruh sampel masih sintetis dan belum mencakup dokumen PDF/OCR dunia nyata.
-- **Status tinjauan hukum & salinan PP 33/2026:** 12 kontrol inti (`v1.1.0`) telah ditinjau oleh rekan sejawat berlatar hukum (**Alvi Rahmawati, S.H.**, Mahasiswi Magister Hukum, 24 Desember 2026; status `peer_reviewed_legal_background` — bukan pendapat hukum resmi). 9 kontrol tambahan di `v1.2.0` disusun mandiri berdasarkan teks resmi UU 27/2022, dan nomor pasal pelaksana spesifik PP No. 33 Tahun 2026 masih `pending_official_copy` terhadap salinan resmi JDIH.
+- **Dump CSV mentah tanpa label (`pii-124`):** deretan 16 digit acak tanpa label yang kebetulan cocok dengan kode provinsi & tanggal lahir tetap terdeteksi pada mode default (skor `0.62`). Gunakan `--min-confidence 0.75` atau `--require-nik-context` untuk presisi 100%.
+- **Dataset sintetis:** meski diperluas ke 270 kasus, seluruh sampel masih sintetis dan belum mencakup dokumen PDF/OCR dunia nyata atau bahasa daerah.
+- **Status tinjauan hukum:** 12 kontrol inti (`v1.1.0`) telah ditinjau oleh rekan sejawat berlatar hukum (**Alvi Rahmawati, S.H.**, Mahasiswi Magister Hukum, 24 Desember 2026; status `peer_reviewed_legal_background` — bukan pendapat hukum resmi). Pemetaan 9 kontrol tambahan (`v1.2.0`) dan pasal pelaksana PP 33/2026 (`v1.3.0`) disusun mandiri dari teks lengkap UU 27/2022 dan PP 33/2026 (`LNRI 2026 No. 88, TLNRI No. 7190`).
 
 ## Pengungkapan Bantuan AI
 
-Versi awal (`v0.1.0`) dihasilkan secara otomatis sebagai prototipe. Proses audit, penulisan ulang, pengujian, evaluasi, dan dokumentasi dari `v0.2.0` hingga `v0.5.0` dikerjakan dengan bantuan agen coding AI. Mulai dari **`v1.0.0` ke atas (`v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.2.0`, dan seterusnya)**, pengembangan, integrasi hasil tinjauan hukum, ekspansi katalog kontrol, penyempurnaan pemindai PII, perluasan dataset evaluasi, pengujian, serta pemeliharaan repositori **dikerjakan sendiri oleh penulis** melalui Pull Request dan pemeriksaan CI. Lihat [docs/audit-v0.1.0.md](docs/audit-v0.1.0.md) untuk catatan audit baseline awal.
+Versi awal (`v0.1.0`) dihasilkan secara otomatis sebagai prototipe. Proses audit, penulisan ulang, pengujian, evaluasi, dan dokumentasi dari `v0.2.0` hingga `v0.5.0` dikerjakan dengan bantuan agen coding AI. Mulai dari **`v1.0.0` ke atas (`v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.2.0`, `v1.3.0`, dan seterusnya)**, pengembangan, integrasi hasil tinjauan hukum, ekspansi katalog kontrol, penyempurnaan pemindai PII, pemetaan PP 33/2026, perluasan dataset evaluasi, pengujian, serta pemeliharaan repositori **dikerjakan sendiri oleh penulis** melalui Pull Request dan pemeriksaan CI. Lihat [docs/audit-v0.1.0.md](docs/audit-v0.1.0.md) untuk catatan audit baseline awal.
 
 ## Lisensi
 

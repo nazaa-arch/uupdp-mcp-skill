@@ -35,6 +35,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Require explicit identity cue (NIK/KTP/etc.) before flagging 16-digit NIKs",
     )
+    scan_p.add_argument(
+        "--include-confidence",
+        action="store_true",
+        help="Include confidence scores (0.0-1.0) in each finding",
+    )
+    scan_p.add_argument(
+        "--min-confidence",
+        type=float,
+        default=0.0,
+        help="Minimum confidence threshold (e.g. 0.75 for high-precision mode)",
+    )
+    scan_p.add_argument(
+        "--ner",
+        action="store_true",
+        help="Enable optional heuristic NER for PERSON_ID and ADDRESS_ID spans",
+    )
 
     redact_p = sub.add_parser("redact", help="Redact Indonesian PII from text or file")
     redact_p.add_argument("--text", type=str, help="Inline text to redact")
@@ -48,6 +64,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--require-nik-context",
         action="store_true",
         help="Require explicit identity cue (NIK/KTP/etc.) before redacting 16-digit NIKs",
+    )
+    redact_p.add_argument(
+        "--min-confidence",
+        type=float,
+        default=0.0,
+        help="Minimum confidence threshold (e.g. 0.75 for high-precision mode)",
+    )
+    redact_p.add_argument(
+        "--ner",
+        action="store_true",
+        help="Enable optional heuristic NER for PERSON_ID and ADDRESS_ID spans",
     )
 
     audit_p = sub.add_parser("audit", help="Audit JSON system metadata against UU PDP")
@@ -91,6 +118,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                         content,
                         context_aware=not args.no_context,
                         require_nik_context=bool(args.require_nik_context),
+                        include_confidence=bool(args.include_confidence),
+                        min_confidence=float(args.min_confidence),
+                        enable_ner=bool(args.ner),
                     ),
                     indent=2,
                     ensure_ascii=False,
@@ -102,6 +132,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     content,
                     context_aware=not args.no_context,
                     require_nik_context=bool(args.require_nik_context),
+                    min_confidence=float(args.min_confidence),
+                    enable_ner=bool(args.ner),
                 )
             )
         return 0

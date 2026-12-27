@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Kedelapan Pasal 74 jo. Pasal 140 (serta Bab III Pasal 17–19 untuk pencatatan visual/CCTV; LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
   lembaga_pdp_dependency: false
-  article_verification: "pending_official_copy"
-  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); format baku RoPA mengikuti ketentuan PP 33/2026 efektif 16 Januari 2027."
+  article_verification: "verified_fulltext_lnri_2026_88"
+  notes: "Pasal 74 merinci komponen wajib pencatatan seluruh kegiatan pemrosesan (RoPA) bagi Pengendali dan Prosesor sebagai bukti akuntabilitas Pasal 140."

@@ -164,6 +164,14 @@ def test_scan_and_redact_skip_invalid_nik_in_strict_mode() -> None:
     findings = scan_pii(text)
     assert len(findings) == 1
     assert findings[0]["value"] == "3578011508950001"
+    assert set(findings[0].keys()) == {
+        "category",
+        "value",
+        "start",
+        "end",
+        "severity",
+        "reference",
+    }
 
     redacted = redact_pii(text)
     assert "3578013102950001" in redacted
@@ -174,3 +182,118 @@ def test_scan_and_redact_skip_invalid_nik_in_strict_mode() -> None:
         redact_pii("NIK 3578011508950001 dan HP 081234567890")
         == "NIK [REDACTED_NIK] dan HP [REDACTED_PHONE_ID]"
     )
+
+
+class TestV130AdversarialSpelledAndConfidence:
+    def test_zero_width_and_fullwidth_normalization_preserves_offsets(self) -> None:
+        zw_nik = "3174\u200b0515\u200b0895\u200b0002"
+        text = f"NIK saya {zw_nik} untuk KYC."
+        findings = scan_pii(text)
+        assert len(findings) == 1
+        assert findings[0]["value"] == zw_nik
+        assert text[findings[0]["start"] : findings[0]["end"]] == zw_nik
+        assert redact_pii(text) == "NIK saya [REDACTED_NIK] untuk KYC."
+
+        fw_phone = "\uff10\uff18\uff11\uff12\uff13\uff14\uff15\uff16\uff17\uff18\uff19\uff10"
+        res_fw = scan_pii(f"HP {fw_phone} aktif.")
+        assert len(res_fw) == 1
+        assert res_fw[0]["category"] == "PHONE_ID"
+        assert res_fw[0]["value"] == fw_phone
+
+    def test_spelled_out_phones_and_currency_negatives(self) -> None:
+        text = "WA: kosong delapan satu dua tiga empat lima enam tujuh delapan sembilan nol."
+        findings = scan_pii(text)
+        assert len(findings) == 1
+        assert findings[0]["category"] == "PHONE_ID"
+
+        intl = "Hubungi plus enam dua delapan satu dua tiga empat lima enam tujuh delapan sembilan."
+        assert scan_pii(intl)[0]["category"] == "PHONE_ID"
+
+        # Currency phrases must never be flagged as phones.
+        assert scan_pii("Harga paket dua juta lima ratus ribu rupiah per bulan.") == []
+        assert (
+            scan_pii("Nilai nol delapan satu dua tiga empat lima enam tujuh delapan rupiah.") == []
+        )
+
+    def test_public_admin_doc_negatives_and_snake_case_json(self) -> None:
+        negatives = [
+            "Referensi DIPA 3171021508950001 tahun 2026.",
+            "Kode RUP 3374011207880003 pada LKPP.",
+            "Satker 3578012004990003 terverifikasi.",
+            "No. surat 3578011508950001 tanggal 12 Juni 2026.",
+            "SK No. 3374011508950001 ditetapkan di Semarang.",
+            "Putusan 3174051508950002 telah inkrah.",
+            "NIB 3578011508950001 terdaftar OSS.",
+            "NIP 3174051508950002 pada pengumuman.",
+            "NPSN 3273011508950001 sekolah.",
+            "SPK 3171021508950001 server.",
+            '{"trace_id": "3171021508950001", "status": "ok"}',
+        ]
+        for sample in negatives:
+            assert scan_pii(sample) == [], f"Unexpected FP on: {sample}"
+
+    def test_confidence_scoring_and_high_precision_mode(self) -> None:
+        bare = "3171011205900001"
+        cued = "NIK: 3171011205900001"
+
+        bare_res = scan_pii(bare, include_confidence=True)
+        assert len(bare_res) == 1
+        assert bare_res[0]["confidence"] < 0.75
+        assert scan_pii(bare, min_confidence=0.75) == []
+
+        cued_res = scan_pii(cued, include_confidence=True, min_confidence=0.75)
+        assert len(cued_res) == 1
+        assert cued_res[0]["confidence"] >= 0.90
+
+    def test_cli_and_mcp_v130_flags(self, capsys: object) -> None:
+        import json
+
+        import pytest
+
+        assert isinstance(capsys, pytest.CaptureFixture)
+        assert (
+            cli_main(
+                [
+                    "scan",
+                    "--text",
+                    "NIK: 3171011205900001",
+                    "--include-confidence",
+                    "--min-confidence",
+                    "0.75",
+                ]
+            )
+            == 0
+        )
+        rows = json.loads(capsys.readouterr().out)
+        assert len(rows) == 1
+        assert "confidence" in rows[0]
+
+        assert (
+            cli_main(
+                [
+                    "scan",
+                    "--text",
+                    "Bapak Budi Santoso tinggal di Jl. Sudirman No. 12",
+                    "--ner",
+                ]
+            )
+            == 0
+        )
+        ner_rows = json.loads(capsys.readouterr().out)
+        assert {r["category"] for r in ner_rows} == {"PERSON_ID", "ADDRESS_ID"}
+
+        resp = handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 99,
+                "method": "tools/call",
+                "params": {
+                    "name": "scan_indonesian_pii",
+                    "arguments": {
+                        "text": "3171011205900001",
+                        "min_confidence": 0.75,
+                    },
+                },
+            }
+        )
+        assert json.loads(resp["result"]["content"][0]["text"]) == []

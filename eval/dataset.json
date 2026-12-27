@@ -1,5 +1,5 @@
 {
-  "notice": "Seluruh sampel PII di dataset evaluasi ini bersifat SINTETIS (bukan data penduduk asli) dan dirancang untuk mengukur akurasi deteksi, variasi pemisah, penekanan false positive kontekstual, serta keterbatasan validator secara jujur.",
+  "notice": "Seluruh sampel PII di dataset evaluasi ini bersifat SINTETIS (bukan data penduduk asli) dan dirancang untuk mengukur akurasi deteksi, variasi pemisah, normalisasi adversarial (zero-width & fullwidth), nomor dieja, penekanan false positive dokumen publik/admin, serta keterbatasan validator secara jujur.",
   "pii_cases": [
     {
       "id": "pii-01",
@@ -1220,6 +1220,1095 @@
       "description": "Negatif: Teks normal kebijakan privasi UU PDP",
       "text": "Sesuai UU No. 27 Tahun 2022 Pasal 46, notifikasi paling lambat 3x24 jam.",
       "expected": []
+    },
+    {
+      "id": "pii-126",
+      "description": "Negatif dokumen publik: DIPA 16 digit menyerupai NIK",
+      "text": "Referensi DIPA 3171021508950001 tahun anggaran 2026.",
+      "expected": []
+    },
+    {
+      "id": "pii-127",
+      "description": "Negatif dokumen publik: No. DIPA dengan singkatan titik",
+      "text": "No. DIPA. 3578011508950001 telah disahkan.",
+      "expected": []
+    },
+    {
+      "id": "pii-128",
+      "description": "Negatif dokumen publik: RKA-KL 16 digit",
+      "text": "Kode RKA-KL 3273011005920002 disetujui.",
+      "expected": []
+    },
+    {
+      "id": "pii-129",
+      "description": "Negatif dokumen publik: Kode RUP pengadaan",
+      "text": "Kode RUP 3374011207880003 pada portal LKPP.",
+      "expected": []
+    },
+    {
+      "id": "pii-130",
+      "description": "Negatif dokumen publik: RUP paket pekerjaan",
+      "text": "Paket RUP 3471021506920004 diumumkan terbuka.",
+      "expected": []
+    },
+    {
+      "id": "pii-131",
+      "description": "Negatif dokumen publik: MAK mata anggaran",
+      "text": "Pos MAK 3174051508950002 dialokasikan.",
+      "expected": []
+    },
+    {
+      "id": "pii-132",
+      "description": "Negatif dokumen publik: Satker kementerian",
+      "text": "Kode Satker 3578012004990003 terverifikasi.",
+      "expected": []
+    },
+    {
+      "id": "pii-133",
+      "description": "Negatif dokumen publik: Satuan Kerja",
+      "text": "Satuan kerja 3273012104990005 menyerahkan laporan.",
+      "expected": []
+    },
+    {
+      "id": "pii-134",
+      "description": "Negatif dokumen publik: BMN barang milik negara",
+      "text": "Register BMN 3171025508950002 dicatat di SIMAK.",
+      "expected": []
+    },
+    {
+      "id": "pii-135",
+      "description": "Negatif dokumen publik: NUP nomor urut pendaftaran",
+      "text": "NUP 3374011504100003 untuk aset gedung.",
+      "expected": []
+    },
+    {
+      "id": "pii-136",
+      "description": "Negatif dokumen publik: NIB perusahaan OSS",
+      "text": "NIB 3578011508950001 terdaftar pada OSS.",
+      "expected": []
+    },
+    {
+      "id": "pii-137",
+      "description": "Negatif dokumen publik: NIP pegawai 16 digit",
+      "text": "NIP 3174051508950002 tercantum pada pengumuman.",
+      "expected": []
+    },
+    {
+      "id": "pii-138",
+      "description": "Negatif dokumen publik: NPSN sekolah",
+      "text": "NPSN 3273011508950001 di Data Pokok Pendidikan.",
+      "expected": []
+    },
+    {
+      "id": "pii-139",
+      "description": "Negatif dokumen publik: KBLI klasifikasi usaha",
+      "text": "KBLI 3578011508950001 tercantum di akta.",
+      "expected": []
+    },
+    {
+      "id": "pii-140",
+      "description": "Negatif dokumen publik: Nomor surat resmi",
+      "text": "Nomor surat 3171021508950001 perihal undangan rapat.",
+      "expected": []
+    },
+    {
+      "id": "pii-141",
+      "description": "Negatif dokumen publik: No. surat dengan titik",
+      "text": "No. surat 3578011508950001 tanggal 12 Juni 2026.",
+      "expected": []
+    },
+    {
+      "id": "pii-142",
+      "description": "Negatif dokumen publik: Nomor SK",
+      "text": "Nomor SK 3273011508950001 tentang penetapan tim.",
+      "expected": []
+    },
+    {
+      "id": "pii-143",
+      "description": "Negatif dokumen publik: SK No. dengan singkatan",
+      "text": "SK No. 3374011508950001 ditetapkan di Semarang.",
+      "expected": []
+    },
+    {
+      "id": "pii-144",
+      "description": "Negatif dokumen publik: Surat Keputusan Menteri",
+      "text": "Surat Keputusan 3471021506920004 dipublikasikan di JDIH.",
+      "expected": []
+    },
+    {
+      "id": "pii-145",
+      "description": "Negatif dokumen publik: Putusan pengadilan",
+      "text": "Putusan 3174051508950002 telah berkekuatan hukum tetap.",
+      "expected": []
+    },
+    {
+      "id": "pii-146",
+      "description": "Negatif dokumen publik: Perkara pengadilan",
+      "text": "Nomor perkara 3578011508950001 terdaftar di PN.",
+      "expected": []
+    },
+    {
+      "id": "pii-147",
+      "description": "Negatif dokumen publik: SPK pengadaan",
+      "text": "SPK 3171021508950001 untuk pemeliharaan server.",
+      "expected": []
+    },
+    {
+      "id": "pii-148",
+      "description": "Negatif dokumen publik: Nomor kontrak",
+      "text": "Nomor kontrak 3273011508950001 berlaku satu tahun.",
+      "expected": []
+    },
+    {
+      "id": "pii-149",
+      "description": "Negatif dokumen publik: Sertifikat tanah/aset",
+      "text": "Sertifikat 3578011508950001 tercatat di arsip.",
+      "expected": []
+    },
+    {
+      "id": "pii-150",
+      "description": "Negatif dokumen publik: No. Akta Notaris",
+      "text": "No. akta 3374011508950001 tanggal 5 Mei 2026.",
+      "expected": []
+    },
+    {
+      "id": "pii-151",
+      "description": "HP dieja: nol delapan satu dua ... (12 digit)",
+      "text": "Nomor HP saya nol delapan satu dua tiga empat lima enam tujuh delapan sembilan nol.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "nol delapan satu dua tiga empat lima enam tujuh delapan sembilan nol"
+        ]
+      ]
+    },
+    {
+      "id": "pii-152",
+      "description": "HP dieja: kosong delapan lima tujuh ... (11 digit)",
+      "text": "WA admin: kosong delapan lima tujuh satu dua tiga empat lima enam tujuh.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "kosong delapan lima tujuh satu dua tiga empat lima enam tujuh"
+        ]
+      ]
+    },
+    {
+      "id": "pii-153",
+      "description": "HP dieja: plus enam dua delapan ... (internasional)",
+      "text": "Hubungi plus enam dua delapan satu dua tiga empat lima enam tujuh delapan sembilan.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "plus enam dua delapan satu dua tiga empat lima enam tujuh delapan sembilan"
+        ]
+      ]
+    },
+    {
+      "id": "pii-154",
+      "description": "HP dieja: enam dua delapan dua satu ... tanpa plus",
+      "text": "Telp enam dua delapan dua satu sembilan delapan tujuh enam lima empat tiga.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "enam dua delapan dua satu sembilan delapan tujuh enam lima empat tiga"
+        ]
+      ]
+    },
+    {
+      "id": "pii-155",
+      "description": "HP dieja dengan tanda hubung",
+      "text": "Catat: nol-delapan-satu-tiga-dua-dua-tiga-tiga-empat-empat-lima-lima.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "nol-delapan-satu-tiga-dua-dua-tiga-tiga-empat-empat-lima-lima"
+        ]
+      ]
+    },
+    {
+      "id": "pii-156",
+      "description": "HP dieja dengan koma sebagai jeda",
+      "text": "HP: kosong delapan satu dua, tiga empat lima enam, tujuh delapan sembilan nol.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "kosong delapan satu dua, tiga empat lima enam, tujuh delapan sembilan nol"
+        ]
+      ]
+    },
+    {
+      "id": "pii-157",
+      "description": "HP dieja 10 digit minimum",
+      "text": "Kontak nol delapan satu satu dua dua tiga tiga empat empat.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "nol delapan satu satu dua dua tiga tiga empat empat"
+        ]
+      ]
+    },
+    {
+      "id": "pii-158",
+      "description": "HP dieja huruf kapital awal kalimat",
+      "text": "Kosong delapan tujuh delapan satu satu dua dua tiga tiga empat empat.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "Kosong delapan tujuh delapan satu satu dua dua tiga tiga empat empat"
+        ]
+      ]
+    },
+    {
+      "id": "pii-159",
+      "description": "HP dieja: tambah enam dua delapan ...",
+      "text": "WA tambah enam dua delapan satu sembilan delapan tujuh enam lima empat tiga.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "tambah enam dua delapan satu sembilan delapan tujuh enam lima empat tiga"
+        ]
+      ]
+    },
+    {
+      "id": "pii-160",
+      "description": "Negatif: nominal rupiah dieja tidak boleh jadi HP",
+      "text": "Harga paket sebesar dua juta lima ratus ribu rupiah per bulan.",
+      "expected": []
+    },
+    {
+      "id": "pii-161",
+      "description": "Negatif: deret kata digit diikuti satuan rupiah",
+      "text": "Nilai nol delapan satu dua tiga empat lima enam tujuh delapan rupiah.",
+      "expected": []
+    },
+    {
+      "id": "pii-162",
+      "description": "Negatif: HP dieja dalam konteks no. meter PLN",
+      "text": "No. meter kosong delapan satu dua tiga empat lima enam tujuh delapan sembilan nol.",
+      "expected": []
+    },
+    {
+      "id": "pii-163",
+      "description": "Adversarial: NIK dengan zero-width space",
+      "text": "NIK saya 3174​0515​0895​0002 untuk KYC.",
+      "expected": [
+        [
+          "NIK",
+          "3174​0515​0895​0002"
+        ]
+      ]
+    },
+    {
+      "id": "pii-164",
+      "description": "Adversarial: NIK dengan zero-width non-joiner",
+      "text": "KTP 3578‌0115‌0895‌0001 terlampir.",
+      "expected": [
+        [
+          "NIK",
+          "3578‌0115‌0895‌0001"
+        ]
+      ]
+    },
+    {
+      "id": "pii-165",
+      "description": "Adversarial: HP dengan zero-width joiner",
+      "text": "Hubungi 0812‍3456‍7890 sekarang.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0812‍3456‍7890"
+        ]
+      ]
+    },
+    {
+      "id": "pii-166",
+      "description": "Adversarial: HP diawali BOM",
+      "text": "WA: ﻿0857-1234-5678.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0857-1234-5678"
+        ]
+      ]
+    },
+    {
+      "id": "pii-167",
+      "description": "Adversarial: HP dengan soft hyphen",
+      "text": "HP 0813­9988­7766 aktif.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0813­9988­7766"
+        ]
+      ]
+    },
+    {
+      "id": "pii-168",
+      "description": "Adversarial: NIK fullwidth digits",
+      "text": "NIK ３２７３０１１５０８９５０００３ diterima.",
+      "expected": [
+        [
+          "NIK",
+          "３２７３０１１５０８９５０００３"
+        ]
+      ]
+    },
+    {
+      "id": "pii-169",
+      "description": "Adversarial: HP fullwidth digits",
+      "text": "Telepon ０８１２３４５６７８９０ tersedia.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "０８１２３４５６７８９０"
+        ]
+      ]
+    },
+    {
+      "id": "pii-170",
+      "description": "Adversarial: NPWP fullwidth digits",
+      "text": "NPWP １２.３４５.６７８.９-０１２.３４５.",
+      "expected": [
+        [
+          "NPWP",
+          "１２.３４５.６７８.９-０１２.３４５"
+        ]
+      ]
+    },
+    {
+      "id": "pii-171",
+      "description": "Adversarial: NO_KK fullwidth digits",
+      "text": "Nomor KK ３１７１０２１００８１５０００２.",
+      "expected": [
+        [
+          "NO_KK",
+          "３１７１０２１００８１５０００２"
+        ]
+      ]
+    },
+    {
+      "id": "pii-172",
+      "description": "Adversarial: NIK fullwidth berpemisah hyphen",
+      "text": "e-KTP ３５７８-０１１５-０８９５-０００１ valid.",
+      "expected": [
+        [
+          "NIK",
+          "３５７８-０１１５-０８９５-０００１"
+        ]
+      ]
+    },
+    {
+      "id": "pii-173",
+      "description": "Adversarial: NPWP disisipi zero-width space",
+      "text": "NPWP 12.​345.​678.9-012.345.",
+      "expected": [
+        [
+          "NPWP",
+          "12.​345.​678.9-012.345"
+        ]
+      ]
+    },
+    {
+      "id": "pii-174",
+      "description": "Adversarial: Email disisipi zero-width space",
+      "text": "Kirim ke rina@contoh​.co.id.",
+      "expected": [
+        [
+          "EMAIL",
+          "rina@contoh​.co.id"
+        ]
+      ]
+    },
+    {
+      "id": "pii-175",
+      "description": "Adversarial: HP internasional dengan zero-width space",
+      "text": "WA +62​812​3456​7890 aktif.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "+62​812​3456​7890"
+        ]
+      ]
+    },
+    {
+      "id": "pii-176",
+      "description": "Adversarial: NIK perempuan fullwidth digits",
+      "text": "Data kependudukan: ３１７１０２５５０８９５０００２.",
+      "expected": [
+        [
+          "NIK",
+          "３１７１０２５５０８９５０００２"
+        ]
+      ]
+    },
+    {
+      "id": "pii-177",
+      "description": "NIK perempuan kabisat valid (29+40=69 Feb 2000)",
+      "text": "NIK 3273016902000001 terdaftar.",
+      "expected": [
+        [
+          "NIK",
+          "3273016902000001"
+        ]
+      ]
+    },
+    {
+      "id": "pii-178",
+      "description": "Negatif: NIK perempuan non-kabisat (29+40=69 Feb 1999)",
+      "text": "Data 3273016902990001 tidak sah.",
+      "expected": []
+    },
+    {
+      "id": "pii-179",
+      "description": "NIK Sumatera Utara (12)",
+      "text": "NIK 1271011508950001.",
+      "expected": [
+        [
+          "NIK",
+          "1271011508950001"
+        ]
+      ]
+    },
+    {
+      "id": "pii-180",
+      "description": "NIK Sumatera Barat (13)",
+      "text": "NIK 1371015508950002.",
+      "expected": [
+        [
+          "NIK",
+          "1371015508950002"
+        ]
+      ]
+    },
+    {
+      "id": "pii-181",
+      "description": "NIK Riau (14)",
+      "text": "NIK 1471011005900003.",
+      "expected": [
+        [
+          "NIK",
+          "1471011005900003"
+        ]
+      ]
+    },
+    {
+      "id": "pii-182",
+      "description": "NIK Jambi (15)",
+      "text": "NIK 1571012003910004.",
+      "expected": [
+        [
+          "NIK",
+          "1571012003910004"
+        ]
+      ]
+    },
+    {
+      "id": "pii-183",
+      "description": "NIK Sumatera Selatan (16)",
+      "text": "NIK 1671011207880005.",
+      "expected": [
+        [
+          "NIK",
+          "1671011207880005"
+        ]
+      ]
+    },
+    {
+      "id": "pii-184",
+      "description": "NIK Bengkulu (17)",
+      "text": "NIK 1771010512980006.",
+      "expected": [
+        [
+          "NIK",
+          "1771010512980006"
+        ]
+      ]
+    },
+    {
+      "id": "pii-185",
+      "description": "NIK Lampung (18)",
+      "text": "NIK 1871014403970007.",
+      "expected": [
+        [
+          "NIK",
+          "1871014403970007"
+        ]
+      ]
+    },
+    {
+      "id": "pii-186",
+      "description": "NIK Bangka Belitung (19)",
+      "text": "NIK 1971010101900008.",
+      "expected": [
+        [
+          "NIK",
+          "1971010101900008"
+        ]
+      ]
+    },
+    {
+      "id": "pii-187",
+      "description": "NIK Kepulauan Riau (21)",
+      "text": "NIK 2171011508950009.",
+      "expected": [
+        [
+          "NIK",
+          "2171011508950009"
+        ]
+      ]
+    },
+    {
+      "id": "pii-188",
+      "description": "NIK Banten (36)",
+      "text": "NIK 3671012509930010.",
+      "expected": [
+        [
+          "NIK",
+          "3671012509930010"
+        ]
+      ]
+    },
+    {
+      "id": "pii-189",
+      "description": "NIK NTB (52)",
+      "text": "NIK 5271011104960011.",
+      "expected": [
+        [
+          "NIK",
+          "5271011104960011"
+        ]
+      ]
+    },
+    {
+      "id": "pii-190",
+      "description": "NIK NTT (53)",
+      "text": "NIK 5371016208940012.",
+      "expected": [
+        [
+          "NIK",
+          "5371016208940012"
+        ]
+      ]
+    },
+    {
+      "id": "pii-191",
+      "description": "NIK Kalimantan Barat (61)",
+      "text": "NIK 6171010306920013.",
+      "expected": [
+        [
+          "NIK",
+          "6171010306920013"
+        ]
+      ]
+    },
+    {
+      "id": "pii-192",
+      "description": "NIK Kalimantan Tengah (62)",
+      "text": "NIK 6271011907900014.",
+      "expected": [
+        [
+          "NIK",
+          "6271011907900014"
+        ]
+      ]
+    },
+    {
+      "id": "pii-193",
+      "description": "NIK Kalimantan Selatan (63)",
+      "text": "NIK 6371012802950015.",
+      "expected": [
+        [
+          "NIK",
+          "6371012802950015"
+        ]
+      ]
+    },
+    {
+      "id": "pii-194",
+      "description": "NIK Kalimantan Timur (64)",
+      "text": "NIK 6471015405910016.",
+      "expected": [
+        [
+          "NIK",
+          "6471015405910016"
+        ]
+      ]
+    },
+    {
+      "id": "pii-195",
+      "description": "NIK Kalimantan Utara (65)",
+      "text": "NIK 6571011708990017.",
+      "expected": [
+        [
+          "NIK",
+          "6571011708990017"
+        ]
+      ]
+    },
+    {
+      "id": "pii-196",
+      "description": "NIK Sulawesi Selatan (73)",
+      "text": "NIK 7371010910930018.",
+      "expected": [
+        [
+          "NIK",
+          "7371010910930018"
+        ]
+      ]
+    },
+    {
+      "id": "pii-197",
+      "description": "NIK Maluku (81)",
+      "text": "NIK 8171012103970019.",
+      "expected": [
+        [
+          "NIK",
+          "8171012103970019"
+        ]
+      ]
+    },
+    {
+      "id": "pii-198",
+      "description": "NIK Papua Barat (91)",
+      "text": "NIK 9171011402920020.",
+      "expected": [
+        [
+          "NIK",
+          "9171011402920020"
+        ]
+      ]
+    },
+    {
+      "id": "pii-199",
+      "description": "Chat multi-baris WhatsApp customer service",
+      "text": "User: Halo min, NIK saya 3174051508950002\nCS: Baik, no HP aktifnya?\nUser: +62 812-9988-7766",
+      "expected": [
+        [
+          "NIK",
+          "3174051508950002"
+        ],
+        [
+          "PHONE_ID",
+          "+62 812-9988-7766"
+        ]
+      ]
+    },
+    {
+      "id": "pii-200",
+      "description": "JSON payload profil pelanggan",
+      "text": "{\"nik\": \"3578011508950001\", \"email\": \"budi@contoh.co.id\", \"hp\": \"0813-4567-8901\"}",
+      "expected": [
+        [
+          "NIK",
+          "3578011508950001"
+        ],
+        [
+          "EMAIL",
+          "budi@contoh.co.id"
+        ],
+        [
+          "PHONE_ID",
+          "0813-4567-8901"
+        ]
+      ]
+    },
+    {
+      "id": "pii-201",
+      "description": "Markdown table data karyawan",
+      "text": "| Nama | NIK | HP |\n| Andi | 3273011508950001 | 0856.1234.5678 |",
+      "expected": [
+        [
+          "NIK",
+          "3273011508950001"
+        ],
+        [
+          "PHONE_ID",
+          "0856.1234.5678"
+        ]
+      ]
+    },
+    {
+      "id": "pii-202",
+      "description": "Mixed ID-EN support ticket",
+      "text": "Please verify applicant NIK 3374011207880003 and send OTP to 0821 4455 6677.",
+      "expected": [
+        [
+          "NIK",
+          "3374011207880003"
+        ],
+        [
+          "PHONE_ID",
+          "0821 4455 6677"
+        ]
+      ]
+    },
+    {
+      "id": "pii-203",
+      "description": "Dokumen pengadaan campuran (DIPA negatif + Email PIC positif)",
+      "text": "Ref DIPA 3171021508950001, kontak panitia: pengadaan@instansi.go.id.",
+      "expected": [
+        [
+          "EMAIL",
+          "pengadaan@instansi.go.id"
+        ]
+      ]
+    },
+    {
+      "id": "pii-204",
+      "description": "Dokumen hukum campuran (Putusan negatif + HP kuasa hukum positif)",
+      "text": "Putusan 3578011508950001, hubungi kuasa hukum di 0811-2233-4455.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0811-2233-4455"
+        ]
+      ]
+    },
+    {
+      "id": "pii-205",
+      "description": "Log API JSON dengan trace_id negatif dan email user positif",
+      "text": "{\"trace_id\": \"3171021508950001\", \"user_email\": \"siti@toko.id\"}",
+      "expected": [
+        [
+          "EMAIL",
+          "siti@toko.id"
+        ]
+      ]
+    },
+    {
+      "id": "pii-206",
+      "description": "Baris CSV dengan header eksplisit DIPA/NIP (negatif)",
+      "text": "NIB 3578011508950001; NIP 3174051508950002; NPSN 3273011508950003",
+      "expected": []
+    },
+    {
+      "id": "pii-207",
+      "description": "Pesan refund multi-baris (rekening + NPWP + email)",
+      "text": "Mohon refund:\nRekening Mandiri: 1420098765432\nNPWP: 01.234.567.8-901.000\nEmail: keuangan@klien.co.id",
+      "expected": [
+        [
+          "BANK_ACCOUNT_ID",
+          "1420098765432"
+        ],
+        [
+          "NPWP",
+          "01.234.567.8-901.000"
+        ],
+        [
+          "EMAIL",
+          "keuangan@klien.co.id"
+        ]
+      ]
+    },
+    {
+      "id": "pii-208",
+      "description": "Pesan HR dengan BPJS, Paspor, dan KK",
+      "text": "Berkas masuk: No. KK 3578011005120001, BPJS 0009876543210, paspor B9876543.",
+      "expected": [
+        [
+          "NO_KK",
+          "3578011005120001"
+        ],
+        [
+          "BPJS_ID",
+          "0009876543210"
+        ],
+        [
+          "PASSPORT_ID",
+          "B9876543"
+        ]
+      ]
+    },
+    {
+      "id": "pii-209",
+      "description": "Catatan booking dengan Kode Booking negatif",
+      "text": "Kode booking 3273011508950001 telah dikonfirmasi.",
+      "expected": []
+    },
+    {
+      "id": "pii-210",
+      "description": "Catatan dokumen dengan Nomor Dokumen negatif",
+      "text": "Nomor dokumen 3171021508950001 tersimpan di arsip.",
+      "expected": []
+    },
+    {
+      "id": "pii-211",
+      "description": "Catatan tabel dengan No. Urut negatif",
+      "text": "No. urut 3578011508950001 telah selesai diverifikasi.",
+      "expected": []
+    },
+    {
+      "id": "pii-212",
+      "description": "Pesan OTP dengan Kode OTP negatif (bukan NIK)",
+      "text": "Kode OTP 3374011508950001 berlaku 5 menit.",
+      "expected": []
+    },
+    {
+      "id": "pii-213",
+      "description": "Dokumen kontrak dengan klausa terpisah: Kontrak negatif, NIK positif",
+      "text": "No. kontrak 3171021508950001, NIK penandatangan 3578011508950001.",
+      "expected": [
+        [
+          "NIK",
+          "3578011508950001"
+        ]
+      ]
+    },
+    {
+      "id": "pii-214",
+      "description": "JSON nested dengan payment card Visa Luhn valid",
+      "text": "{\"payment\": {\"card_number\": \"4556-7375-8689-9855\"}}",
+      "expected": [
+        [
+          "PAYMENT_CARD",
+          "4556-7375-8689-9855"
+        ]
+      ]
+    },
+    {
+      "id": "pii-215",
+      "description": "Markdown list dengan 3 HP berbeda format",
+      "text": "- Primer: 0812-1111-2222\n- Cadangan: (+62) 857 3333 4444\n- WA: 62.813.5555.6666",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0812-1111-2222"
+        ],
+        [
+          "PHONE_ID",
+          "(+62) 857 3333 4444"
+        ],
+        [
+          "PHONE_ID",
+          "62.813.5555.6666"
+        ]
+      ]
+    },
+    {
+      "id": "pii-216",
+      "description": "Mixed ID-EN: kartu Mastercard valid tanpa konteks",
+      "text": "Charge settled on 5454 5454 5454 5454.",
+      "expected": [
+        [
+          "PAYMENT_CARD",
+          "5454 5454 5454 5454"
+        ]
+      ]
+    },
+    {
+      "id": "pii-217",
+      "description": "Negatif: kode barang inventaris 16 digit",
+      "text": "Kode barang 3273011508950001 di gudang B.",
+      "expected": []
+    },
+    {
+      "id": "pii-218",
+      "description": "Negatif: nomor registrasi sistem 16 digit",
+      "text": "Nomor registrasi 3471021506920004 menunggu approval.",
+      "expected": []
+    },
+    {
+      "id": "pii-219",
+      "description": "Negatif: ID transaksi e-wallet 16 digit",
+      "text": "ID transaksi 3578011508950001 berhasil dicairkan.",
+      "expected": []
+    },
+    {
+      "id": "pii-220",
+      "description": "Negatif: akta notaris 16 digit",
+      "text": "Akta notaris 3174051508950002 disimpan di lemari.",
+      "expected": []
+    },
+    {
+      "id": "pii-221",
+      "description": "Kartu debit GPN 62xx Luhn valid",
+      "text": "Kartu debit 6221 2600 0000 0000 terverifikasi.",
+      "expected": [
+        [
+          "PAYMENT_CARD",
+          "6221 2600 0000 0000"
+        ]
+      ]
+    },
+    {
+      "id": "pii-222",
+      "description": "Kartu JCB 3578xx perempuan dengan konteks kartu kredit",
+      "text": "Credit card JCB 3578-0155-0895-0023.",
+      "expected": [
+        [
+          "PAYMENT_CARD",
+          "3578-0155-0895-0023"
+        ]
+      ]
+    },
+    {
+      "id": "pii-223",
+      "description": "Rekening Bank Jago 12 digit",
+      "text": "Transfer ke bank Jago 102938475612.",
+      "expected": [
+        [
+          "BANK_ACCOUNT_ID",
+          "102938475612"
+        ]
+      ]
+    },
+    {
+      "id": "pii-224",
+      "description": "Rekening Bank CIMB 12 digit",
+      "text": "Nomor rekening CIMB 700123456789.",
+      "expected": [
+        [
+          "BANK_ACCOUNT_ID",
+          "700123456789"
+        ]
+      ]
+    },
+    {
+      "id": "pii-225",
+      "description": "Rekening SeaBank 12 digit",
+      "text": "Rek. SeaBank 901234567890.",
+      "expected": [
+        [
+          "BANK_ACCOUNT_ID",
+          "901234567890"
+        ]
+      ]
+    },
+    {
+      "id": "pii-226",
+      "description": "BPJS dengan spasi 4-4-5",
+      "text": "No. JKN: 0001 2345 67890.",
+      "expected": [
+        [
+          "BPJS_ID",
+          "0001 2345 67890"
+        ]
+      ]
+    },
+    {
+      "id": "pii-227",
+      "description": "Paspor 2 huruf 7 digit dengan hyphen",
+      "text": "Paspor CD-1234567.",
+      "expected": [
+        [
+          "PASSPORT_ID",
+          "CD-1234567"
+        ]
+      ]
+    },
+    {
+      "id": "pii-228",
+      "description": "NITKU 22 digit berbasis NIK perempuan",
+      "text": "NITKU kantor cabang: 3171025508950002000002.",
+      "expected": [
+        [
+          "NPWP",
+          "3171025508950002000002"
+        ]
+      ]
+    },
+    {
+      "id": "pii-229",
+      "description": "Email domain .sch.id obfuscated",
+      "text": "Surel guru: info (at) sman1 [dot] sch [dot] id.",
+      "expected": [
+        [
+          "EMAIL",
+          "info (at) sman1 [dot] sch [dot] id"
+        ]
+      ]
+    },
+    {
+      "id": "pii-230",
+      "description": "Email subdomain panjang .or.id",
+      "text": "Hubungi sekretariat@yayasan-peduli.or.id.",
+      "expected": [
+        [
+          "EMAIL",
+          "sekretariat@yayasan-peduli.or.id"
+        ]
+      ]
+    },
+    {
+      "id": "pii-231",
+      "description": "NIK titik 6-6-4",
+      "text": "NIK 357801.150895.0001 valid.",
+      "expected": [
+        [
+          "NIK",
+          "357801.150895.0001"
+        ]
+      ]
+    },
+    {
+      "id": "pii-232",
+      "description": "HP 62 (0) format lokal-internasional",
+      "text": "WA 62 (0) 812-3456-7890.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "62 (0) 812-3456-7890"
+        ]
+      ]
+    },
+    {
+      "id": "pii-233",
+      "description": "HP prefix 0852 bertitik pendek",
+      "text": "Telp 0852.123.4567.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0852.123.4567"
+        ]
+      ]
+    },
+    {
+      "id": "pii-234",
+      "description": "HP 0895 Tri dengan spasi 4-4-4",
+      "text": "SMS 0895 1234 5678.",
+      "expected": [
+        [
+          "PHONE_ID",
+          "0895 1234 5678"
+        ]
+      ]
+    },
+    {
+      "id": "pii-235",
+      "description": "Negatif: nomor VA diikuti teks biasa (bukan rekening)",
+      "text": "No. VA BCA 3901081234567890 batas bayar malam ini.",
+      "expected": []
+    },
+    {
+      "id": "pii-236",
+      "description": "Negatif: tanggal dan jam ISO-8601 + UUID",
+      "text": "Event 2026-12-27T13:00:00Z id 550e8400-e29b-41d4-a716-446655440000.",
+      "expected": []
+    },
+    {
+      "id": "pii-237",
+      "description": "Negatif: URL dokumentasi publik",
+      "text": "Lihat panduan di https://github.com/nazaa-arch/uupdp-mcp-skill/releases.",
+      "expected": []
+    },
+    {
+      "id": "pii-238",
+      "description": "Negatif: angka versi dan SHA-256 pendek",
+      "text": "Rilis v1.3.0 dengan hash edb207c89259efaf4495377b02b47104.",
+      "expected": []
+    },
+    {
+      "id": "pii-239",
+      "description": "Negatif: catatan rapat bebas PII",
+      "text": "Rapat evaluasi kepatuhan Q1 membahas pemetaan PP 33/2026 dan SLA 3x24 jam.",
+      "expected": []
+    },
+    {
+      "id": "pii-240",
+      "description": "Negatif: angka 16 digit diawali 09 (bukan provinsi valid)",
+      "text": "Kode 0978011508950001 bukan NIK.",
+      "expected": []
     }
   ],
   "catalog_mapping_cases": [
@@ -1667,6 +2756,110 @@
         "uupdp-056-crossborder-transfer"
       ],
       "expected_must_exclude": []
+    },
+    {
+      "id": "map-25",
+      "description": "Platform SaaS HRIS prosesor dengan data anak (hanya kontrol prosesor)",
+      "profile": {
+        "role": "prosesor",
+        "processes_children_data": true
+      },
+      "expected_must_include": [
+        "uupdp-051-processor-governance",
+        "uupdp-031-ropa-processing-records"
+      ],
+      "expected_must_exclude": [
+        "uupdp-025-children-disability-data",
+        "uupdp-034-dpia",
+        "uupdp-046-breach-notification"
+      ]
+    },
+    {
+      "id": "map-26",
+      "description": "Lembaga survei publik dengan pemrosesan otomatis dan data spesifik",
+      "profile": {
+        "role": "pengendali",
+        "public_service": true,
+        "automated_decision_making": true,
+        "processes_specific_data": true
+      },
+      "expected_must_include": [
+        "uupdp-010-automated-decision-optout",
+        "uupdp-034-dpia",
+        "uupdp-053-dpo"
+      ],
+      "expected_must_exclude": [
+        "uupdp-048-corporate-action-notice",
+        "uupdp-056-crossborder-transfer"
+      ]
+    },
+    {
+      "id": "map-27",
+      "description": "Startup AI lintas negara yang juga sedang diakuisisi",
+      "profile": {
+        "role": "pengendali",
+        "cross_border_transfer": true,
+        "corporate_action": true
+      },
+      "expected_must_include": [
+        "uupdp-048-corporate-action-notice",
+        "uupdp-056-crossborder-transfer"
+      ],
+      "expected_must_exclude": [
+        "uupdp-025-children-disability-data",
+        "uupdp-053-dpo"
+      ]
+    },
+    {
+      "id": "map-28",
+      "description": "Klinik telemedisin swasta (data spesifik + disabilitas)",
+      "profile": {
+        "role": "pengendali",
+        "processes_specific_data": true,
+        "processes_disability_data": true
+      },
+      "expected_must_include": [
+        "uupdp-025-children-disability-data",
+        "uupdp-034-dpia",
+        "uupdp-053-dpo"
+      ],
+      "expected_must_exclude": [
+        "uupdp-056-crossborder-transfer",
+        "uupdp-048-corporate-action-notice"
+      ]
+    },
+    {
+      "id": "map-29",
+      "description": "Prosesor pembayaran dengan aksi korporasi (hanya kontrol prosesor)",
+      "profile": {
+        "role": "prosesor",
+        "corporate_action": true
+      },
+      "expected_must_include": [
+        "uupdp-051-processor-governance",
+        "uupdp-035-security-encryption"
+      ],
+      "expected_must_exclude": [
+        "uupdp-048-corporate-action-notice",
+        "uupdp-020-lawful-basis-consent"
+      ]
+    },
+    {
+      "id": "map-30",
+      "description": "Pengendali dengan subjek rentan & transfer lintas negara",
+      "profile": {
+        "role": "pengendali",
+        "vulnerable_subjects": true,
+        "cross_border_transfer": true
+      },
+      "expected_must_include": [
+        "uupdp-025-children-disability-data",
+        "uupdp-056-crossborder-transfer"
+      ],
+      "expected_must_exclude": [
+        "uupdp-048-corporate-action-notice",
+        "uupdp-010-automated-decision-optout"
+      ]
     }
   ]
 }

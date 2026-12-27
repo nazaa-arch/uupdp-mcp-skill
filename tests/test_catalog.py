@@ -96,9 +96,12 @@ def test_every_control_has_pp33_2026_layer() -> None:
     for control in catalog.controls:
         assert control.pp33_2026 is not None
         assert control.pp33_2026.effective_date == "2027-01-16"
+        assert "Pasal 184" in control.pp33_2026.administrative_fine_ref
         assert "Pasal 185" in control.pp33_2026.administrative_fine_ref
+        assert control.pp33_2026.article_verification == "verified_fulltext_lnri_2026_88"
         serialized = control.to_dict()
         assert serialized["pp33_2026"]["effective_date"] == "2027-01-16"
+        assert serialized["pp33_2026"]["article_verification"] == "verified_fulltext_lnri_2026_88"
 
     breach = catalog.get_control("uupdp-046-breach-notification")
     assert breach is not None and breach.pp33_2026 is not None
@@ -130,7 +133,7 @@ def test_legal_review_metadata_and_corrected_citations() -> None:
 def test_v120_expanded_controls_and_mapping_flags() -> None:
     load_catalog.cache_clear()
     catalog = load_catalog()
-    assert catalog.manifest.catalog_version == "1.2.0"
+    assert catalog.manifest.catalog_version == "1.3.0"
 
     expected_new = {
         "uupdp-016-processing-principles",

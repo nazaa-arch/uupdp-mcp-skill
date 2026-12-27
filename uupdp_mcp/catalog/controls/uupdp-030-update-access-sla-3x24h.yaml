@@ -24,8 +24,8 @@ tags:
 
 pp33_2026:
   effective_date: "2027-01-16"
-  implementing_articles: "PP No. 33 Tahun 2026 (Pasal 225 mulai berlaku 16 Januari 2027; nomor pasal pelaksana spesifik menunggu verifikasi salinan resmi JDIH)"
-  administrative_fine_ref: "PP No. 33 Tahun 2026 Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan atau penerimaan tahunan terhadap variabel pelanggaran; menunggu pencocokan salinan resmi JDIH)"
+  implementing_articles: "PP No. 33 Tahun 2026 Bab IV Bagian Ketujuh Pasal 70–73 (SLA 3x24 jam di Pasal 71) dan Bagian Kesembilan Pasal 76–78 (SLA 3x24 jam di Pasal 77) jo. Pasal 22 (LNRI 2026 No. 88, TLNRI No. 7190)"
+  administrative_fine_ref: "PP No. 33 Tahun 2026 Bab IX Pasal 184 ayat (2) huruf d dan Pasal 185 jo. Pasal 57 ayat (3) UU PDP (denda administratif paling tinggi 2% dari pendapatan tahunan atau penerimaan tahunan terhadap variabel pelanggaran)"
   lembaga_pdp_dependency: false
-  article_verification: "pending_official_copy"
-  notes: "Menindaklanjuti catatan cakupan tinjauan hukum 2026-12-24 (Pertanyaan 6); tenggat 3x24 jam tercantum tegas dalam UU 27/2022 Pasal 30 dan Pasal 32 ayat (2)."
+  article_verification: "verified_fulltext_lnri_2026_88"
+  notes: "Menetapkan tenggat paling lambat 3x24 jam sejak permintaan diterima untuk pembaruan/perbaikan data (Ps. 71) dan pemenuhan akses/salinan Data Pribadi (Ps. 77)."

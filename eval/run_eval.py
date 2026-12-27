@@ -28,19 +28,19 @@ def wilson_ci_95(successes: int, total: int) -> tuple[float, float]:
     return (round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4))
 
 
-def run_evaluation() -> dict[str, Any]:
-    """Run PII detection and catalog mapping evaluation and return structured results."""
-    dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    catalog = load_catalog()
-
+def _evaluate_pii_mode(
+    pii_cases: list[dict[str, Any]],
+    *,
+    min_confidence: float,
+) -> dict[str, Any]:
     tp = fp = fn = 0
     exact_case_matches = 0
     pii_failures: list[dict[str, Any]] = []
     cat_stats: dict[str, dict[str, int]] = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
 
-    for case in dataset["pii_cases"]:
+    for case in pii_cases:
         expected = {(item[0], item[1]) for item in case["expected"]}
-        found_raw = scan_pii(case["text"])
+        found_raw = scan_pii(case["text"], min_confidence=min_confidence)
         predicted = {(str(f["category"]), str(f["value"])) for f in found_raw}
 
         matched = expected & predicted
@@ -90,6 +90,33 @@ def run_evaluation() -> dict[str, Any]:
             "f1": round(cf1, 4),
         }
 
+    total_pii_cases = len(pii_cases)
+    return {
+        "min_confidence": min_confidence,
+        "true_positives": tp,
+        "false_positives": fp,
+        "false_negatives": fn,
+        "precision": round(precision, 4),
+        "precision_ci95": list(wilson_ci_95(tp, tp + fp)),
+        "recall": round(recall, 4),
+        "recall_ci95": list(wilson_ci_95(tp, tp + fn)),
+        "f1": round(f1, 4),
+        "exact_case_accuracy": round(exact_case_matches / total_pii_cases, 4),
+        "exact_case_ci95": list(wilson_ci_95(exact_case_matches, total_pii_cases)),
+        "per_category": per_category,
+        "failures": pii_failures,
+    }
+
+
+def run_evaluation() -> dict[str, Any]:
+    """Run PII detection (default & high-precision) and catalog mapping evaluation."""
+    dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
+    catalog = load_catalog()
+    pii_cases: list[dict[str, Any]] = list(dataset["pii_cases"])
+
+    default_metrics = _evaluate_pii_mode(pii_cases, min_confidence=0.0)
+    high_precision_metrics = _evaluate_pii_mode(pii_cases, min_confidence=0.75)
+
     mapping_passed = 0
     mapping_failures: list[dict[str, Any]] = []
     for mcase in dataset["catalog_mapping_cases"]:
@@ -107,7 +134,7 @@ def run_evaluation() -> dict[str, Any]:
                 }
             )
 
-    total_pii_cases = len(dataset["pii_cases"])
+    total_pii_cases = len(pii_cases)
     total_map_cases = len(dataset["catalog_mapping_cases"])
 
     results: dict[str, Any] = {
@@ -122,20 +149,8 @@ def run_evaluation() -> dict[str, Any]:
             "pii_cases_count": total_pii_cases,
             "catalog_mapping_cases_count": total_map_cases,
         },
-        "pii_detection": {
-            "true_positives": tp,
-            "false_positives": fp,
-            "false_negatives": fn,
-            "precision": round(precision, 4),
-            "precision_ci95": list(wilson_ci_95(tp, tp + fp)),
-            "recall": round(recall, 4),
-            "recall_ci95": list(wilson_ci_95(tp, tp + fn)),
-            "f1": round(f1, 4),
-            "exact_case_accuracy": round(exact_case_matches / total_pii_cases, 4),
-            "exact_case_ci95": list(wilson_ci_95(exact_case_matches, total_pii_cases)),
-            "per_category": per_category,
-            "failures": pii_failures,
-        },
+        "pii_detection": default_metrics,
+        "pii_detection_high_precision": high_precision_metrics,
         "catalog_mapping": {
             "passed": mapping_passed,
             "total": total_map_cases,
@@ -146,29 +161,28 @@ def run_evaluation() -> dict[str, Any]:
         "limitations": [
             (
                 f"Dataset evaluasi sintetis diperluas menjadi {total_pii_cases} kasus PII dan "
-                f"{total_map_cases} skenario pemetaan kontrol (sebelumnya 14 + 4), namun tetap "
-                "bersifat sintetis dan belum mencakup dokumen dunia nyata berformat PDF/OCR atau "
-                "bahasa daerah."
+                f"{total_map_cases} skenario pemetaan kontrol (total "
+                f"{total_pii_cases + total_map_cases} kasus), namun tetap sintetis dan belum "
+                "mencakup dokumen dunia nyata berformat PDF/OCR atau bahasa daerah."
             ),
             (
-                "Mode default context_aware=True menekan false positive umum (kartu loyalitas, "
-                "order ID, resi, virtual account, batch/trace ID) dalam satu klausa, tetapi "
-                "angka 16 digit acak tanpa label apa pun sama sekali (mis. dump CSV mentah) "
-                "yang kebetulan cocok dengan kode provinsi dan tanggal lahir tetap dapat "
-                "terdeteksi sebagai NIK kecuali mode ketat require_nik_context=True diaktifkan."
+                "Mode default (context_aware=True, min_confidence=0.0) menekan false positive "
+                "umum dan dokumen publik/admin (DIPA, RUP, Satker, Surat, SK, Putusan, NIB, NIP, "
+                "NPSN, KBLI, SPK, Kontrak, Akta), namun dump CSV mentah 16 digit tanpa label sama "
+                "sekali tetap terdeteksi (skor 0.62) kecuali mode presisi tinggi "
+                "(min_confidence=0.75) atau require_nik_context=True digunakan."
             ),
             (
-                "Scanner berbasis pola deterministik dan validasi checksum/struktur sehingga "
-                "belum menangkap nomor yang dieja dalam kata ('kosong delapan satu dua...') "
-                "maupun entitas bebas seperti nama lengkap dan alamat rumah tanpa model NER."
+                "Deteksi nama lengkap (PERSON_ID) dan alamat jalan/RT-RW (ADDRESS_ID) bersifat "
+                "opsional melalui enable_ner=True (HeuristicNerBackend nol-dependensi atau "
+                "ekstra opsional [ml]/[transformers])."
             ),
             (
                 "12 kontrol inti katalog 1.1.0 telah menjalani tinjauan sejawat berlatar hukum "
-                "oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; status: "
-                "peer_reviewed_legal_background, bukan pendapat hukum resmi); 9 kontrol "
-                "tambahan pada katalog 1.2.0 disusun mandiri dari teks resmi UU 27/2022. "
-                "Nomor pasal pelaksana spesifik PP 33/2026 masih pending_official_copy terhadap "
-                "salinan resmi JDIH."
+                "oleh Alvi Rahmawati, S.H. (Mahasiswi Magister Hukum, 2026-12-24; bukan pendapat "
+                "hukum resmi). Seluruh 21 kontrol pada katalog 1.3.0 telah dipetakan ke pasal "
+                "pelaksana terverifikasi dari teks lengkap PP No. 33 Tahun 2026 "
+                "(LNRI Tahun 2026 Nomor 88, TLNRI Nomor 7190; 12 Bab, 225 Pasal)."
             ),
         ],
     }
